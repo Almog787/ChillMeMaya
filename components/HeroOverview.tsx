@@ -83,7 +83,7 @@ export default function HeroOverview({
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#57534E]">
                 כלי כתיבה, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל רשומה
-                נשמרת מקומית בדפדפן, עם אפשרות גיבוי לקובץ וייצוא מסודר ל-Word.
+                נשמרת מקומית בדפדפן, עם גיבוי JSON וייצוא מסודר ל-Word, Markdown ו-PDF.
               </p>
             </div>
 
@@ -104,7 +104,7 @@ export default function HeroOverview({
                 }}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-white px-5 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0"
               >
-                <span>סקור את 9 המודולים</span>
+                <span>סקרי את 9 המודולים</span>
               </button>
             </div>
           </div>
@@ -148,7 +148,15 @@ export default function HeroOverview({
           <div className="space-y-1">
             <p className="text-xs text-[#57534E]">ימי תרגול פעילים</p>
             <p className="font-editorial text-2xl font-bold text-[#1C1917]">
-              <span className="font-tabular">{uniqueActiveDays}</span> ימים
+              {uniqueActiveDays === 1 ? (
+                <>
+                  יום <span className="font-tabular">1</span>
+                </>
+              ) : (
+                <>
+                  <span className="font-tabular">{uniqueActiveDays}</span> ימים
+                </>
+              )}
             </p>
           </div>
           <div className="space-y-1">
@@ -231,13 +239,13 @@ export default function HeroOverview({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-[#E5E0D8] border-b border-[#E5E0D8] md:grid-cols-2 md:divide-y-0 md:gap-x-10">
+        <div className="grid grid-cols-1 divide-y divide-[#E5E0D8] border-b border-[#E5E0D8] md:grid-cols-2 md:divide-y-0 md:gap-x-8 lg:grid-cols-3">
           {MODULES_META.map((mod) => (
             <button
               key={mod.id}
               type="button"
               onClick={() => onSelectModule(mod.id)}
-              className="group flex items-start justify-between gap-4 border-t border-[#E5E0D8] py-5 text-right transition-colors hover:bg-[#F2EFE9]/60 px-3 -mx-3 rounded-lg"
+              className="group flex items-start justify-between gap-4 border-t border-[#E5E0D8] py-5 text-right transition-colors hover:bg-[#F2EFE9]/60 px-3 -mx-3 rounded-lg md:last:col-span-2 lg:last:col-span-1"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center gap-2 text-xs text-[#57534E]">

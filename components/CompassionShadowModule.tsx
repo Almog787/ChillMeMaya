@@ -95,7 +95,7 @@ export default function CompassionShadowModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            06 · Dr. Kristin Neff (Self-Compassion, 2003) · Jungian Shadow Reflection (מסגרת משלימה)
+            06 · ד״ר קריסטין נף (חמלה עצמית, 2003) · עבודת צל יונגיאנית (מסגרת משלימה)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             חמלה עצמית ועבודת צל
@@ -149,7 +149,7 @@ export default function CompassionShadowModule({
               className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>הוסף ({combinedPrompts.length}/20 אישי)</span>
+              <span>הוסיפי ({combinedPrompts.length}/20 אישי)</span>
             </button>
           </div>
 
@@ -174,9 +174,9 @@ export default function CompassionShadowModule({
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#1E4D3B] px-3 py-1.5 text-xs font-medium text-white"
+                className="min-h-[40px] rounded-lg bg-[#1E4D3B] px-3.5 py-1.5 text-xs font-medium text-white"
               >
-                שמור שאלה
+                שמרי שאלה
               </button>
             </form>
           )}
@@ -213,42 +213,60 @@ export default function CompassionShadowModule({
 
           <div className="space-y-1.5">
             <label htmlFor="comp-mindful" className="block text-sm font-medium text-[#1C1917]">
-              1. קשיבות מאוזנת (תיאור הכאב או הטריגר בלי להקטין ובלי להעצים)
+              {activePrompt.type === 'shadow-work'
+                ? '1. הטריגר או ההשלכה (מה עורר בך תגובה חריפה או בלט אצל האחר?)'
+                : '1. קשיבות מאוזנת (תיאור הכאב בלי להקטין ובלי להעצים)'}
             </label>
             <textarea
               id="comp-mindful"
               rows={3}
               value={mindfulObservation}
               onChange={(e) => setMindfulObservation(e.target.value)}
-              placeholder="מה כואב, מכעיס או מעורר בי ביקורת כרגע?"
+              placeholder={
+                activePrompt.type === 'shadow-work'
+                  ? 'תארי את הסיטואציה או ההתנהגות שעוררו תגובה חזקה...'
+                  : 'מה כואב או מעורר בך ביקורת עצמית כרגע?'
+              }
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="comp-humanity" className="block text-sm font-medium text-[#1C1917]">
-              2. אנושיות משותפת (איך הקושי הזה מחבר אותי לחוויה האנושית המשותפת?)
+              {activePrompt.type === 'shadow-work'
+                ? '2. החלק המוסתר או הצורך הסמוי (איזה צורך או איכות ביקשו הכרה?)'
+                : '2. אנושיות משותפת (איך הקושי הזה מחבר לחוויה האנושית המשותפת?)'}
             </label>
             <textarea
               id="comp-humanity"
               rows={2}
               value={commonHumanity}
               onChange={(e) => setCommonHumanity(e.target.value)}
-              placeholder="רבים אחרים חווים רגע כזה של טעות, עומס או פגיעות..."
+              placeholder={
+                activePrompt.type === 'shadow-work'
+                  ? 'איזו תכונה, גבול או כמיהה אותנטית התעוררו מתחת לפני השטח...'
+                  : 'רבות חוות רגע כזה של טעות, עומס או פגיעות...'
+              }
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="comp-kind" className="block text-sm font-medium text-[#1C1917]">
-              3. טוב-לב עצמי / תובנה מחבקת (מה הייתי אומר לחבר טוב בדיוק במצב הזה?)
+              {activePrompt.type === 'shadow-work'
+                ? '3. אינטגרציה וביטוי מאוזן (איך תתני לצורך הזה מקום בריא בחייך?)'
+                : '3. טוב-לב עצמי / תובנה מחבקת (מה היית אומרת לחברה טובה במצב הזה?)'}
             </label>
             <textarea
               id="comp-kind"
               rows={3}
               value={kindResponse}
               onChange={(e) => setKindResponse(e.target.value)}
-              placeholder="כתוב לעצמך משפט תמיכה כן, בגובה העיניים..."
+              placeholder={
+                activePrompt.type === 'shadow-work'
+                  ? 'נסחי לעצמך משפט אינטגרציה בהיר, ללא שיפוטיות...'
+                  : 'כתבי לעצמך משפט תמיכה כן, בגובה העיניים...'
+              }
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
             />
           </div>
@@ -259,7 +277,7 @@ export default function CompassionShadowModule({
               disabled={!mindfulObservation.trim() && !kindResponse.trim()}
               className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
             >
-              שמור תרגול חמלה
+              {activePrompt.type === 'shadow-work' ? 'שמרי עבודת צל' : 'שמרי תרגול חמלה'}
             </button>
             {savedNotice && (
               <span className="text-xs font-medium text-[#1E4D3B]">התרגול נשמר ביומן</span>
@@ -288,16 +306,22 @@ export default function CompassionShadowModule({
                     type="button"
                     onClick={() => onDeleteEntry(item.id)}
                     aria-label="מחיקת רשומה"
-                    className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                    className="flex min-h-[44px] min-w-[44px] -ml-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
                 {item.mindfulObservation && (
-                  <p className="text-sm text-[#57534E]">תצפית: {item.mindfulObservation}</p>
+                  <p className="text-sm text-[#57534E]">
+                    {item.type === 'shadow-work' ? 'טריגר / השלכה: ' : 'תצפית: '}
+                    {item.mindfulObservation}
+                  </p>
                 )}
                 {item.kindResponse && (
-                  <p className="text-sm text-[#1E4D3B]">מענה מיטיב: {item.kindResponse}</p>
+                  <p className="text-sm text-[#1E4D3B]">
+                    {item.type === 'shadow-work' ? 'אינטגרציה: ' : 'מענה מיטיב: '}
+                    {item.kindResponse}
+                  </p>
                 )}
               </div>
             ))}

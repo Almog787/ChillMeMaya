@@ -86,7 +86,7 @@ export default function HabitsAndPatternsModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            08 · Behavioral Anchors & Trigger Mapping
+            08 · עוגנים התנהגותיים ומיפוי טריגרים
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             מעקב הרגלי ויסות ומיפוי טריגרים
@@ -118,7 +118,7 @@ export default function HabitsAndPatternsModule({
       <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-            מאגר הרגלים אישי — 7 הימים האחרונים ({habits.length}/20)
+            מאגר ההרגלים האישי — 7 הימים האחרונים ({habits.length}/20)
           </h3>
 
           <form onSubmit={handleCreateHabit} className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
@@ -144,7 +144,7 @@ export default function HabitsAndPatternsModule({
               className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#1E4D3B] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A2C]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>הוסף</span>
+              <span>הוסיפי</span>
             </button>
           </form>
         </div>
@@ -191,7 +191,7 @@ export default function HabitsAndPatternsModule({
                   }`}
                 >
                   <Check className="h-4 w-4" aria-hidden="true" />
-                  <span>{doneToday ? 'בוצע היום' : 'סמן כהושלם היום'}</span>
+                  <span>{doneToday ? 'בוצע היום' : 'סמני כהושלם היום'}</span>
                 </button>
 
                 <div className="grid grid-cols-7 gap-1 pt-1">
@@ -274,9 +274,9 @@ export default function HabitsAndPatternsModule({
                         type="button"
                         onClick={() => onDeleteHabit(habit.id)}
                         aria-label="מחיקת הרגל"
-                        className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </td>
                   </tr>
@@ -302,7 +302,7 @@ export default function HabitsAndPatternsModule({
               type="text"
               value={trigger}
               onChange={(e) => setTrigger(e.target.value)}
-              placeholder="לדוגמה: ביקורת פתאומית, עומס מטלות, חוסר שינה"
+              placeholder="ביקורת פתאומית, עומס או חוסר שינה"
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
             />
           </div>
@@ -314,7 +314,7 @@ export default function HabitsAndPatternsModule({
               type="text"
               value={reaction}
               onChange={(e) => setReaction(e.target.value)}
-              placeholder="לדוגמה: התכווצות בבטן, הסתגרות, תגובה חדה"
+              placeholder="התכווצות בבטן, הסתגרות או תגובה חדה"
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
             />
           </div>
@@ -326,7 +326,7 @@ export default function HabitsAndPatternsModule({
               type="text"
               value={copingUsed}
               onChange={(e) => setCopingUsed(e.target.value)}
-              placeholder="לדוגמה: עצירת STOP, אנחה פיזיולוגית, כתיבה"
+              placeholder="עצירת STOP, אנחה פיזיולוגית או כתיבה"
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
             />
           </div>
@@ -347,9 +347,9 @@ export default function HabitsAndPatternsModule({
           <button
             type="submit"
             disabled={!trigger.trim()}
-            className="rounded-lg bg-[#1E4D3B] px-5 py-2 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40"
+            className="min-h-[44px] rounded-lg bg-[#1E4D3B] px-5 py-2 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40"
           >
-            תעד טריגר
+            תעדי טריגר
           </button>
         </form>
 
@@ -375,9 +375,9 @@ export default function HabitsAndPatternsModule({
                       type="button"
                       onClick={() => onDeleteTriggerLog(t.id)}
                       aria-label="מחיקת טריגר"
-                      className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                      className="flex min-h-[44px] min-w-[44px] -ml-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                   {t.reaction && <p className="text-xs text-[#57534E]">תגובה: {t.reaction}</p>}

@@ -122,7 +122,7 @@ export default function ExpressiveWritingModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            02 · James Pennebaker & Sandra Beall (1986) · University of Texas at Austin
+            02 · ג׳יימס פנבייקר וסנדרה ביל (1986) · כתיבה אקספרסיבית
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             כתיבה אקספרסיבית חופשית (פרוטוקול 4 הימים)
@@ -177,7 +177,7 @@ export default function ExpressiveWritingModule({
               className="inline-flex items-center gap-1 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>הוסף הנחיה</span>
+              <span>הוספת הנחיה</span>
             </button>
           </div>
 
@@ -205,7 +205,7 @@ export default function ExpressiveWritingModule({
                   type="submit"
                   className="rounded-lg bg-[#1E4D3B] px-3 py-1.5 text-xs font-medium text-white"
                 >
-                  שמור לספרייה
+                  שמירה לספרייה
                 </button>
                 <button
                   type="button"
@@ -264,7 +264,7 @@ export default function ExpressiveWritingModule({
                   {isRunning ? (
                     <>
                       <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>השהה</span>
+                      <span>השהי</span>
                     </>
                   ) : (
                     <>
@@ -347,7 +347,7 @@ export default function ExpressiveWritingModule({
               disabled={!content.trim()}
               className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
-              שמור כתיבה אקספרסיבית
+              שמרי כתיבה אקספרסיבית
             </button>
             {savedNotice && (
               <span className="text-xs font-medium text-[#1E4D3B]">הטקסט נשמר ביומן</span>
@@ -368,7 +368,7 @@ export default function ExpressiveWritingModule({
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
           >
             <FileText className="h-3.5 w-3.5 text-[#8B5E34]" aria-hidden="true" />
-            <span>ייצא פתקים ל-Word</span>
+            <span>ייצוא פתקים ל-Word</span>
           </button>
         </div>
         {entries.length === 0 ? (
@@ -379,15 +379,15 @@ export default function ExpressiveWritingModule({
           <div className="divide-y divide-[#E5E0D8]">
             {entries.map((item) => (
               <div key={item.id} className="py-4 first:pt-0 last:pb-0 space-y-2">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="text-xs text-[#57534E]">
-                    <span className="font-tabular">{item.date}</span>
-                    <span aria-hidden="true"> · </span>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#57534E]">
+                    <span className="font-tabular whitespace-nowrap">{item.date}</span>
+                    <span aria-hidden="true">·</span>
                     <span className="font-semibold text-[#1C1917]">{item.promptTitle}</span>
-                    <span aria-hidden="true"> · </span>
-                    <span className="font-tabular">{item.wordCount} מילים</span>
-                    <span aria-hidden="true"> · </span>
-                    <span className="font-tabular">
+                    <span aria-hidden="true">·</span>
+                    <span className="font-tabular whitespace-nowrap">{item.wordCount} מילים</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-tabular whitespace-nowrap">
                       תחושה: {item.preMood} ← {item.postMood}
                     </span>
                   </div>
@@ -395,9 +395,9 @@ export default function ExpressiveWritingModule({
                     type="button"
                     onClick={() => onDeleteEntry(item.id)}
                     aria-label="מחיקת כתיבה"
-                    className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                    className="flex min-h-[44px] min-w-[44px] -ml-2 -mt-2 shrink-0 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
                 <p className="whitespace-pre-line text-sm leading-relaxed text-[#1C1917]">

@@ -17,6 +17,12 @@ export default function ActValuesModule({
 }: ActValuesModuleProps) {
   const [stickyThought, setStickyThought] = useState('');
   const [defusionStep, setDefusionStep] = useState(0);
+  const [lastSavedDomainId, setLastSavedDomainId] = useState<string | null>(null);
+
+  const handleDomainChange = (updated: ActValueDomain) => {
+    onUpdateDomain(updated);
+    setLastSavedDomainId(updated.id);
+  };
 
   // Build SVG Radar polygon points for 6 domains
   const center = 140;
@@ -55,14 +61,14 @@ export default function ActValuesModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            05 · Steven C. Hayes — Acceptance & Commitment Therapy (ACT Hexaflex)
+            05 · סטיבן הייז — תרפיית קבלה ומחויבות (ACT)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             מצפן ערכים, פעולה מחויבת והפרדה קוגניטיבית
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
             ב-ACT, המטרה אינה להיאבק במחשבות לא נעימות אלא לפעול בכיוון הערכים האישיים שלך גם לצד אי-נוחות.
-            מפה כאן את הפער בין מה שחשוב לך למה שקורה בפועל.
+            מפי כאן את הפער בין מה שחשוב לך למה שקורה בפועל.
           </p>
         </div>
         {onViewResearch && (
@@ -87,8 +93,8 @@ export default function ActValuesModule({
             </span>
           </div>
 
-          <div className="flex justify-center overflow-hidden">
-            <svg viewBox="-12 -10 304 300" className="h-64 w-64 sm:h-72 sm:w-72 overflow-visible">
+          <div className="flex justify-center overflow-visible px-2 py-1">
+            <svg viewBox="-46 -22 372 324" className="h-auto w-full max-w-[330px] overflow-visible">
               {[2, 4, 6, 8, 10].map((ring) => (
                 <circle
                   key={ring}
@@ -162,16 +168,39 @@ export default function ActValuesModule({
               מעבדת הפרדה קוגניטיבית (Defusion)
             </h3>
             <p className="text-xs text-[#57534E]">
-              הזן מחשבה טורדנית וראה כיצד שינוי הניסוח יוצר מרחק בריא ממנה:
+              הזיני מחשבה טורדנית וראי כיצד שינוי הניסוח יוצר מרחק בריא ממנה:
             </p>
             <input
               type="text"
               value={stickyThought}
               onChange={(e) => setStickyThought(e.target.value)}
-              placeholder="לדוגמה: אני לא מספיק טוב בזה"
+              placeholder="לדוגמה: אני לא מספיקה הכול"
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none"
             />
-            {stickyThought.trim() && (
+            {!stickyThought.trim() ? (
+              <div className="rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] p-4 space-y-2.5 text-xs text-[#57534E]">
+                <p className="font-medium text-[#1C1917]">איך התרגול עובד?</p>
+                <p className="leading-relaxed">
+                  במקום להתווכח עם המחשבה, המעבדה מעבירה אותה 3 שלבי ניסוח: מהיטמעות מוחלטת ←
+                  ״יש לי כרגע מחשבה ש...״ ← עמדת המתבוננת.
+                </p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {['אני לא עומדת בעומס', 'כולם מתקדמים מהר ממני'].map((sample) => (
+                    <button
+                      key={sample}
+                      type="button"
+                      onClick={() => {
+                        setStickyThought(sample);
+                        setDefusionStep(0);
+                      }}
+                      className="rounded-md border border-[#D6CFC5] bg-white px-2.5 py-1.5 text-xs text-[#1C1917] hover:bg-[#F2EFE9]"
+                    >
+                      נסי: ״{sample}״
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
               <div className="space-y-2 rounded-lg bg-[#F2EFE9] p-4 text-sm">
                 <p className="text-xs text-[#57534E]">שלב {defusionStep + 1} מתוך 3</p>
                 {defusionStep === 0 && (
@@ -186,7 +215,7 @@ export default function ActValuesModule({
                 )}
                 {defusionStep === 2 && (
                   <p className="font-medium text-[#1E4D3B]">
-                    עמדת המתבונן: ״אני שם/ה לב שהתודעה שלי מריצה עכשיו את הסיפור: ׳{stickyThought.trim()}׳״
+                    עמדת המתבוננת: ״אני שמה לב שהתודעה שלי מריצה עכשיו את הסיפור: ׳{stickyThought.trim()}׳״
                   </p>
                 )}
                 <div className="flex gap-2 pt-1">
@@ -195,7 +224,7 @@ export default function ActValuesModule({
                     onClick={() => setDefusionStep((s) => (s + 1) % 3)}
                     className="min-h-[44px] rounded-md bg-[#1E4D3B] px-4 py-2 text-xs font-medium text-white"
                   >
-                    העבר לשלב הבא
+                    העבירי לשלב הבא
                   </button>
                 </div>
               </div>
@@ -205,8 +234,16 @@ export default function ActValuesModule({
 
         {/* 6 Domains Sliders & Committed Actions */}
         <div className="space-y-4 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-4 py-2.5 text-xs text-[#57534E]">
+            <span>כל הזזה של הסליידר או שינוי פעולה מחויבת נשמרים אוטומטית בדפדפן.</span>
+            {lastSavedDomainId && (
+              <span className="font-medium text-[#1E4D3B] whitespace-nowrap">נשמר אוטומטית ✓</span>
+            )}
+          </div>
+
           {domains.map((domain) => {
             const gap = domain.importance - domain.alignment;
+            const isRecentlySaved = lastSavedDomainId === domain.id;
             return (
               <div
                 key={domain.id}
@@ -219,9 +256,14 @@ export default function ActValuesModule({
                     </h3>
                     <p className="text-xs text-[#57534E]">{domain.description}</p>
                   </div>
-                  <span className="font-tabular text-xs font-medium text-[#57534E]">
-                    פער: {gap > 0 ? `+${gap}` : gap}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    {isRecentlySaved && (
+                      <span className="text-xs font-medium text-[#1E4D3B]">נשמר</span>
+                    )}
+                    <span className="font-tabular text-xs font-medium text-[#57534E]">
+                      פער: {gap > 0 ? `+${gap}` : gap}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -238,7 +280,7 @@ export default function ActValuesModule({
                       max={10}
                       value={domain.importance}
                       onChange={(e) =>
-                        onUpdateDomain({ ...domain, importance: Number(e.target.value) })
+                        handleDomainChange({ ...domain, importance: Number(e.target.value) })
                       }
                       className="w-full accent-[#8B5E34]"
                     />
@@ -256,7 +298,7 @@ export default function ActValuesModule({
                       max={10}
                       value={domain.alignment}
                       onChange={(e) =>
-                        onUpdateDomain({ ...domain, alignment: Number(e.target.value) })
+                        handleDomainChange({ ...domain, alignment: Number(e.target.value) })
                       }
                       className="w-full accent-[#1E4D3B]"
                     />
@@ -268,14 +310,14 @@ export default function ActValuesModule({
                     htmlFor={`act-action-${domain.id}`}
                     className="block text-xs font-medium text-[#57534E]"
                   >
-                    פעולה מחויבת קטנה (Committed Action) לשבוע הקרוב
+                    פעולה מחויבת קטנה לשבוע הקרוב
                   </label>
                   <input
                     id={`act-action-${domain.id}`}
                     type="text"
                     value={domain.committedAction}
                     onChange={(e) =>
-                      onUpdateDomain({ ...domain, committedAction: e.target.value })
+                      handleDomainChange({ ...domain, committedAction: e.target.value })
                     }
                     className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
                   />

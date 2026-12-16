@@ -35,7 +35,7 @@ export default function MobileModuleSheet({
         <div className="mx-auto h-1.5 w-10 rounded-full bg-[#D6CFC5]" />
         <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
           <h2 id="mobile-modules-title" className="font-editorial text-xl font-bold text-[#1C1917]">
-            בחר כלי עבודה ({MODULES_META.length})
+            בחרי כלי עבודה ({MODULES_META.length})
           </h2>
           <button
             type="button"

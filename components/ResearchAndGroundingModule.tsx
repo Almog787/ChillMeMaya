@@ -1,15 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowLeft, Search } from 'lucide-react';
 import { ResearchEvidenceType, VERIFIED_RESEARCH_LIBRARY } from '@/lib/journal-data';
+import { ModuleId } from '@/lib/journal-types';
 
 interface ResearchAndGroundingModuleProps {
   highlightedResearchId?: string | null;
+  onSelectModule?: (module: ModuleId) => void;
 }
 
 export default function ResearchAndGroundingModule({
   highlightedResearchId = null,
+  onSelectModule,
 }: ResearchAndGroundingModuleProps) {
   const [filterText, setFilterText] = useState('');
   const [evidenceFilter, setEvidenceFilter] = useState<'הכול' | ResearchEvidenceType>('הכול');
@@ -41,7 +44,7 @@ export default function ResearchAndGroundingModule({
     <div className="space-y-10">
       <div className="border-b border-[#E5E0D8] pb-5">
         <p className="text-xs text-[#57534E]">
-          09 · Evidence-Based Clinical Psychology · Verified Citations
+          09 · פסיכולוגיה מבוססת ראיות · מקורות מאומתים
         </p>
         <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
           ספריית המחקר והמקורות המאומתים
@@ -109,32 +112,45 @@ export default function ResearchAndGroundingModule({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredLibrary.map((ref) => {
             const isHighlighted = highlightedResearchId === ref.id;
             return (
               <article
                 id={`research-${ref.id}`}
                 key={ref.id}
-                className={`rounded-xl border bg-white p-5 sm:p-6 space-y-3 transition-colors ${
+                className={`flex flex-col justify-between rounded-xl border bg-white p-5 sm:p-6 space-y-4 transition-colors ${
                   isHighlighted
                     ? 'border-[#1E4D3B] ring-2 ring-[#1E4D3B]/15'
                     : 'border-[#E5E0D8]'
-                }`}
+                } ${filteredLibrary.length === 9 ? 'md:last:col-span-2 lg:last:col-span-1' : ''}`}
               >
-                <div className="text-xs text-[#57534E]">
-                  <span className="font-medium text-[#1E4D3B]">{ref.evidenceType}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span>{ref.authors}</span>
-                  <span aria-hidden="true"> · </span>
-                  <span className="font-tabular">{ref.year}</span>
+                <div className="space-y-3">
+                  <div className="text-xs text-[#57534E]">
+                    <span className="font-medium text-[#1E4D3B]">{ref.evidenceType}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span>{ref.authors}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span className="font-tabular">{ref.year}</span>
+                  </div>
+                  <h3 className="font-editorial text-xl font-bold text-[#1C1917]">{ref.topic}</h3>
+                  <p className="text-xs font-medium text-[#8B5E34]">{ref.publication}</p>
+                  <p className="text-sm leading-relaxed text-[#1C1917]">{ref.keyFinding}</p>
                 </div>
-                <h3 className="font-editorial text-xl font-bold text-[#1C1917]">{ref.topic}</h3>
-                <p className="text-xs font-medium text-[#8B5E34]">{ref.publication}</p>
-                <p className="text-sm leading-relaxed text-[#1C1917]">{ref.keyFinding}</p>
-                <p className="border-t border-[#E5E0D8] pt-3 text-xs text-[#1E4D3B]">
-                  יישום במערכת: {ref.applicationInJournal}
-                </p>
+
+                <div className="border-t border-[#E5E0D8] pt-3 space-y-2">
+                  <p className="text-xs text-[#57534E]">{ref.applicationInJournal}</p>
+                  {onSelectModule && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectModule(ref.targetModule)}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-[#1E4D3B] hover:underline"
+                    >
+                      <span>{ref.targetLabel}</span>
+                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
               </article>
             );
           })}

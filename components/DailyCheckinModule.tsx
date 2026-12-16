@@ -67,7 +67,7 @@ export default function DailyCheckinModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            01 · Seligman (Three Good Things, 2005) · Gollwitzer (Implementation Intention, 1999)
+            01 · מרטין סליגמן (Three Good Things, 2005) · פיטר גולוויצר (כוונות יישום, 1999)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             צ׳ק-אין יומי וטקס בוקר / ערב
@@ -289,7 +289,7 @@ export default function DailyCheckinModule({
               type="submit"
               className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
             >
-              שמור צ׳ק-אין ביומן
+              שמרי צ׳ק-אין ביומן
             </button>
             {savedEntry && (
               <span className="text-xs font-medium text-[#1E4D3B]">הרשומה נשמרה מקומית בהצלחה</span>
@@ -357,22 +357,41 @@ export default function DailyCheckinModule({
 
             {trendEntries.length < 2 ? (
               <p className="py-8 text-center text-sm text-[#57534E]">
-                שמור לפחות 2 צ׳ק-אינים כדי לראות עקומת מגמה לאורך זמן.
+                שמרי לפחות 2 צ׳ק-אינים כדי לראות עקומת מגמה לאורך זמן.
               </p>
             ) : (
               <div className="space-y-3">
-                <svg viewBox="0 0 320 120" className="h-32 w-full overflow-visible">
-                  <line x1="0" y1="20" x2="320" y2="20" stroke="#E5E0D8" strokeDasharray="3 3" />
-                  <line x1="0" y1="60" x2="320" y2="60" stroke="#E5E0D8" strokeDasharray="3 3" />
-                  <line x1="0" y1="100" x2="320" y2="100" stroke="#E5E0D8" />
+                <svg
+                  viewBox="0 0 360 140"
+                  direction="ltr"
+                  className="h-36 w-full overflow-visible"
+                  role="img"
+                  aria-label="גרף מגמת אנרגיה ועוצמת רגש"
+                >
+                  {/* Y-axis horizontal guide lines & numeric ticks (0, 5, 10) */}
+                  <text x="10" y="20" textAnchor="start" className="fill-[#57534E] text-[10px]">
+                    10
+                  </text>
+                  <line x1="34" y1="16" x2="348" y2="16" stroke="#E5E0D8" strokeDasharray="3 3" />
+
+                  <text x="10" y="65" textAnchor="start" className="fill-[#57534E] text-[10px]">
+                    5
+                  </text>
+                  <line x1="34" y1="61" x2="348" y2="61" stroke="#E5E0D8" strokeDasharray="3 3" />
+
+                  <text x="10" y="110" textAnchor="start" className="fill-[#57534E] text-[10px]">
+                    0
+                  </text>
+                  <line x1="34" y1="106" x2="348" y2="106" stroke="#E5E0D8" />
+
                   <polyline
                     fill="none"
                     stroke="#1E4D3B"
                     strokeWidth="2.5"
                     points={trendEntries
                       .map((entry, idx) => {
-                        const x = (idx / (trendEntries.length - 1)) * 300 + 10;
-                        const y = 100 - (entry.energy / 10) * 80;
+                        const x = 42 + (idx / (trendEntries.length - 1)) * 298;
+                        const y = 106 - (entry.energy / 10) * 90;
                         return `${x},${y}`;
                       })
                       .join(' ')}
@@ -384,17 +403,42 @@ export default function DailyCheckinModule({
                     strokeDasharray="4 3"
                     points={trendEntries
                       .map((entry, idx) => {
-                        const x = (idx / (trendEntries.length - 1)) * 300 + 10;
-                        const y = 100 - (entry.intensity / 10) * 80;
+                        const x = 42 + (idx / (trendEntries.length - 1)) * 298;
+                        const y = 106 - (entry.intensity / 10) * 90;
                         return `${x},${y}`;
                       })
                       .join(' ')}
                   />
                   {trendEntries.map((entry, idx) => {
-                    const x = (idx / (trendEntries.length - 1)) * 300 + 10;
-                    const yEnergy = 100 - (entry.energy / 10) * 80;
+                    const x = 42 + (idx / (trendEntries.length - 1)) * 298;
+                    const yEnergy = 106 - (entry.energy / 10) * 90;
+                    const yIntensity = 106 - (entry.intensity / 10) * 90;
+                    const showDateLabel =
+                      idx === 0 ||
+                      idx === trendEntries.length - 1 ||
+                      (trendEntries.length >= 4 && idx === Math.floor((trendEntries.length - 1) / 2));
+                    const shortDate = entry.date.slice(5).split('-').reverse().join('/');
                     return (
-                      <circle key={entry.id} cx={x} cy={yEnergy} r="3.5" fill="#1E4D3B" />
+                      <g key={entry.id}>
+                        <circle cx={x} cy={yIntensity} r="3" fill="#8B5E34" />
+                        <circle cx={x} cy={yEnergy} r="3.5" fill="#1E4D3B" />
+                        {showDateLabel && (
+                          <text
+                            x={x}
+                            y="126"
+                            textAnchor={
+                              idx === 0
+                                ? 'start'
+                                : idx === trendEntries.length - 1
+                                  ? 'end'
+                                  : 'middle'
+                            }
+                            className="fill-[#57534E] text-[10px]"
+                          >
+                            {shortDate}
+                          </text>
+                        )}
+                      </g>
                     );
                   })}
                 </svg>
@@ -423,23 +467,29 @@ export default function DailyCheckinModule({
               <div className="divide-y divide-[#E5E0D8] max-h-[420px] overflow-y-auto pl-1">
                 {entries.map((item) => (
                   <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="text-xs text-[#57534E]">
-                        <span className="font-tabular">{item.date}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="font-semibold text-[#1C1917]">{item.emotion}</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="font-tabular">עוצמה {item.intensity}/10</span>
-                        <span aria-hidden="true"> · </span>
-                        <span className="font-tabular">אנרגיה {item.energy}/10</span>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#57534E]">
+                        <span className="font-tabular whitespace-nowrap">{item.date}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-semibold text-[#1C1917] whitespace-nowrap">
+                          {item.emotion}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-tabular whitespace-nowrap">
+                          עוצמה {item.intensity}/10
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-tabular whitespace-nowrap">
+                          אנרגיה {item.energy}/10
+                        </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onDeleteEntry(item.id)}
                         aria-label="מחיקת רשומה"
-                        className="text-[#8C857B] hover:text-[#9A3412] p-1 transition-colors"
+                        className="flex min-h-[44px] min-w-[44px] -ml-2 -mt-2 shrink-0 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412] transition-colors"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                     {item.intention && (

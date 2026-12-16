@@ -269,7 +269,7 @@ export default function JournalWorkspace() {
                       className="flex w-full items-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
                     >
                       <Download className="h-3.5 w-3.5 text-[#1E4D3B]" aria-hidden="true" />
-                      <span>שמור סטטוס JSON</span>
+                      <span>שמרי סטטוס JSON</span>
                     </button>
                     <button
                       type="button"
@@ -277,7 +277,7 @@ export default function JournalWorkspace() {
                       className="flex w-full items-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
                     >
                       <Upload className="h-3.5 w-3.5 text-[#1E4D3B]" aria-hidden="true" />
-                      <span>העלה סטטוס JSON</span>
+                      <span>העלי סטטוס JSON</span>
                     </button>
                     <input
                       ref={railFileInputRef}
@@ -293,7 +293,7 @@ export default function JournalWorkspace() {
                       className="flex w-full items-center gap-2 rounded-lg bg-[#8B5E34] px-3 py-2 text-xs font-medium text-white hover:bg-[#734D29] disabled:opacity-45 disabled:cursor-not-allowed"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>ייצא הכול ל-Word</span>
+                      <span>ייצאי הכול ל-Word</span>
                     </button>
                     {railPendingImport && railPendingImport.state && (
                       <div className="rounded-lg border border-[#1E4D3B]/30 bg-[#FAF9F6] p-2.5 space-y-2 text-xs">
@@ -312,7 +312,7 @@ export default function JournalWorkspace() {
                             }}
                             className="rounded-md bg-[#1E4D3B] px-2.5 py-1 font-medium text-white"
                           >
-                            מזג
+                            מזגי
                           </button>
                           <button
                             type="button"
@@ -325,7 +325,7 @@ export default function JournalWorkspace() {
                             }}
                             className="rounded-md border border-[#D6CFC5] bg-white px-2.5 py-1 font-medium text-[#1C1917]"
                           >
-                            החלף
+                            החליפי
                           </button>
                           <button
                             type="button"
@@ -566,7 +566,10 @@ export default function JournalWorkspace() {
                 )}
 
                 {activeModule === 'research' && (
-                  <ResearchAndGroundingModule highlightedResearchId={highlightedResearchId} />
+                  <ResearchAndGroundingModule
+                    highlightedResearchId={highlightedResearchId}
+                    onSelectModule={handleJumpModule}
+                  />
                 )}
               </div>
             </div>
@@ -578,7 +581,7 @@ export default function JournalWorkspace() {
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
           <p>
             היומן של מאיה שקד · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית בדפדפן
-            עם שמירה והעלאה של קובץ סטטוס JSON וייצוא ל-Word.
+            עם גיבוי JSON וייצוא ל-Word, Markdown ו-PDF.
           </p>
           <button
             type="button"

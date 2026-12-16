@@ -16,7 +16,7 @@ interface SomaticRegulationModuleProps {
 const SENSORY_STEPS = [
   { count: 5, sense: 'ראייה', prompt: '5 דברים שאני רואה סביבי כרגע' },
   { count: 4, sense: 'מגע', prompt: '4 תחושות מגע פיזיות (רגליים על הרצפה, בד הבגד, טמפרטורה)' },
-  { count: 3, sense: 'שמיעה', prompt: '3 צלילים שאני מבחין/ה בהם בחדר או בחוץ' },
+  { count: 3, sense: 'שמיעה', prompt: '3 צלילים שאני מבחינה בהם בחדר או בחוץ' },
   { count: 2, sense: 'ריח', prompt: '2 ריחות או ניחוחות קיימים בסביבה' },
   { count: 1, sense: 'טעם / נשימה', prompt: 'טעם אחד בפה או תחושת האוויר בנחיריים' },
 ];
@@ -98,7 +98,7 @@ export default function SomaticRegulationModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            04 · Balban, Huberman et al. (Stanford 2023) · Marsha Linehan (DBT TIPP & STOP)
+            04 · בלבן, הוברמן ועמיתים (סטנפורד 2023) · מרשה לינהן (DBT TIPP & STOP)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             ויסות סומטי, נשימה מונחית ומיומנויות DBT
@@ -158,8 +158,8 @@ export default function SomaticRegulationModule({
                 }}
                 className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#1E4D3B] bg-[#1E4D3B]/10"
               >
-                <span className="font-tabular text-xl font-bold text-[#1E4D3B]">
-                  {remainingPhaseSeconds}s
+                <span className="font-tabular text-lg font-bold text-[#1E4D3B]">
+                  {remainingPhaseSeconds} ש׳
                 </span>
               </motion.div>
             </div>
@@ -183,7 +183,7 @@ export default function SomaticRegulationModule({
                 {isPlaying ? (
                   <>
                     <Pause className="h-4 w-4" aria-hidden="true" />
-                    <span>השהה</span>
+                    <span>השהי</span>
                   </>
                 ) : (
                   <>
@@ -254,7 +254,7 @@ export default function SomaticRegulationModule({
                 type="submit"
                 className="min-h-[44px] rounded-lg bg-[#1E4D3B] px-5 py-2 text-sm font-medium text-white hover:bg-[#163A2C] whitespace-nowrap shrink-0"
               >
-                תעד תרגול
+                תעדי תרגול
               </button>
             </div>
             {savedNotice && (
@@ -355,10 +355,10 @@ export default function SomaticRegulationModule({
                     <button
                       type="button"
                       onClick={() => onDeleteLog(l.id)}
-                      aria-label="מחק תיעוד"
-                      className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                      aria-label="מחיקת תיעוד"
+                      className="flex min-h-[44px] min-w-[44px] -ml-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 ))}

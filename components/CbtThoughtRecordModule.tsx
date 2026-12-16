@@ -73,7 +73,7 @@ export default function CbtThoughtRecordModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            03 · Aaron T. Beck (1979) · David D. Burns (Feeling Good, 1980)
+            03 · אהרון בק (1979) · דיוויד ברנס (1980) · CBT
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             תיעוד והבניית מחשבות CBT (7 שלבים)
@@ -262,7 +262,7 @@ export default function CbtThoughtRecordModule({
               disabled={!situation.trim() || !automaticThought.trim()}
               className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
-              שמור תיעוד CBT
+              שמרי תיעוד CBT
             </button>
             {savedNotice && (
               <span className="text-xs font-medium text-[#1E4D3B]">התיעוד נשמר בהצלחה</span>
@@ -279,14 +279,14 @@ export default function CbtThoughtRecordModule({
             </div>
 
             <select
-              aria-label="בחר עיוות חשיבה לעיון"
+              aria-label="בחרי עיוות חשיבה לעיון"
               value={activeDistortionInfo}
               onChange={(e) => setActiveDistortionInfo(e.target.value)}
-              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm font-medium text-[#1C1917]"
+              className="w-full min-h-[44px] rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm font-medium text-[#1C1917]"
             >
               {COGNITIVE_DISTORTIONS.map((d, i) => (
                 <option key={d.id} value={d.id}>
-                  {i + 1}. {d.name} ({d.englishName})
+                  {i + 1}. {d.name}
                 </option>
               ))}
             </select>
@@ -324,7 +324,7 @@ export default function CbtThoughtRecordModule({
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
               >
                 <FileText className="h-3.5 w-3.5 text-[#8B5E34]" aria-hidden="true" />
-                <span>ייצא ל-Word</span>
+                <span>ייצוא ל-Word</span>
               </button>
             </div>
             {records.length === 0 ? (
@@ -347,9 +347,9 @@ export default function CbtThoughtRecordModule({
                         type="button"
                         onClick={() => onDeleteRecord(rec.id)}
                         aria-label="מחיקת תיעוד CBT"
-                        className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                        className="flex min-h-[44px] min-w-[44px] -ml-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                     <p className="text-xs text-[#57534E]">מחשבה: {rec.automaticThought}</p>

@@ -56,6 +56,10 @@ export default function ExportAndPagesModal({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [jsonFeedback, setJsonFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
   const [pendingImport, setPendingImport] = useState<ParsedStatusPreview | null>(null);
   const [selectedModules, setSelectedModules] = useState<WordExportModuleKey[]>(ALL_WORD_MODULES);
   const [dateRange, setDateRange] = useState<WordDateRange>('all');
@@ -88,7 +92,11 @@ export default function ExportAndPagesModal({
     downloadFile(payload, buildJsonBackupFilename(state.userName), 'application/json');
     onMarkBackedUp();
     setErrorMsg(null);
-    setStatusMsg('קובץ הגיבוי (JSON) הורד למכשיר. מומלץ לשמור אותו בתיקייה נגישה או בענן האישי.');
+    setStatusMsg(null);
+    setJsonFeedback({
+      type: 'success',
+      text: 'קובץ הגיבוי (JSON) הורד למכשיר. מומלץ לשמור אותו בתיקייה נגישה או בענן האישי.',
+    });
   };
 
   const handleDownloadWord = async () => {
@@ -133,11 +141,16 @@ export default function ExportAndPagesModal({
       if (!result.state) {
         setPendingImport(null);
         setStatusMsg(null);
-        setErrorMsg(result.error || 'קובץ הגיבוי אינו תקין.');
+        setErrorMsg(null);
+        setJsonFeedback({
+          type: 'error',
+          text: result.error || 'קובץ הגיבוי אינו תקין.',
+        });
         return;
       }
       setErrorMsg(null);
       setStatusMsg(null);
+      setJsonFeedback(null);
       setPendingImport(result);
     };
     reader.readAsText(file);
@@ -169,16 +182,16 @@ export default function ExportAndPagesModal({
               id="export-modal-title"
               className="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917]"
             >
-              גיבוי סטטוס (JSON), ייצוא ל-Word והתקנה
+              גיבוי סטטוס (JSON), הפקת מסמכים והתקנה
             </h2>
             <p className="text-xs text-[#57534E] mt-0.5">
-              היומן נשמר מקומית בדפדפן, עם ייצוא קובץ גיבוי בין מכשירים והפקה ל-Word.
+              היומן נשמר מקומית בדפדפן, עם גיבוי בין מכשירים והפקה ל-Word, Markdown ו-PDF.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="סגור חלונית"
+            aria-label="סגירת חלונית"
             className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-[#57534E] hover:bg-[#F2EFE9] hover:text-[#1C1917]"
           >
             <X className="h-5 w-5" />
@@ -242,8 +255,8 @@ export default function ExportAndPagesModal({
               קובץ גיבוי ושחזור (JSON)
             </h3>
             <p className="text-xs leading-relaxed text-[#57534E]">
-              שומר את כל הפתקים, הרשומות, מצפן הערכים וההרגלים בקובץ JSON מתוארך לשחזור או מיזוג
-              בכל מכשיר.
+              הגיבוי שומר את כל הפתקים, הרשומות, מצפן הערכים וההרגלים בקובץ JSON מתוארך לשחזור או
+              מיזוג בכל מכשיר.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -253,7 +266,7 @@ export default function ExportAndPagesModal({
               className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1E4D3B] px-4 py-3 text-sm font-medium text-white hover:bg-[#163A2C]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>הורד קובץ גיבוי (JSON)</span>
+              <span>הורידי קובץ גיבוי (JSON)</span>
             </button>
 
             <button
@@ -262,7 +275,7 @@ export default function ExportAndPagesModal({
               className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#1E4D3B] bg-[#FAF9F6] px-4 py-3 text-sm font-medium text-[#1E4D3B] hover:bg-[#F2EFE9]"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>העלה קובץ גיבוי (JSON)</span>
+              <span>העלי קובץ גיבוי (JSON)</span>
             </button>
             <input
               ref={fileInputRef}
@@ -272,6 +285,18 @@ export default function ExportAndPagesModal({
               className="hidden"
             />
           </div>
+
+          {jsonFeedback && (
+            <p
+              className={`rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-medium ${
+                jsonFeedback.type === 'success'
+                  ? 'border border-[#1E4D3B]/25 bg-[#F2EFE9] text-[#1E4D3B]'
+                  : 'border border-[#9A3412]/25 bg-[#F2EFE9] text-[#9A3412]'
+              }`}
+            >
+              {jsonFeedback.text}
+            </p>
+          )}
 
           {pendingImport?.state && (
             <div className="rounded-xl border border-[#1E4D3B]/40 bg-[#FAF9F6] p-4 space-y-3">
@@ -288,7 +313,7 @@ export default function ExportAndPagesModal({
                   ? ` מתאריך ${new Date(pendingImport.exportedAt).toLocaleDateString('he-IL')}`
                   : ''}
                 {pendingImport.state.userName ? ` (${pendingImport.state.userName})` : ''}. כיצד
-                תרצה לייבא אותן?
+                תרצי לייבא אותן?
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -296,26 +321,30 @@ export default function ExportAndPagesModal({
                   onClick={() => {
                     if (!pendingImport.state) return;
                     onMergeState(pendingImport.state);
-                    setStatusMsg(
-                      `הקובץ מוזג בהצלחה עם הרשומות הקיימות (${countAllNotes(pendingImport.state)} רשומות בקובץ).`
-                    );
+                    setJsonFeedback({
+                      type: 'success',
+                      text: `הקובץ מוזג בהצלחה עם הרשומות הקיימות (${countAllNotes(pendingImport.state)} רשומות בקובץ).`,
+                    });
                     setPendingImport(null);
                   }}
                   className="min-h-[40px] rounded-lg bg-[#1E4D3B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#163A2C]"
                 >
-                  מזג עם הקיימות (ללא מחיקה)
+                  מזגי עם הקיימות (ללא מחיקה)
                 </button>
                 <button
                   type="button"
                   onClick={() => {
                     if (!pendingImport.state) return;
                     onImportState(pendingImport.state);
-                    setStatusMsg('כל הנתונים הקיימים הוחלפו בתוכן הקובץ.');
+                    setJsonFeedback({
+                      type: 'success',
+                      text: 'כל הנתונים הקיימים הוחלפו בתוכן הקובץ.',
+                    });
                     setPendingImport(null);
                   }}
                   className="min-h-[40px] rounded-lg border border-[#9A3412]/50 bg-white px-3.5 py-2 text-xs font-medium text-[#9A3412] hover:bg-[#9A3412]/5"
                 >
-                  החלף את כל הנתונים
+                  החליפי את כל הנתונים
                 </button>
                 <button
                   type="button"
@@ -329,12 +358,12 @@ export default function ExportAndPagesModal({
           )}
         </div>
 
-        {/* Section 2: Export Notes to Word (.docx) with Multi-Select & Date Range */}
+        {/* Section 2: Export Notes to Word (.docx), Markdown & PDF */}
         <div className="rounded-xl border border-[#E5E0D8] bg-white p-5 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="space-y-1">
               <h3 className="font-editorial text-lg font-bold text-[#1C1917]">
-                ייצוא פתקים לקובץ Word (.docx)
+                ייצוא והפקת מסמכים (Word / Markdown / PDF)
               </h3>
               <p className="text-xs text-[#57534E]">
                 בחירת מודולים וטווח תאריכים להפקת מסמך מסודר לשמירה או לסיכום תקופתי.
@@ -349,7 +378,7 @@ export default function ExportAndPagesModal({
               }
               className="text-xs font-medium text-[#1E4D3B] hover:underline"
             >
-              {selectedModules.length === ALL_WORD_MODULES.length ? 'נקה בחירה' : 'בחר הכול'}
+              {selectedModules.length === ALL_WORD_MODULES.length ? 'נקי בחירה' : 'בחרי הכול'}
             </button>
           </div>
 
@@ -409,16 +438,16 @@ export default function ExportAndPagesModal({
               <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
               <span>
                 {exportingWord
-                  ? 'מייצא...'
+                  ? 'מפיק מסמך...'
                   : matchingWordCount > 0
-                    ? `ייצא ל-Word (${matchingWordCount} רשומות)`
+                    ? `ייצאי ל-Word (${matchingWordCount} רשומות)`
                     : 'אין רשומות זמינות לייצוא'}
               </span>
             </button>
 
             {matchingWordCount === 0 && (
               <span className="text-xs text-[#57534E]">
-                שמור רשומה ראשונה או הרחב את הטווח כדי להפיק קובץ Word.
+                שמרי רשומה ראשונה או הרחיבי את הטווח כדי להפיק קובץ Word.
               </span>
             )}
           </div>
@@ -496,7 +525,7 @@ export default function ExportAndPagesModal({
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#1E4D3B] bg-white px-3 py-1.5 text-xs font-medium text-[#1E4D3B]"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>הורד גיבוי JSON לפני מחיקה</span>
+                    <span>הורידי גיבוי JSON לפני מחיקה</span>
                   </button>
                 )}
                 <button
@@ -508,7 +537,7 @@ export default function ExportAndPagesModal({
                   }}
                   className="min-h-[40px] rounded-md bg-[#9A3412] px-3.5 py-1.5 text-xs font-medium text-white"
                 >
-                  אשר מחיקה מלאה
+                  אשרי מחיקה מלאה
                 </button>
                 <button
                   type="button"

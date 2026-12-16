@@ -35,7 +35,7 @@ export default function CardsAndCommunicationModule({
         category: p.category || 'קלף אישי',
         title: p.title,
         question: p.question,
-        followUp: p.followUp || 'בחר/י פעולה קטנה אחת שנגזרת מההתבוננות הזו.',
+        followUp: p.followUp || 'בחרי פעולה קטנה אחת שנגזרת מההתבוננות הזו.',
       })),
   ];
 
@@ -140,7 +140,7 @@ export default function CardsAndCommunicationModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            07 · חפיסת קלפי התבוננות · Marsha Linehan — DBT DEAR MAN Interpersonal Effectiveness
+            07 · חפיסת קלפי התבוננות · מרשה לינהן — תקשורת אסרטיבית (DEAR MAN)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             קלפי עומק ותסריט שיחה אסרטיבית (DEAR MAN)
@@ -176,7 +176,7 @@ export default function CardsAndCommunicationModule({
                   className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>הוסף קלף</span>
+                  <span>הוסיפי קלף</span>
                 </button>
               )}
               <button
@@ -185,7 +185,7 @@ export default function CardsAndCommunicationModule({
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
               >
                 <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>שלוף קלף הבא</span>
+                <span>שלפי קלף הבא</span>
               </button>
             </div>
           </div>
@@ -221,7 +221,7 @@ export default function CardsAndCommunicationModule({
                   type="submit"
                   className="min-h-[40px] rounded-lg bg-[#1E4D3B] px-3.5 py-1.5 text-xs font-medium text-white"
                 >
-                  שמור לחפיסה
+                  שמרי לחפיסה
                 </button>
                 <button
                   type="button"
@@ -265,13 +265,13 @@ export default function CardsAndCommunicationModule({
               <button
                 type="button"
                 onClick={() => onToggleFavoriteCard(currentCard.id)}
-                aria-label="שמור קלף למועדפים"
-                className={`inline-flex items-center gap-1 text-xs font-medium ${
+                aria-label="שמירת קלף למועדפים"
+                className={`inline-flex min-h-[36px] items-center gap-1 text-xs font-medium ${
                   isFavorite ? 'text-[#8B5E34]' : 'text-[#57534E] hover:text-[#1C1917]'
                 }`}
               >
                 <Bookmark className="h-3.5 w-3.5" />
-                <span>{isFavorite ? 'נשמר' : 'שמור'}</span>
+                <span>{isFavorite ? 'נשמר' : 'שמרי'}</span>
               </button>
             </div>
 
@@ -332,7 +332,7 @@ export default function CardsAndCommunicationModule({
                 rows={2}
                 value={express}
                 onChange={(e) => setExpress(e.target.value)}
-                placeholder="הרגשתי עומס ותסכול כי חשוב לי להיות נוכח..."
+                placeholder="הרגשתי עומס ותסכול כי חשוב לי להיות נוכחת..."
                 className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
               />
             </div>
@@ -356,7 +356,7 @@ export default function CardsAndCommunicationModule({
                 rows={2}
                 value={reinforce}
                 onChange={(e) => setReinforce(e.target.value)}
-                placeholder="כך אוכל להגיע מרוכז יותר ולסיים את המשימות בזמן."
+                placeholder="כך אוכל להגיע מרוכזת יותר ולסיים את המשימות בזמן."
                 className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
               />
             </div>
@@ -364,24 +364,24 @@ export default function CardsAndCommunicationModule({
               <label className="block text-xs font-medium text-[#1C1917] mb-1">
                 M — עוגן מיקוד מול הסחות (Mindful)
               </label>
-              <input
-                type="text"
+              <textarea
+                rows={2}
                 value={mindfulAnchor}
                 onChange={(e) => setMindfulAnchor(e.target.value)}
-                placeholder="משפט לחזור אליו: ״אני מבין, ועדיין חשוב לי ש...״"
-                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+                placeholder="משפט לחזור אליו: ״אני מבינה, ועדיין חשוב לי ש...״"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
               />
             </div>
             <div>
               <label className="block text-xs font-medium text-[#1C1917] mb-1">
                 N — הצעה למשא ומתן (Negotiate)
               </label>
-              <input
-                type="text"
+              <textarea
+                rows={2}
                 value={negotiate}
                 onChange={(e) => setNegotiate(e.target.value)}
-                placeholder="מה יכול לעבוד עבור שנינו? (למשל פעם בשבוע בלבד)"
-                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+                placeholder="מה יעבוד עבור שנינו? (למשל פעם בשבוע בלבד)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
               />
             </div>
           </div>
@@ -396,7 +396,7 @@ export default function CardsAndCommunicationModule({
                   className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1917] hover:underline"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copied ? 'הועתק' : 'העתק טיוטה'}</span>
+                  <span>{copied ? 'הועתק' : 'העתיקי טיוטה'}</span>
                 </button>
               </div>
               <p className="text-sm leading-relaxed text-[#1C1917]">{compiledScript}</p>
@@ -409,7 +409,7 @@ export default function CardsAndCommunicationModule({
               disabled={!describe.trim() && !assert.trim()}
               className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
             >
-              שמור תסריט שיחה
+              שמרי תסריט שיחה
             </button>
             {savedNotice && <span className="text-xs font-medium text-[#1E4D3B]">נשמר ביומן</span>}
           </div>
@@ -429,10 +429,10 @@ export default function CardsAndCommunicationModule({
                   <button
                     type="button"
                     onClick={() => onDeleteScript(s.id)}
-                    aria-label="מחק תסריט"
-                    className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                    aria-label="מחיקת תסריט"
+                    className="flex min-h-[44px] min-w-[44px] -ml-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
                 <p className="text-sm text-[#57534E]">

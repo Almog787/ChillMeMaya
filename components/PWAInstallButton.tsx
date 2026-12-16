@@ -47,7 +47,7 @@ export default function PWAInstallButton({
         ) : (
           <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
         )}
-        <span>{isInstallable ? 'התקן כאפליקציה' : 'הוסף למסך הבית'}</span>
+        <span>{isInstallable ? 'התקיני כאפליקציה' : 'הוסיפי למסך הבית'}</span>
       </button>
 
       {showGuide && (
@@ -66,7 +66,7 @@ export default function PWAInstallButton({
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                aria-label="סגור"
+                aria-label="סגירה"
                 className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#57534E] hover:bg-[#F2EFE9]"
               >
                 <X className="h-5 w-5" />
@@ -78,26 +78,26 @@ export default function PWAInstallButton({
                 <p className="font-medium">התקנה ב-iPhone / iPad (דפדפן Safari):</p>
                 <ol className="list-decimal pr-5 space-y-2 text-[#57534E]">
                   <li>
-                    הקש על כפתור השיתוף{' '}
+                    הקישי על כפתור השיתוף{' '}
                     <span className="inline-flex items-center gap-1 font-medium text-[#1C1917]">
                       (<Share className="h-3.5 w-3.5" aria-hidden="true" /> Share)
                     </span>{' '}
                     בתחתית הדפדפן.
                   </li>
                   <li>
-                    גלול מטה ובחר <strong className="text-[#1C1917]">״הוסף למסך הבית״</strong> (Add
+                    גללי מטה ובחרי <strong className="text-[#1C1917]">״הוסף למסך הבית״</strong> (Add
                     to Home Screen).
                   </li>
-                  <li>אשר — האפליקציה תופיע כאייקון עצמאי ותעבוד גם ללא חיבור לאינטרנט.</li>
+                  <li>אשרי — האפליקציה תופיע כאייקון עצמאי ותעבוד גם ללא חיבור לאינטרנט.</li>
                 </ol>
               </div>
             ) : (
               <div className="space-y-3 text-sm leading-relaxed text-[#1C1917]">
                 <p className="font-medium">התקנה ב-Android (Chrome) או במחשב:</p>
                 <ol className="list-decimal pr-5 space-y-2 text-[#57534E]">
-                  <li>פתח את תפריט הדפדפן (שלוש הנקודות בפינה) או לחץ על סמל ההתקנה בשורת הכתובת.</li>
+                  <li>פתחי את תפריט הדפדפן (שלוש הנקודות בפינה) או לחצי על סמל ההתקנה בשורת הכתובת.</li>
                   <li>
-                    בחר <strong className="text-[#1C1917]">״התקן אפליקציה״</strong> או{' '}
+                    בחרי <strong className="text-[#1C1917]">״התקן אפליקציה״</strong> או{' '}
                     <strong className="text-[#1C1917]">״הוסף למסך הבית״</strong>.
                   </li>
                   <li>לאחר ההתקנה היומן נפתח במסך מלא ללא שורת דפדפן ופועל גם אופליין.</li>
@@ -110,7 +110,7 @@ export default function PWAInstallButton({
               onClick={() => setShowGuide(false)}
               className="w-full min-h-[44px] rounded-lg bg-[#1E4D3B] py-2.5 text-sm font-medium text-white hover:bg-[#163A2C]"
             >
-              הבנתי, סגור
+              הבנתי, סגירה
             </button>
           </div>
         </div>
