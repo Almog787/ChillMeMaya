@@ -577,7 +577,7 @@ export default function JournalWorkspace() {
       <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] pt-8 pb-24 md:pb-8 no-print">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
           <p>
-            היומן של מאיה שקד · כלי כתיבה טיפולית וויסות עצמי · כל המידע נשמר מקומית בדפדפן
+            היומן של מאיה שקד · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית בדפדפן
             עם שמירה והעלאה של קובץ סטטוס JSON וייצוא ל-Word.
           </p>
           <button

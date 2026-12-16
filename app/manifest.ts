@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'היומן של מאיה שקד — יומן כתיבה וויסות',
     short_name: 'היומן של מאיה',
     description:
-      'יומן טיפולי, כתיבה אקספרסיבית, תיעוד מחשבות CBT, ויסות סומטי ומעקב הרגלים בעברית — עובד מקומית ואופליין.',
+      'יומן אישי, כתיבה אקספרסיבית, תיעוד מחשבות CBT, ויסות סומטי ומעקב הרגלים בעברית — עובד מקומית ואופליין.',
     start_url: root,
     scope: root,
     display: 'standalone',

@@ -60,7 +60,7 @@ export default function HeaderNav({
                 : 'border-transparent hover:text-[#1C1917]'
             }`}
           >
-            כלים טיפוליים
+            כלים ותרגול
           </button>
           <button
             type="button"

@@ -76,14 +76,14 @@ export default function HeroOverview({
           <div className="flex flex-col justify-between lg:col-span-6 py-1 sm:py-2">
             <div className="space-y-4 sm:space-y-6">
               <p className="text-xs font-medium tracking-wide text-[#57534E]">
-                מרחב תרגול וכתיבה טיפולית מבוסס ראיות · פועל מקומית ואופליין
+                מרחב כתיבה ותרגול מבוסס ראיות · פועל מקומית ואופליין
               </p>
               <h1 className="font-editorial text-3xl font-bold leading-[1.18] text-[#1C1917] sm:text-5xl">
-                היומן הטיפולי השלם לעבודה רגשית וקוגניטיבית יומיומית
+                יומן אישי לעבודה רגשית וקוגניטיבית יומיומית
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#57534E]">
-                כלי כתיבה טיפולית, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל
-                רשומה נשמרת מקומית בדפדפן, עם אפשרות גיבוי לקובץ וייצוא מסודר ל-Word.
+                כלי כתיבה, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל רשומה
+                נשמרת מקומית בדפדפן, עם אפשרות גיבוי לקובץ וייצוא מסודר ל-Word.
               </p>
             </div>
 
