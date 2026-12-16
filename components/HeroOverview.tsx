@@ -1,20 +1,11 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import {
-  ArrowLeft,
-  BookOpen,
-  Compass,
-  Download,
-  FileText,
-  Upload,
-} from 'lucide-react';
+import { ArrowLeft, BookOpen, Compass } from 'lucide-react';
 import { MODULES_META } from '@/lib/journal-data';
 import { JournalState, ModuleId } from '@/lib/journal-types';
-import { countAllNotes, createStatusJsonPayload, parseStatusJsonFile } from '@/lib/storage';
-import { exportNotesToWordDocx } from '@/lib/word-export';
-import PWAInstallButton from './PWAInstallButton';
+import { countAllNotes } from '@/lib/storage';
 import heroDeskImg from '@/src/assets/images/journal_hero_desk_1797417113856.jpg';
 import cbtCoverImg from '@/src/assets/images/cover_cbt_reflection_1797417113582.jpg';
 import somaticCoverImg from '@/src/assets/images/cover_somatic_grounding_1797417115594.jpg';
@@ -24,18 +15,14 @@ interface HeroOverviewProps {
   state: JournalState;
   onSelectModule: (id: ModuleId) => void;
   onOpenExport: () => void;
-  onImportState: (nextState: JournalState) => void;
 }
 
 export default function HeroOverview({
   state,
   onSelectModule,
   onOpenExport,
-  onImportState,
 }: HeroOverviewProps) {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [quickMsg, setQuickMsg] = useState<string | null>(null);
-  const statusFileInputRef = useRef<HTMLInputElement>(null);
 
   const totalEntries = countAllNotes(state);
 
@@ -43,47 +30,6 @@ export default function HeroOverview({
     ...state.dailyCheckins.map((d) => d.date),
     ...state.expressiveEntries.map((e) => e.date),
   ]).size;
-
-  const handleQuickDownloadJson = () => {
-    const payload = createStatusJsonPayload(state);
-    const blob = new Blob([payload], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `sofipsico-status-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    setQuickMsg('קובץ הסטטוס (JSON) הורד למכשיר.');
-    setTimeout(() => setQuickMsg(null), 3500);
-  };
-
-  const handleQuickUploadJson = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const parsed = parseStatusJsonFile(String(reader.result));
-      if (!parsed.state) {
-        setQuickMsg(parsed.error || 'קובץ לא תקין.');
-        return;
-      }
-      onImportState(parsed.state);
-      setQuickMsg(
-        `סטטוס שוחזר בהצלחה (${countAllNotes(parsed.state)} פתקים ורשומות) ונשמר מקומית.`
-      );
-      setTimeout(() => setQuickMsg(null), 4000);
-    };
-    reader.readAsText(file);
-    e.target.value = '';
-  };
-
-  const handleQuickExportWord = async () => {
-    await exportNotesToWordDocx(state, 'all');
-    setQuickMsg('הפתקים והרשומות יוצאו לקובץ Word (.docx).');
-    setTimeout(() => setQuickMsg(null), 3500);
-  };
 
   const featuredCollections: Array<{
     moduleId: ModuleId;
@@ -130,34 +76,33 @@ export default function HeroOverview({
           <div className="flex flex-col justify-between lg:col-span-6 py-1 sm:py-2">
             <div className="space-y-4 sm:space-y-6">
               <p className="text-xs font-medium tracking-wide text-[#57534E]">
-                מרחב תרגול וכתיבה טיפולית מבוסס ראיות · פועל מקומית ואופליין ללא AI
+                מרחב תרגול וכתיבה טיפולית מבוסס ראיות · פועל מקומית ואופליין
               </p>
               <h1 className="font-editorial text-3xl font-bold leading-[1.18] text-[#1C1917] sm:text-5xl">
                 היומן הטיפולי השלם לעבודה רגשית וקוגניטיבית יומיומית
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#57534E]">
-                כל כלי הכתיבה, הוויסות הסומטי, ה-CBT, ה-ACT והחמלה העצמית במקום אחד נקי ופרטי.
-                כל רשומה נשמרת מקומית בדפדפן, עם טעינה ושמירה של קובץ סטטוס JSON וייצוא מלא ל-Word.
+                כלי כתיבה טיפולית, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל
+                רשומה נשמרת מקומית בדפדפן, עם אפשרות גיבוי לקובץ וייצוא מסודר ל-Word.
               </p>
             </div>
 
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onSelectModule('daily')}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>התחל צ׳ק-אין יומי</span>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
-              <PWAInstallButton variant="subtle" alwaysShowGuideFallback />
               <button
                 type="button"
                 onClick={() => {
                   const el = document.getElementById('modules-directory');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-white px-5 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>סקור את 9 המודולים</span>
               </button>
@@ -189,9 +134,9 @@ export default function HeroOverview({
         {/* 4-column workspace status strip below hero split */}
         <div className="mt-10 grid grid-cols-2 gap-6 border-y border-[#E5E0D8] py-6 lg:grid-cols-4">
           <div className="space-y-1">
-            <p className="text-xs text-[#57534E]">מגוון מערכות במוצר</p>
+            <p className="text-xs text-[#57534E]">תחומי תרגול במרחב</p>
             <p className="font-editorial text-2xl font-bold text-[#1C1917]">
-              <span className="font-tabular">{MODULES_META.length}</span> מודולים מלאים
+              <span className="font-tabular">{MODULES_META.length}</span> כלים פעילים
             </p>
           </div>
           <div className="space-y-1">
@@ -207,63 +152,13 @@ export default function HeroOverview({
             </p>
           </div>
           <div className="space-y-1">
-            <p className="text-xs text-[#57534E]">מצב שמירה וניידות</p>
+            <p className="text-xs text-[#57534E]">שמירה וגיבוי</p>
             <button
               type="button"
               onClick={onOpenExport}
               className="font-editorial text-xl font-bold text-[#1E4D3B] hover:underline text-right"
             >
-              דפדפן + קובץ JSON + Word
-            </button>
-          </div>
-        </div>
-
-        {/* Direct User Status JSON & Word Export Strip */}
-        <div className="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white px-4 py-4 sm:px-5">
-          <div className="space-y-0.5">
-            <p className="text-sm font-semibold text-[#1C1917]">
-              ניהול סטטוס אישי וייצוא פתקים
-              {state.userName ? ` · ${state.userName}` : ''}
-            </p>
-            <p className="text-xs text-[#57534E]">
-              {quickMsg ||
-                'בנוסף לשמירה האוטומטית בדפדפן, ניתן לשמור ולהעלות קובץ סטטוס JSON או לייצא פתקים ל-Word.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
-            <button
-              type="button"
-              onClick={() => statusFileInputRef.current?.click()}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#1E4D3B] bg-[#FAF9F6] px-3.5 py-2 text-xs font-medium text-[#1E4D3B] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
-            >
-              <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>העלה סטטוס (JSON)</span>
-            </button>
-            <input
-              ref={statusFileInputRef}
-              type="file"
-              accept="application/json,.json"
-              onChange={handleQuickUploadJson}
-              className="hidden"
-            />
-
-            <button
-              type="button"
-              onClick={handleQuickDownloadJson}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>שמור סטטוס (JSON)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleQuickExportWord}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#8B5E34] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#734D29] whitespace-nowrap shrink-0"
-            >
-              <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>ייצא פתקים ל-Word</span>
+              שמור בדפדפן ומוכן לייצוא
             </button>
           </div>
         </div>
@@ -324,10 +219,10 @@ export default function HeroOverview({
         <div className="mb-8 border-b border-[#E5E0D8] pb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs text-[#57534E]">
-              אדריכלות המוצר המלאה · מבנה מוכן להשלמת 20 פריטים לקטגוריה
+              9 תחומי תרגול פעילים · עם מקום להוספה אישית בכל מאגר
             </p>
             <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-              כל {MODULES_META.length} המודולים במוצר
+              כל {MODULES_META.length} המודולים ביומן
             </h2>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs text-[#57534E]">

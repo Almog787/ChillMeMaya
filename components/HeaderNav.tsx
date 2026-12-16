@@ -6,6 +6,7 @@ import { ModuleId } from '@/lib/journal-types';
 interface HeaderNavProps {
   activeSection: 'overview' | 'workspace';
   activeModule: ModuleId;
+  unsavedBackupCount?: number;
   onSelectOverview: () => void;
   onJumpModule: (module: ModuleId) => void;
   onOpenExport: () => void;
@@ -14,6 +15,7 @@ interface HeaderNavProps {
 export default function HeaderNav({
   activeSection,
   activeModule,
+  unsavedBackupCount = 0,
   onSelectOverview,
   onJumpModule,
   onOpenExport,
@@ -86,8 +88,18 @@ export default function HeaderNav({
             type="button"
             onClick={onOpenExport}
             className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#1C1917] transition-colors"
+            title={
+              unsavedBackupCount > 0
+                ? `${unsavedBackupCount} רשומות חדשות טרם גובו לקובץ`
+                : undefined
+            }
           >
             סטטוס וייצוא
+            {unsavedBackupCount > 0 && (
+              <span className="font-tabular text-xs font-semibold text-[#8B5E34] mr-1">
+                ({unsavedBackupCount})
+              </span>
+            )}
           </button>
         </nav>
 

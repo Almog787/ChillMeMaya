@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Plus, Trash2 } from 'lucide-react';
+import { BookOpen, Check, Plus, Trash2 } from 'lucide-react';
 import { HabitItem, TriggerLogEntry } from '@/lib/journal-types';
 
 interface HabitsAndPatternsModuleProps {
@@ -12,6 +12,7 @@ interface HabitsAndPatternsModuleProps {
   onDeleteHabit: (habitId: string) => void;
   onAddTriggerLog: (entry: TriggerLogEntry) => void;
   onDeleteTriggerLog: (id: string) => void;
+  onViewResearch?: () => void;
 }
 
 function getLast7Days(): Array<{ iso: string; label: string }> {
@@ -39,6 +40,7 @@ export default function HabitsAndPatternsModule({
   onDeleteHabit,
   onAddTriggerLog,
   onDeleteTriggerLog,
+  onViewResearch,
 }: HabitsAndPatternsModuleProps) {
   const days = getLast7Days();
   const [newHabitTitle, setNewHabitTitle] = useState('');
@@ -94,9 +96,21 @@ export default function HabitsAndPatternsModule({
             לווסת אותם.
           </p>
         </div>
-        <div className="rounded-lg border border-[#E5E0D8] bg-white px-4 py-2.5 shrink-0">
-          <p className="text-xs text-[#57534E]">השלמה שבועית</p>
-          <p className="font-tabular text-xl font-bold text-[#1E4D3B]">{weeklyRate}%</p>
+        <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+          {onViewResearch && (
+            <button
+              type="button"
+              onClick={onViewResearch}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>למקור בספריית המחקר ←</span>
+            </button>
+          )}
+          <div className="rounded-lg border border-[#E5E0D8] bg-white px-4 py-2.5">
+            <p className="text-xs text-[#57534E]">השלמה שבועית</p>
+            <p className="font-tabular text-xl font-bold text-[#1E4D3B]">{weeklyRate}%</p>
+          </div>
         </div>
       </div>
 
@@ -104,7 +118,7 @@ export default function HabitsAndPatternsModule({
       <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-            מטריצת 7 הימים האחרונים ({habits.length}/20 הרגלים)
+            מאגר הרגלים אישי — 7 הימים האחרונים ({habits.length}/20)
           </h3>
 
           <form onSubmit={handleCreateHabit} className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">

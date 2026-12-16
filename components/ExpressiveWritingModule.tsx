@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { FileText, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { BookOpen, FileText, Pause, Play, Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { EXPRESSIVE_PROMPTS } from '@/lib/journal-data';
 import { CustomPrompt, ExpressiveEntry } from '@/lib/journal-types';
 import { getTodayISO } from '@/lib/storage';
@@ -13,6 +13,7 @@ interface ExpressiveWritingModuleProps {
   onDeleteEntry: (id: string) => void;
   onAddCustomPrompt: (prompt: CustomPrompt) => void;
   onExportWord: () => void;
+  onViewResearch?: () => void;
 }
 
 const PENNEBAKER_SECONDS = 15 * 60;
@@ -24,6 +25,7 @@ export default function ExpressiveWritingModule({
   onDeleteEntry,
   onAddCustomPrompt,
   onExportWord,
+  onViewResearch,
 }: ExpressiveWritingModuleProps) {
   const allPrompts = [
     ...EXPRESSIVE_PROMPTS,
@@ -132,20 +134,32 @@ export default function ExpressiveWritingModule({
         </div>
 
         {/* 4-day protocol indicator */}
-        <div className="rounded-lg border border-[#E5E0D8] bg-white px-4 py-3 shrink-0">
-          <p className="text-xs text-[#57534E]">התקדמות במחזור 4 ימים</p>
-          <div className="mt-1.5 flex items-center gap-2">
-            {[1, 2, 3, 4].map((day) => (
-              <span
-                key={day}
-                className={`h-2.5 w-7 rounded-sm ${
-                  uniqueDaysCompleted >= day ? 'bg-[#1E4D3B]' : 'bg-[#E5E0D8]'
-                }`}
-              />
-            ))}
-            <span className="font-tabular text-xs font-semibold text-[#1C1917] mr-1">
-              {Math.min(uniqueDaysCompleted, 4)}/4
-            </span>
+        <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+          {onViewResearch && (
+            <button
+              type="button"
+              onClick={onViewResearch}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap"
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>למקור בספריית המחקר ←</span>
+            </button>
+          )}
+          <div className="rounded-lg border border-[#E5E0D8] bg-white px-4 py-3">
+            <p className="text-xs text-[#57534E]">התקדמות במחזור 4 ימים</p>
+            <div className="mt-1.5 flex items-center gap-2">
+              {[1, 2, 3, 4].map((day) => (
+                <span
+                  key={day}
+                  className={`h-2.5 w-7 rounded-sm ${
+                    uniqueDaysCompleted >= day ? 'bg-[#1E4D3B]' : 'bg-[#E5E0D8]'
+                  }`}
+                />
+              ))}
+              <span className="font-tabular text-xs font-semibold text-[#1C1917] mr-1">
+                {Math.min(uniqueDaysCompleted, 4)}/4
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -155,7 +169,7 @@ export default function ExpressiveWritingModule({
         <div className="space-y-4 lg:col-span-4">
           <div className="flex items-center justify-between">
             <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-              ספריית הנחיות ({allPrompts.length}/20)
+              מאגר אישי ({allPrompts.length}/20 הנחיות)
             </h3>
             <button
               type="button"

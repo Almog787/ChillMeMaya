@@ -1,21 +1,25 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Trash2 } from 'lucide-react';
 import { BODY_LOCATIONS, EMOTIONS_LIST } from '@/lib/journal-data';
-import { DailyCheckinEntry } from '@/lib/journal-types';
+import { DailyCheckinEntry, ModuleId } from '@/lib/journal-types';
 import { getTodayISO } from '@/lib/storage';
 
 interface DailyCheckinModuleProps {
   entries: DailyCheckinEntry[];
   onAddEntry: (entry: DailyCheckinEntry) => void;
   onDeleteEntry: (id: string) => void;
+  onNavigateModule?: (module: ModuleId) => void;
+  onViewResearch?: () => void;
 }
 
 export default function DailyCheckinModule({
   entries,
   onAddEntry,
   onDeleteEntry,
+  onNavigateModule,
+  onViewResearch,
 }: DailyCheckinModuleProps) {
   const [timeOfDay, setTimeOfDay] = useState<'morning' | 'midday' | 'evening'>('morning');
   const [emotion, setEmotion] = useState(EMOTIONS_LIST[0].label);
@@ -28,7 +32,7 @@ export default function DailyCheckinModule({
   const [good2, setGood2] = useState('');
   const [good3, setGood3] = useState('');
   const [note, setNote] = useState('');
-  const [savedNotice, setSavedNotice] = useState(false);
+  const [savedEntry, setSavedEntry] = useState<DailyCheckinEntry | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,8 +56,7 @@ export default function DailyCheckinModule({
     setGood2('');
     setGood3('');
     setNote('');
-    setSavedNotice(true);
-    setTimeout(() => setSavedNotice(false), 3000);
+    setSavedEntry(newEntry);
   };
 
   // Build clean SVG trend data from last 10 entries
@@ -61,17 +64,29 @@ export default function DailyCheckinModule({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          01 · Seligman (Three Good Things, 2005) · Gollwitzer (Implementation Intention, 1999)
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          צ׳ק-אין יומי וטקס בוקר / ערב
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          מיפוי מהיר של מצב רגשי, תחושת גוף, שינה וכוונה התנהגותית אחת — או סגירת יום עם שלושה
-          דברים טובים שהתרחשו היום.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            01 · Seligman (Three Good Things, 2005) · Gollwitzer (Implementation Intention, 1999)
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            צ׳ק-אין יומי וטקס בוקר / ערב
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            מיפוי מהיר של מצב רגשי, תחושת גוף, שינה וכוונה התנהגותית אחת — או סגירת יום עם שלושה
+            דברים טובים שהתרחשו היום.
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
@@ -109,13 +124,13 @@ export default function DailyCheckinModule({
             <label className="block text-sm font-medium text-[#1C1917]">
               מהו הרגש המרכזי הנוכחי?
             </label>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
               {EMOTIONS_LIST.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setEmotion(item.label)}
-                  className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-medium transition-colors text-center whitespace-nowrap truncate ${
+                  className={`min-h-[44px] rounded-lg border px-2.5 py-2 text-xs font-medium leading-snug transition-colors text-center ${
                     emotion === item.label
                       ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
                       : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
@@ -130,11 +145,13 @@ export default function DailyCheckinModule({
           {/* Sliders */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <label htmlFor="chk-intensity" className="font-medium text-[#1C1917]">
                   עוצמת הרגש
                 </label>
-                <span className="font-tabular font-semibold text-[#1E4D3B]">{intensity}/10</span>
+                <span className="font-tabular font-semibold text-[#1E4D3B] whitespace-nowrap shrink-0">
+                  {intensity}/10
+                </span>
               </div>
               <input
                 id="chk-intensity"
@@ -148,11 +165,13 @@ export default function DailyCheckinModule({
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <label htmlFor="chk-energy" className="font-medium text-[#1C1917]">
                   רמת אנרגיה
                 </label>
-                <span className="font-tabular font-semibold text-[#1E4D3B]">{energy}/10</span>
+                <span className="font-tabular font-semibold text-[#1E4D3B] whitespace-nowrap shrink-0">
+                  {energy}/10
+                </span>
               </div>
               <input
                 id="chk-energy"
@@ -166,11 +185,13 @@ export default function DailyCheckinModule({
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs">
                 <label htmlFor="chk-sleep" className="font-medium text-[#1C1917]">
                   שעות שינה
                 </label>
-                <span className="font-tabular font-semibold text-[#1E4D3B]">{sleepHours} שע׳</span>
+                <span className="font-tabular font-semibold text-[#1E4D3B] whitespace-nowrap shrink-0">
+                  {sleepHours} שעות
+                </span>
               </div>
               <input
                 id="chk-sleep"
@@ -270,10 +291,55 @@ export default function DailyCheckinModule({
             >
               שמור צ׳ק-אין ביומן
             </button>
-            {savedNotice && (
+            {savedEntry && (
               <span className="text-xs font-medium text-[#1E4D3B]">הרשומה נשמרה מקומית בהצלחה</span>
             )}
           </div>
+
+          {savedEntry && onNavigateModule && (
+            <div className="rounded-xl border border-[#1E4D3B]/30 bg-[#F2EFE9]/70 p-4 space-y-3">
+              <p className="text-xs font-semibold text-[#1C1917]">
+                מעבר המשך ישיר מהצ׳ק-אין ({savedEntry.emotion}, עוצמה {savedEntry.intensity}/10):
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {(savedEntry.intensity >= 7 ||
+                  ['מתח / דאגה', 'הצפה', 'כעס / תסכול'].includes(savedEntry.emotion)) && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigateModule('somatic')}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#1E4D3B] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#163A2C]"
+                  >
+                    <span>המשך לוויסות נשימה ו-TIPP (04)</span>
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onNavigateModule('cbt')}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#FAF9F6]"
+                >
+                  <span>פירוק מחשבות CBT (03)</span>
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateModule('expressive')}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#FAF9F6]"
+                >
+                  <span>כתיבה אקספרסיבית (02)</span>
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateModule('compassion')}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#FAF9F6]"
+                >
+                  <span>חמלה עצמית (06)</span>
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
         </form>
 
         {/* Trend & History */}

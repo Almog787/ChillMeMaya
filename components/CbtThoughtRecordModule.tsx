@@ -10,6 +10,7 @@ interface CbtThoughtRecordModuleProps {
   onAddRecord: (record: CbtThoughtRecord) => void;
   onDeleteRecord: (id: string) => void;
   onExportWord: () => void;
+  onViewResearch?: () => void;
 }
 
 export default function CbtThoughtRecordModule({
@@ -17,6 +18,7 @@ export default function CbtThoughtRecordModule({
   onAddRecord,
   onDeleteRecord,
   onExportWord,
+  onViewResearch,
 }: CbtThoughtRecordModuleProps) {
   const [situation, setSituation] = useState('');
   const [emotion, setEmotion] = useState('');
@@ -68,17 +70,29 @@ export default function CbtThoughtRecordModule({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          03 · Aaron T. Beck (1979) · David D. Burns (Feeling Good, 1980)
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          תיעוד והבניית מחשבות CBT (7 שלבים)
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          יצירת מרווח בין האירוע לפרשנות האוטומטית: זיהוי עיוותי חשיבה, שקילת ראיות עובדתיות וניסוח
-          מחשבה מאוזנת ומציאותית יותר.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            03 · Aaron T. Beck (1979) · David D. Burns (Feeling Good, 1980)
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            תיעוד והבניית מחשבות CBT (7 שלבים)
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            יצירת מרווח בין האירוע לפרשנות האוטומטית: זיהוי עיוותי חשיבה, שקילת ראיות עובדתיות וניסוח
+            מחשבה מאוזנת ומציאותית יותר.
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">

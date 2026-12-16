@@ -517,8 +517,13 @@ export const DEFAULT_HABITS: HabitItem[] = [
   { id: 'hab-connect', title: 'שיחה או מפגש אנושי משמעותי', category: 'חיבור ושייכות', completedDates: [] },
 ];
 
+export type ResearchEvidenceType =
+  | 'מחקר אמפירי מבוקר'
+  | 'מסגרת קלינית ותיאורטית משלימה';
+
 export interface ResearchReference {
   id: string;
+  evidenceType: ResearchEvidenceType;
   topic: string;
   authors: string;
   year: string;
@@ -527,9 +532,21 @@ export interface ResearchReference {
   applicationInJournal: string;
 }
 
+export const MODULE_RESEARCH_MAP: Record<Exclude<ModuleId, 'research'>, string> = {
+  daily: 'res-seligman',
+  expressive: 'res-pennebaker',
+  cbt: 'res-beck-burns',
+  somatic: 'res-stanford-sigh',
+  act: 'res-hayes-act',
+  compassion: 'res-neff',
+  cards: 'res-linehan-dbt',
+  habits: 'res-gollwitzer',
+};
+
 export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   {
     id: 'res-beck-burns',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'הבניה קוגניטיבית ו-10 עיוותי חשיבה (CBT)',
     authors: 'Dr. Aaron T. Beck; Dr. David D. Burns',
     year: '1979 / 1980',
@@ -540,6 +557,7 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   },
   {
     id: 'res-pennebaker',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'פרוטוקול הכתיבה האקספרסיבית (4 ימים × 15 דקות)',
     authors: 'Dr. James W. Pennebaker & Sandra K. Beall',
     year: '1986',
@@ -550,6 +568,7 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   },
   {
     id: 'res-neff',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'שלושת מרכיבי החמלה העצמית',
     authors: 'Dr. Kristin Neff',
     year: '2003',
@@ -560,6 +579,7 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   },
   {
     id: 'res-stanford-sigh',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'האנחה הפיזיולוגית והארכת נשיפה',
     authors: 'Melis Yilmaz Balban, Andrew Huberman, David Spiegel et al.',
     year: '2023',
@@ -570,6 +590,7 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   },
   {
     id: 'res-linehan-dbt',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'מיומנויות ויסות מצוקה TIPP, STOP ו-DEAR MAN',
     authors: 'Dr. Marsha M. Linehan',
     year: '1993 / 2015',
@@ -580,6 +601,7 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   },
   {
     id: 'res-seligman',
+    evidenceType: 'מחקר אמפירי מבוקר',
     topic: 'שלושה דברים טובים וייחוס יומיומי (פסיכולוגיה חיובית)',
     authors: 'Dr. Martin E. P. Seligman, Tracy A. Steen, Nansook Park & Christopher Peterson',
     year: '2005',
@@ -587,5 +609,38 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
     keyFinding:
       'כתיבה יומית של שלושה דברים שהלכו כשורה והסבר מדוע הם קרו (Three Good Things) במשך שבוע נמצאה קשורה לעלייה ממושכת ברווחה הנפשית ולירידה בתסמיני דכדוך במעקב של חצי שנה.',
     applicationInJournal: 'מודול 01 — טקס הערב היומי עם שלוש נקודות האור.',
+  },
+  {
+    id: 'res-gollwitzer',
+    evidenceType: 'מחקר אמפירי מבוקר',
+    topic: 'כוונות יישום ותכנון "אם-אז" (Implementation Intentions)',
+    authors: 'Dr. Peter M. Gollwitzer',
+    year: '1999',
+    publication: 'American Psychologist (Vol. 54, No. 7, pp. 493–503)',
+    keyFinding:
+      'קישור מפורש בין רמז מצבי צפוי לבין פעולה מוגדרת ("אם יקרה מצב X, אפעל בדרך Y") יוצר אוטומציה אסטרטגית ומגדיל משמעותית את הסיכוי לביצוע הרגלים ופעולות יחסית להצבת מטרה כללית בלבד.',
+    applicationInJournal: 'מודולים 01 ו-08 — שדה הכוונה ההתנהגותית בבוקר ומעקב עוגני השגרה.',
+  },
+  {
+    id: 'res-hayes-act',
+    evidenceType: 'מחקר אמפירי מבוקר',
+    topic: 'תרפיית קבלה ומחויבות וגמישות פסיכולוגית (ACT Hexaflex)',
+    authors: 'Dr. Steven C. Hayes, Kirk D. Strosahl, Kelly G. Wilson & Jason B. Luoma',
+    year: '1999 / 2006',
+    publication: 'Behaviour Research and Therapy (2006) · Guilford Press (1999)',
+    keyFinding:
+      'במקום מאבק בתוכן המחשבות, יצירת הפרדה קוגניטיבית (Defusion), קבלה של אי-נוחות ופעולה מחויבת לאור ערכים אישיים מגבירות גמישות פסיכולוגית ומשפרות מדדי תפקוד ורווחה נפשית.',
+    applicationInJournal: 'מודול 05 — מצפן תחומי החיים ומעבדת ההפרדה הקוגניטיבית התלת-שלבית.',
+  },
+  {
+    id: 'res-jung-shadow',
+    evidenceType: 'מסגרת קלינית ותיאורטית משלימה',
+    topic: 'עבודת צל, השלכות ואינטגרציה אישית',
+    authors: 'Carl Gustav Jung',
+    year: '1951',
+    publication: 'Aion: Researches into the Phenomenology of the Self (Collected Works Vol. 9ii)',
+    keyFinding:
+      'מודל עומק פרשני-טיפולי המתמקד בחלקים באישיות שהודחקו לצורך הסתגלות חברתית ונוטים להתבטא כהשלכה או כתגובה רגשית חריפה כלפי הזולת. ההכרה בהם משמשת כלי רפלקטיבי משלים (לא ניסוי קליני מבוקר).',
+    applicationInJournal: 'מודול 06 — שאלות עבודת צל לחקר טריגרים, השלכות וקנאה.',
   },
 ];

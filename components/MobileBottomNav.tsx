@@ -7,6 +7,7 @@ import { ModuleId } from '@/lib/journal-types';
 interface MobileBottomNavProps {
   activeSection: 'overview' | 'workspace';
   activeModule: ModuleId;
+  unsavedBackupCount?: number;
   onSelectOverview: () => void;
   onSelectCheckin: () => void;
   onOpenModulesSheet: () => void;
@@ -16,6 +17,7 @@ interface MobileBottomNavProps {
 export default function MobileBottomNav({
   activeSection,
   activeModule,
+  unsavedBackupCount = 0,
   onSelectOverview,
   onSelectCheckin,
   onOpenModulesSheet,
@@ -70,7 +72,9 @@ export default function MobileBottomNav({
           className="flex min-h-[48px] flex-col items-center justify-center gap-1 text-[#57534E] transition-colors active:text-[#1E4D3B]"
         >
           <FolderDown className="h-5 w-5" aria-hidden="true" />
-          <span className="text-[11px] leading-none">סטטוס ו-Word</span>
+          <span className="text-[11px] leading-none">
+            סטטוס ו-Word{unsavedBackupCount > 0 ? ` (${unsavedBackupCount})` : ''}
+          </span>
         </button>
       </div>
     </nav>

@@ -30,6 +30,8 @@ export function getInitialState(): JournalState {
     activeModule: 'daily',
     lastSection: 'overview',
     lastUpdatedAt: new Date().toISOString(),
+    lastBackupAt: null,
+    notesCountAtLastBackup: 0,
     dailyCheckins: [],
     expressiveEntries: [],
     cbtRecords: [],
@@ -64,6 +66,9 @@ export function normalizeJournalState(parsed: Partial<JournalState>): JournalSta
     lastSection,
     lastUpdatedAt:
       typeof parsed.lastUpdatedAt === 'string' ? parsed.lastUpdatedAt : base.lastUpdatedAt,
+    lastBackupAt: typeof parsed.lastBackupAt === 'string' ? parsed.lastBackupAt : null,
+    notesCountAtLastBackup:
+      typeof parsed.notesCountAtLastBackup === 'number' ? parsed.notesCountAtLastBackup : 0,
     dailyCheckins: Array.isArray(parsed.dailyCheckins) ? parsed.dailyCheckins : [],
     expressiveEntries: Array.isArray(parsed.expressiveEntries) ? parsed.expressiveEntries : [],
     cbtRecords: Array.isArray(parsed.cbtRecords) ? parsed.cbtRecords : [],
@@ -82,10 +87,14 @@ export function normalizeJournalState(parsed: Partial<JournalState>): JournalSta
   };
 }
 
-export function parseStatusJsonFile(rawText: string): {
+export interface ParsedStatusPreview {
   state: JournalState | null;
+  exportedAt?: string;
+  schemaVersion?: number;
   error?: string;
-} {
+}
+
+export function parseStatusJsonFile(rawText: string): ParsedStatusPreview {
   try {
     const raw = JSON.parse(rawText) as unknown;
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -109,22 +118,103 @@ export function parseStatusJsonFile(rawText: string): {
       return { state: null, error: 'הקובץ אינו מכיל נתוני סטטוס של SofiPsico Journal.' };
     }
 
-    return { state: normalizeJournalState(payload) };
+    const exportedAt =
+      typeof candidate.exportedAt === 'string'
+        ? candidate.exportedAt
+        : typeof payload.lastUpdatedAt === 'string'
+          ? payload.lastUpdatedAt
+          : undefined;
+    const schemaVersion =
+      typeof candidate.schemaVersion === 'number'
+        ? candidate.schemaVersion
+        : typeof payload.version === 'number'
+          ? payload.version
+          : 1;
+
+    return {
+      state: normalizeJournalState(payload),
+      exportedAt,
+      schemaVersion,
+    };
   } catch {
     return { state: null, error: 'לא ניתן לפענח את קובץ ה-JSON.' };
   }
 }
 
+export function buildJsonBackupFilename(userName?: string): string {
+  const dateTag = getTodayISO();
+  const cleanName = (userName || '')
+    .trim()
+    .replace(/[^\u0590-\u05FFa-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 28);
+  return cleanName
+    ? `SofiPsico-backup-${cleanName}-${dateTag}.json`
+    : `SofiPsico-backup-${dateTag}.json`;
+}
+
 export function createStatusJsonPayload(state: JournalState): string {
+  const nowIso = new Date().toISOString();
+  const totalNotes = countAllNotes(state);
   const envelope = {
     schema: 'sofipsico-journal-status',
-    exportedAt: new Date().toISOString(),
+    schemaVersion: 2,
+    exportedAt: nowIso,
+    totalNotes,
     statusSnapshot: {
       ...state,
-      lastUpdatedAt: new Date().toISOString(),
+      lastUpdatedAt: nowIso,
+      lastBackupAt: nowIso,
+      notesCountAtLastBackup: totalNotes,
     },
   };
   return JSON.stringify(envelope, null, 2);
+}
+
+function mergeById<T extends { id: string }>(current: T[], incoming: T[]): T[] {
+  const seen = new Set<string>();
+  const merged: T[] = [];
+  for (const item of [...incoming, ...current]) {
+    if (!seen.has(item.id)) {
+      seen.add(item.id);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
+
+export function mergeJournalStates(current: JournalState, incoming: JournalState): JournalState {
+  const habitsMap = new Map(current.habits.map((h) => [h.id, h]));
+  for (const incHabit of incoming.habits) {
+    const existing = habitsMap.get(incHabit.id);
+    if (existing) {
+      habitsMap.set(incHabit.id, {
+        ...existing,
+        completedDates: Array.from(
+          new Set([...existing.completedDates, ...incHabit.completedDates])
+        ).sort(),
+      });
+    } else {
+      habitsMap.set(incHabit.id, incHabit);
+    }
+  }
+
+  return {
+    ...current,
+    userName: current.userName.trim() || incoming.userName.trim(),
+    lastUpdatedAt: new Date().toISOString(),
+    dailyCheckins: mergeById(current.dailyCheckins, incoming.dailyCheckins),
+    expressiveEntries: mergeById(current.expressiveEntries, incoming.expressiveEntries),
+    cbtRecords: mergeById(current.cbtRecords, incoming.cbtRecords),
+    somaticLogs: mergeById(current.somaticLogs, incoming.somaticLogs),
+    compassionEntries: mergeById(current.compassionEntries, incoming.compassionEntries),
+    dearManScripts: mergeById(current.dearManScripts, incoming.dearManScripts),
+    triggerLogs: mergeById(current.triggerLogs, incoming.triggerLogs),
+    customPrompts: mergeById(current.customPrompts, incoming.customPrompts),
+    favoriteCardIds: Array.from(new Set([...current.favoriteCardIds, ...incoming.favoriteCardIds])),
+    habits: Array.from(habitsMap.values()),
+    actDomains: incoming.actDomains.length > 0 ? incoming.actDomains : current.actDomains,
+  };
 }
 
 export function loadJournalState(): JournalState {
@@ -158,6 +248,27 @@ export function countAllNotes(state: JournalState): number {
     state.dearManScripts.length +
     state.triggerLogs.length
   );
+}
+
+export function getBackupReminderStatus(state: JournalState): {
+  shouldRemind: boolean;
+  unsavedCount: number;
+  daysSinceBackup: number | null;
+} {
+  const total = countAllNotes(state);
+  const unsavedCount = Math.max(0, total - (state.notesCountAtLastBackup || 0));
+  let daysSinceBackup: number | null = null;
+  if (state.lastBackupAt) {
+    const diffMs = Date.now() - new Date(state.lastBackupAt).getTime();
+    if (!Number.isNaN(diffMs)) {
+      daysSinceBackup = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    }
+  }
+  const shouldRemind =
+    total >= 5 &&
+    (unsavedCount >= 5 || (daysSinceBackup !== null && daysSinceBackup >= 7 && unsavedCount > 0));
+
+  return { shouldRemind, unsavedCount, daysSinceBackup };
 }
 
 export function buildMarkdownExport(state: JournalState): string {

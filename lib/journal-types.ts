@@ -114,6 +114,7 @@ export interface CustomPrompt {
   category: string;
   title: string;
   question: string;
+  followUp?: string;
 }
 
 export interface JournalState {
@@ -122,6 +123,8 @@ export interface JournalState {
   activeModule: ModuleId;
   lastSection: 'overview' | 'workspace';
   lastUpdatedAt: string;
+  lastBackupAt: string | null;
+  notesCountAtLastBackup: number;
   dailyCheckins: DailyCheckinEntry[];
   expressiveEntries: ExpressiveEntry[];
   cbtRecords: CbtThoughtRecord[];

@@ -1,34 +1,57 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Bookmark, Check, Copy, Shuffle, Trash2 } from 'lucide-react';
+import { Bookmark, BookOpen, Check, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
 import { REFLECTION_CARDS } from '@/lib/journal-data';
-import { DearManScript } from '@/lib/journal-types';
+import { CustomPrompt, DearManScript } from '@/lib/journal-types';
 
 interface CardsAndCommunicationModuleProps {
   favoriteCardIds: string[];
   scripts: DearManScript[];
+  customPrompts: CustomPrompt[];
   onToggleFavoriteCard: (id: string) => void;
   onAddScript: (script: DearManScript) => void;
   onDeleteScript: (id: string) => void;
+  onAddCustomCard: (card: CustomPrompt) => void;
+  onViewResearch?: () => void;
 }
 
 export default function CardsAndCommunicationModule({
   favoriteCardIds,
   scripts,
+  customPrompts,
   onToggleFavoriteCard,
   onAddScript,
   onDeleteScript,
+  onAddCustomCard,
+  onViewResearch,
 }: CardsAndCommunicationModuleProps) {
-  const categories = ['הכול', ...Array.from(new Set(REFLECTION_CARDS.map((c) => c.category)))];
+  const allCards = [
+    ...REFLECTION_CARDS,
+    ...customPrompts
+      .filter((p) => p.module === 'cards')
+      .map((p) => ({
+        id: p.id,
+        category: p.category || 'קלף אישי',
+        title: p.title,
+        question: p.question,
+        followUp: p.followUp || 'בחר/י פעולה קטנה אחת שנגזרת מההתבוננות הזו.',
+      })),
+  ];
+
+  const categories = ['הכול', ...Array.from(new Set(allCards.map((c) => c.category)))];
   const [selectedCategory, setSelectedCategory] = useState('הכול');
   const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [showAddCard, setShowAddCard] = useState(false);
+  const [newCardTitle, setNewCardTitle] = useState('');
+  const [newCardQuestion, setNewCardQuestion] = useState('');
+  const [newCardFollowUp, setNewCardFollowUp] = useState('');
 
   const visibleCards =
     selectedCategory === 'הכול'
-      ? REFLECTION_CARDS
-      : REFLECTION_CARDS.filter((c) => c.category === selectedCategory);
-  const currentCard = visibleCards[activeCardIndex % visibleCards.length] ?? REFLECTION_CARDS[0];
+      ? allCards
+      : allCards.filter((c) => c.category === selectedCategory);
+  const currentCard = visibleCards[activeCardIndex % visibleCards.length] ?? allCards[0];
   const isFavorite = favoriteCardIds.includes(currentCard.id);
 
   // DEAR MAN State
@@ -93,18 +116,49 @@ export default function CardsAndCommunicationModule({
     setTimeout(() => setSavedNotice(false), 3000);
   };
 
+  const handleCreateCard = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCardTitle.trim() || !newCardQuestion.trim()) return;
+    onAddCustomCard({
+      id: `cust-card-${Date.now()}`,
+      module: 'cards',
+      category: 'קלף אישי',
+      title: newCardTitle.trim(),
+      question: newCardQuestion.trim(),
+      followUp: newCardFollowUp.trim() || undefined,
+    });
+    setSelectedCategory('הכול');
+    setActiveCardIndex(allCards.length);
+    setNewCardTitle('');
+    setNewCardQuestion('');
+    setNewCardFollowUp('');
+    setShowAddCard(false);
+  };
+
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          07 · חפיסת קלפי התבוננות · Marsha Linehan — DBT DEAR MAN Interpersonal Effectiveness
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          קלפי עומק ותסריט שיחה אסרטיבית (DEAR MAN)
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          שליפת קלף מיקוד יומי והפיכת תובנה לתקשורת ישירה, ברורה ומכבדת בשיחות מאתגרות.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            07 · חפיסת קלפי התבוננות · Marsha Linehan — DBT DEAR MAN Interpersonal Effectiveness
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            קלפי עומק ותסריט שיחה אסרטיבית (DEAR MAN)
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            שליפת קלף מיקוד יומי והפיכת תובנה לתקשורת ישירה, ברורה ומכבדת בשיחות מאתגרות.
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -112,17 +166,73 @@ export default function CardsAndCommunicationModule({
         <div className="space-y-5 lg:col-span-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-              חפיסת קלפים ({REFLECTION_CARDS.length}/20)
+              מאגר אישי ({allCards.length}/20 קלפים)
             </h3>
-            <button
-              type="button"
-              onClick={handleDrawRandom}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
-            >
-              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>שלוף קלף הבא</span>
-            </button>
+            <div className="flex items-center gap-2">
+              {allCards.length < 20 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAddCard((v) => !v)}
+                  className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline"
+                >
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>הוסף קלף</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleDrawRandom}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+              >
+                <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>שלוף קלף הבא</span>
+              </button>
+            </div>
           </div>
+
+          {showAddCard && (
+            <form
+              onSubmit={handleCreateCard}
+              className="space-y-3 rounded-xl border border-[#E5E0D8] bg-white p-4"
+            >
+              <input
+                type="text"
+                value={newCardTitle}
+                onChange={(e) => setNewCardTitle(e.target.value)}
+                placeholder="כותרת הקלף האישי"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+              <textarea
+                rows={2}
+                value={newCardQuestion}
+                onChange={(e) => setNewCardQuestion(e.target.value)}
+                placeholder="שאלת ההתבוננות"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+              <input
+                type="text"
+                value={newCardFollowUp}
+                onChange={(e) => setNewCardFollowUp(e.target.value)}
+                placeholder="צעד המשך מוצע (רשות)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+              <div className="flex items-center gap-2">
+                <button
+                  type="submit"
+                  className="min-h-[40px] rounded-lg bg-[#1E4D3B] px-3.5 py-1.5 text-xs font-medium text-white"
+                >
+                  שמור לחפיסה
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAddCard(false)}
+                  className="min-h-[40px] px-2 text-xs text-[#57534E]"
+                >
+                  ביטול
+                </button>
+              </div>
+            </form>
+          )}
 
           <div className="flex flex-wrap gap-1.5">
             {categories.map((cat) => (

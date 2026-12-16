@@ -57,24 +57,128 @@ function subHeader(title: string): Paragraph {
   });
 }
 
-export type WordExportScope = 'all' | 'expressive' | 'cbt' | 'daily' | 'compassion';
+export type WordDateRange = 'all' | '7d' | '30d';
+export type WordExportModuleKey =
+  | 'daily'
+  | 'expressive'
+  | 'cbt'
+  | 'somatic'
+  | 'act'
+  | 'compassion'
+  | 'cards'
+  | 'habits';
+
+export interface WordExportOptions {
+  modules: WordExportModuleKey[];
+  dateRange: WordDateRange;
+}
+
+export const WORD_EXPORT_MODULE_LABELS: Array<{ id: WordExportModuleKey; label: string }> = [
+  { id: 'daily', label: '01. צ׳ק-אין יומי' },
+  { id: 'expressive', label: '02. כתיבה אקספרסיבית' },
+  { id: 'cbt', label: '03. תיעוד מחשבות CBT' },
+  { id: 'somatic', label: '04. ויסות סומטי ונשימה' },
+  { id: 'act', label: '05. מצפן ערכים ACT' },
+  { id: 'compassion', label: '06. חמלה עצמית ועבודת צל' },
+  { id: 'cards', label: '07. תסריטי DEAR MAN' },
+  { id: 'habits', label: '08. הרגלים וטריגרים' },
+];
+
+function isWithinRange(isoOrDate: string, range: WordDateRange): boolean {
+  if (range === 'all') return true;
+  const ts = new Date(isoOrDate).getTime();
+  if (Number.isNaN(ts)) return true;
+  const days = range === '7d' ? 7 : 30;
+  return Date.now() - ts <= days * 24 * 60 * 60 * 1000;
+}
+
+function getFilteredData(state: JournalState, options: WordExportOptions) {
+  const { modules, dateRange } = options;
+  return {
+    daily: modules.includes('daily')
+      ? state.dailyCheckins.filter((d) => isWithinRange(d.createdAt || d.date, dateRange))
+      : [],
+    expressive: modules.includes('expressive')
+      ? state.expressiveEntries.filter((e) => isWithinRange(e.createdAt || e.date, dateRange))
+      : [],
+    cbt: modules.includes('cbt')
+      ? state.cbtRecords.filter((c) => isWithinRange(c.createdAt, dateRange))
+      : [],
+    somatic: modules.includes('somatic')
+      ? state.somaticLogs.filter((s) => isWithinRange(s.createdAt, dateRange))
+      : [],
+    act: modules.includes('act') ? state.actDomains : [],
+    compassion: modules.includes('compassion')
+      ? state.compassionEntries.filter((c) => isWithinRange(c.createdAt, dateRange))
+      : [],
+    cards: modules.includes('cards')
+      ? state.dearManScripts.filter((s) => isWithinRange(s.createdAt, dateRange))
+      : [],
+    triggers: modules.includes('habits')
+      ? state.triggerLogs.filter((t) => isWithinRange(t.createdAt, dateRange))
+      : [],
+    habits: modules.includes('habits') ? state.habits : [],
+  };
+}
+
+export function countMatchingWordRecords(
+  state: JournalState,
+  options: WordExportOptions
+): number {
+  const filtered = getFilteredData(state, options);
+  const noteEntries =
+    filtered.daily.length +
+    filtered.expressive.length +
+    filtered.cbt.length +
+    filtered.somatic.length +
+    filtered.compassion.length +
+    filtered.cards.length +
+    filtered.triggers.length;
+
+  const hasActSelected = options.modules.includes('act') && noteEntries > 0;
+  const hasHabitsChecks =
+    options.modules.includes('habits') &&
+    filtered.habits.some((h) => h.completedDates.length > 0);
+
+  if (noteEntries > 0) return noteEntries;
+  if (hasHabitsChecks) return filtered.habits.filter((h) => h.completedDates.length > 0).length;
+  if (hasActSelected) return filtered.act.length;
+  // Allow exporting ACT specifically if user explicitly selected ONLY 'act'
+  if (options.modules.length === 1 && options.modules[0] === 'act') return state.actDomains.length;
+  return 0;
+}
 
 export async function exportNotesToWordDocx(
   state: JournalState,
-  scope: WordExportScope = 'all'
-): Promise<void> {
+  optionsOrScope: WordExportOptions | 'all' | 'expressive' | 'cbt' = 'all'
+): Promise<boolean> {
+  const options: WordExportOptions =
+    typeof optionsOrScope === 'string'
+      ? {
+          modules:
+            optionsOrScope === 'all'
+              ? ['daily', 'expressive', 'cbt', 'somatic', 'act', 'compassion', 'cards', 'habits']
+              : [optionsOrScope],
+          dateRange: 'all',
+        }
+      : optionsOrScope;
+
+  if (countMatchingWordRecords(state, options) === 0) {
+    return false;
+  }
+
+  const filtered = getFilteredData(state, options);
   const children: Paragraph[] = [];
 
-  const titleMap: Record<WordExportScope, string> = {
-    all: 'SofiPsico Journal — כל הפתקים והרשומות',
-    expressive: 'SofiPsico Journal — פתקי כתיבה אקספרסיבית',
-    cbt: 'SofiPsico Journal — תיעוד מחשבות CBT',
-    daily: 'SofiPsico Journal — רשומות צ׳ק-אין יומי',
-    compassion: 'SofiPsico Journal — פתקי חמלה עצמית ועבודת צל',
-  };
+  const rangeLabel =
+    options.dateRange === '7d'
+      ? '7 הימים האחרונים'
+      : options.dateRange === '30d'
+        ? '30 הימים האחרונים'
+        : 'כל הזמנים';
 
   children.push(
-    rtlParagraph(titleMap[scope], {
+    rtlParagraph('SofiPsico Journal — סיכום פתקים ורשומות', {
       bold: true,
       size: 38,
       color: '1E4D3B',
@@ -86,6 +190,7 @@ export async function exportNotesToWordDocx(
 
   const metaLine = [
     state.userName ? `משתמש/ת: ${state.userName}` : '',
+    `טווח: ${rangeLabel}`,
     `תאריך הפקה: ${new Date().toLocaleDateString('he-IL')}`,
   ]
     .filter(Boolean)
@@ -100,130 +205,140 @@ export async function exportNotesToWordDocx(
     })
   );
 
-  if (scope === 'all' || scope === 'daily') {
-    children.push(sectionHeader(`צ׳ק-אין יומי ופתקי בוקר/ערב (${state.dailyCheckins.length})`));
-    if (state.dailyCheckins.length === 0) {
-      children.push(rtlParagraph('אין רשומות צ׳ק-אין שמורות עדיין.', { color: '57534E' }));
-    } else {
-      for (const item of state.dailyCheckins) {
-        children.push(
-          subHeader(`${item.date} · ${item.emotion} (עוצמה ${item.intensity}/10, אנרגיה ${item.energy}/10)`)
-        );
-        if (item.bodyLocation) {
-          children.push(rtlParagraph(`תחושה בגוף: ${item.bodyLocation}`));
-        }
-        if (item.intention) {
-          children.push(rtlParagraph(`כוונה יומית: ${item.intention}`));
-        }
-        const goods = item.threeGoodThings.filter(Boolean);
-        if (goods.length > 0) {
-          children.push(rtlParagraph(`שלושה דברים טובים: ${goods.join(' | ')}`));
-        }
-        if (item.note) {
-          children.push(rtlParagraph(`פתק אישי: ${item.note}`));
-        }
+  if (options.modules.includes('daily') && filtered.daily.length > 0) {
+    children.push(sectionHeader(`צ׳ק-אין יומי ופתקי בוקר/ערב (${filtered.daily.length})`));
+    for (const item of filtered.daily) {
+      children.push(
+        subHeader(`${item.date} · ${item.emotion} (עוצמה ${item.intensity}/10, אנרגיה ${item.energy}/10)`)
+      );
+      if (item.bodyLocation) {
+        children.push(rtlParagraph(`תחושה בגוף: ${item.bodyLocation}`));
+      }
+      if (item.intention) {
+        children.push(rtlParagraph(`כוונה יומית: ${item.intention}`));
+      }
+      const goods = item.threeGoodThings.filter(Boolean);
+      if (goods.length > 0) {
+        children.push(rtlParagraph(`שלושה דברים טובים: ${goods.join(' | ')}`));
+      }
+      if (item.note) {
+        children.push(rtlParagraph(`פתק אישי: ${item.note}`));
       }
     }
   }
 
-  if (scope === 'all' || scope === 'expressive') {
+  if (options.modules.includes('expressive') && filtered.expressive.length > 0) {
     children.push(
-      sectionHeader(`כתיבה אקספרסיבית — פרוטוקול פנבייקר (${state.expressiveEntries.length})`)
+      sectionHeader(`כתיבה אקספרסיבית — פרוטוקול פנבייקר (${filtered.expressive.length})`)
     );
-    if (state.expressiveEntries.length === 0) {
-      children.push(rtlParagraph('אין פתקי כתיבה אקספרסיבית שמורים עדיין.', { color: '57534E' }));
-    } else {
-      for (const exp of state.expressiveEntries) {
-        children.push(
-          subHeader(`${exp.date} — ${exp.promptTitle} (${exp.wordCount} מילים)`)
-        );
-        children.push(
-          rtlParagraph(`מדד תחושה: לפני ${exp.preMood}/10 | אחרי ${exp.postMood}/10`, {
-            size: 20,
-            color: '57534E',
-          })
-        );
-        for (const para of exp.content.split(/\n+/)) {
-          if (para.trim()) children.push(rtlParagraph(para.trim()));
-        }
+    for (const exp of filtered.expressive) {
+      children.push(
+        subHeader(`${exp.date} — ${exp.promptTitle} (${exp.wordCount} מילים)`)
+      );
+      children.push(
+        rtlParagraph(`מדד תחושה: לפני ${exp.preMood}/10 | אחרי ${exp.postMood}/10`, {
+          size: 20,
+          color: '57534E',
+        })
+      );
+      for (const para of exp.content.split(/\n+/)) {
+        if (para.trim()) children.push(rtlParagraph(para.trim()));
       }
     }
   }
 
-  if (scope === 'all' || scope === 'cbt') {
-    children.push(sectionHeader(`תיעוד מחשבות CBT (${state.cbtRecords.length})`));
-    if (state.cbtRecords.length === 0) {
-      children.push(rtlParagraph('אין תיעודי CBT שמורים עדיין.', { color: '57534E' }));
-    } else {
-      for (const rec of state.cbtRecords) {
-        children.push(
-          subHeader(
-            `${new Date(rec.createdAt).toLocaleDateString('he-IL')} — ${rec.emotion} (${rec.initialIntensity}% ← ${rec.finalIntensity}%)`
-          )
-        );
-        children.push(rtlParagraph(`אירוע מפעיל: ${rec.situation}`));
-        children.push(rtlParagraph(`מחשבה אוטומטית: ${rec.automaticThought}`));
-        if (rec.distortions.length > 0) {
-          children.push(rtlParagraph(`עיוותי חשיבה: ${rec.distortions.join(', ')}`));
-        }
-        if (rec.evidenceFor) {
-          children.push(rtlParagraph(`ראיות בעד: ${rec.evidenceFor}`));
-        }
-        if (rec.evidenceAgainst) {
-          children.push(rtlParagraph(`ראיות נגד: ${rec.evidenceAgainst}`));
-        }
-        if (rec.balancedThought) {
-          children.push(rtlParagraph(`מחשבה מאוזנת: ${rec.balancedThought}`, { bold: true }));
-        }
+  if (options.modules.includes('cbt') && filtered.cbt.length > 0) {
+    children.push(sectionHeader(`תיעוד מחשבות CBT (${filtered.cbt.length})`));
+    for (const rec of filtered.cbt) {
+      children.push(
+        subHeader(
+          `${new Date(rec.createdAt).toLocaleDateString('he-IL')} — ${rec.emotion} (${rec.initialIntensity}% ← ${rec.finalIntensity}%)`
+        )
+      );
+      children.push(rtlParagraph(`אירוע מפעיל: ${rec.situation}`));
+      children.push(rtlParagraph(`מחשבה אוטומטית: ${rec.automaticThought}`));
+      if (rec.distortions.length > 0) {
+        children.push(rtlParagraph(`עיוותי חשיבה: ${rec.distortions.join(', ')}`));
+      }
+      if (rec.evidenceFor) {
+        children.push(rtlParagraph(`ראיות בעד: ${rec.evidenceFor}`));
+      }
+      if (rec.evidenceAgainst) {
+        children.push(rtlParagraph(`ראיות נגד: ${rec.evidenceAgainst}`));
+      }
+      if (rec.balancedThought) {
+        children.push(rtlParagraph(`מחשבה מאוזנת: ${rec.balancedThought}`, { bold: true }));
       }
     }
   }
 
-  if (scope === 'all' || scope === 'compassion') {
-    children.push(sectionHeader(`חמלה עצמית ועבודת צל (${state.compassionEntries.length})`));
-    if (state.compassionEntries.length === 0) {
-      children.push(rtlParagraph('אין פתקי חמלה עצמית שמורים עדיין.', { color: '57534E' }));
-    } else {
-      for (const comp of state.compassionEntries) {
-        children.push(
-          subHeader(`${new Date(comp.createdAt).toLocaleDateString('he-IL')} — ${comp.promptTitle}`)
-        );
-        if (comp.mindfulObservation) {
-          children.push(rtlParagraph(`קשיבות מאוזנת: ${comp.mindfulObservation}`));
-        }
-        if (comp.commonHumanity) {
-          children.push(rtlParagraph(`אנושיות משותפת: ${comp.commonHumanity}`));
-        }
-        if (comp.kindResponse) {
-          children.push(rtlParagraph(`מענה מיטיב: ${comp.kindResponse}`));
-        }
+  if (options.modules.includes('somatic') && filtered.somatic.length > 0) {
+    children.push(sectionHeader(`תרגולי ויסות סומטי ונשימה (${filtered.somatic.length})`));
+    for (const log of filtered.somatic) {
+      children.push(
+        subHeader(
+          `${new Date(log.createdAt).toLocaleDateString('he-IL')} — ${log.protocolName} (${log.cyclesCompleted} מחזורים)`
+        )
+      );
+      children.push(
+        rtlParagraph(`מדד עוררות: לפני ${log.preArousal}/10 | אחרי ${log.postArousal}/10`)
+      );
+      if (log.notes) children.push(rtlParagraph(`הערות גוף: ${log.notes}`));
+    }
+  }
+
+  if (options.modules.includes('compassion') && filtered.compassion.length > 0) {
+    children.push(sectionHeader(`חמלה עצמית ועבודת צל (${filtered.compassion.length})`));
+    for (const comp of filtered.compassion) {
+      children.push(
+        subHeader(`${new Date(comp.createdAt).toLocaleDateString('he-IL')} — ${comp.promptTitle}`)
+      );
+      if (comp.mindfulObservation) {
+        children.push(rtlParagraph(`קשיבות מאוזנת: ${comp.mindfulObservation}`));
+      }
+      if (comp.commonHumanity) {
+        children.push(rtlParagraph(`אנושיות משותפת: ${comp.commonHumanity}`));
+      }
+      if (comp.kindResponse) {
+        children.push(rtlParagraph(`מענה מיטיב: ${comp.kindResponse}`));
       }
     }
   }
 
-  if (scope === 'all') {
-    if (state.dearManScripts.length > 0) {
-      children.push(sectionHeader(`תסריטי תקשורת DEAR MAN (${state.dearManScripts.length})`));
-      for (const s of state.dearManScripts) {
-        children.push(subHeader(s.recipient));
-        const body = [s.describe, s.express, s.assert, s.reinforce, s.negotiate]
-          .filter(Boolean)
-          .join(' ');
-        if (body) children.push(rtlParagraph(body));
-      }
+  if (options.modules.includes('cards') && filtered.cards.length > 0) {
+    children.push(sectionHeader(`תסריטי תקשורת DEAR MAN (${filtered.cards.length})`));
+    for (const s of filtered.cards) {
+      children.push(subHeader(s.recipient));
+      const body = [s.describe, s.express, s.assert, s.reinforce, s.negotiate]
+        .filter(Boolean)
+        .join(' ');
+      if (body) children.push(rtlParagraph(body));
     }
+  }
 
-    if (state.triggerLogs.length > 0) {
-      children.push(sectionHeader(`יומן טריגרים (${state.triggerLogs.length})`));
-      for (const t of state.triggerLogs) {
+  if (options.modules.includes('habits') && (filtered.triggers.length > 0 || filtered.habits.some((h) => h.completedDates.length > 0))) {
+    if (filtered.triggers.length > 0) {
+      children.push(sectionHeader(`יומן טריגרים (${filtered.triggers.length})`));
+      for (const t of filtered.triggers) {
         children.push(subHeader(`${t.trigger} (יעילות ${t.outcomeRating}/5)`));
         if (t.reaction) children.push(rtlParagraph(`תגובה: ${t.reaction}`));
         if (t.copingUsed) children.push(rtlParagraph(`כלי ויסות: ${t.copingUsed}`));
       }
     }
+    const activeHabits = filtered.habits.filter((h) => h.completedDates.length > 0);
+    if (activeHabits.length > 0) {
+      children.push(sectionHeader('סיכום מעקב הרגלים'));
+      for (const h of activeHabits) {
+        children.push(
+          rtlParagraph(`${h.title} (${h.category}) — ${h.completedDates.length} ימי ביצוע מתועדים`)
+        );
+      }
+    }
+  }
 
+  if (options.modules.includes('act')) {
     children.push(sectionHeader('מצפן ערכים ACT'));
-    for (const d of state.actDomains) {
+    for (const d of filtered.act) {
       children.push(
         rtlParagraph(
           `${d.name}: חשיבות ${d.importance}/10 | מימוש ${d.alignment}/10 — צעד מחויב: ${d.committedAction}`
@@ -246,9 +361,10 @@ export async function exportNotesToWordDocx(
   const link = document.createElement('a');
   const dateTag = new Date().toISOString().slice(0, 10);
   link.href = url;
-  link.download = `sofipsico-notes-${scope}-${dateTag}.docx`;
+  link.download = `SofiPsico-notes-${options.dateRange}-${dateTag}.docx`;
   document.body.appendChild(link);
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
+  return true;
 }

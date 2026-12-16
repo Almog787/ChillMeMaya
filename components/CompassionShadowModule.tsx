@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { BookOpen, Plus, Trash2 } from 'lucide-react';
 import { COMPASSION_PROMPTS } from '@/lib/journal-data';
 import { CompassionEntry, CustomPrompt } from '@/lib/journal-types';
 
@@ -11,6 +11,7 @@ interface CompassionShadowModuleProps {
   onAddEntry: (entry: CompassionEntry) => void;
   onDeleteEntry: (id: string) => void;
   onAddCustomPrompt: (prompt: CustomPrompt) => void;
+  onViewResearch?: () => void;
 }
 
 export default function CompassionShadowModule({
@@ -19,6 +20,7 @@ export default function CompassionShadowModule({
   onAddEntry,
   onDeleteEntry,
   onAddCustomPrompt,
+  onViewResearch,
 }: CompassionShadowModuleProps) {
   const [filterType, setFilterType] = useState<'all' | 'self-compassion' | 'shadow-work'>('all');
 
@@ -90,17 +92,29 @@ export default function CompassionShadowModule({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          06 · Dr. Kristin Neff (Self-Compassion, 2003) · Jungian Shadow Reflection
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          חמלה עצמית ועבודת צל
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          במקום מלחמה בביקורת פנימית, תרגול שלושת עמודי החמלה של נף וחקר טריגרים והשלכות
-          לצמיחה מתוך קבלה מפוכחת.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            06 · Dr. Kristin Neff (Self-Compassion, 2003) · Jungian Shadow Reflection (מסגרת משלימה)
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            חמלה עצמית ועבודת צל
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            במקום מלחמה בביקורת פנימית, תרגול שלושת עמודי החמלה של נף (מחקר אמפירי) לצד חקר
+            טריגרים והשלכות בעבודת צל (מסגרת רפלקטיבית משלימה).
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -135,7 +149,7 @@ export default function CompassionShadowModule({
               className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>הוסף ({combinedPrompts.length}/20)</span>
+              <span>הוסף ({combinedPrompts.length}/20 אישי)</span>
             </button>
           </div>
 

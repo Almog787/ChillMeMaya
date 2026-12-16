@@ -1,14 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
+import { BookOpen } from 'lucide-react';
 import { ActValueDomain } from '@/lib/journal-types';
 
 interface ActValuesModuleProps {
   domains: ActValueDomain[];
   onUpdateDomain: (updated: ActValueDomain) => void;
+  onViewResearch?: () => void;
 }
 
-export default function ActValuesModule({ domains, onUpdateDomain }: ActValuesModuleProps) {
+export default function ActValuesModule({
+  domains,
+  onUpdateDomain,
+  onViewResearch,
+}: ActValuesModuleProps) {
   const [stickyThought, setStickyThought] = useState('');
   const [defusionStep, setDefusionStep] = useState(0);
 
@@ -46,17 +52,29 @@ export default function ActValuesModule({ domains, onUpdateDomain }: ActValuesMo
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          05 · Steven C. Hayes — Acceptance & Commitment Therapy (ACT Hexaflex)
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          מצפן ערכים, פעולה מחויבת והפרדה קוגניטיבית
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          ב-ACT, המטרה אינה להיאבק במחשבות לא נעימות אלא לפעול בכיוון הערכים האישיים שלך גם לצד אי-נוחות.
-          מפה כאן את הפער בין מה שחשוב לך למה שקורה בפועל.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            05 · Steven C. Hayes — Acceptance & Commitment Therapy (ACT Hexaflex)
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            מצפן ערכים, פעולה מחויבת והפרדה קוגניטיבית
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            ב-ACT, המטרה אינה להיאבק במחשבות לא נעימות אלא לפעול בכיוון הערכים האישיים שלך גם לצד אי-נוחות.
+            מפה כאן את הפער בין מה שחשוב לך למה שקורה בפועל.
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">

@@ -2,12 +2,17 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Download, FileText, Upload } from 'lucide-react';
-import { MODULES_META } from '@/lib/journal-data';
+import { MODULE_RESEARCH_MAP, MODULES_META } from '@/lib/journal-data';
 import { JournalState, ModuleId } from '@/lib/journal-types';
 import {
+  buildJsonBackupFilename,
+  countAllNotes,
   createStatusJsonPayload,
+  getBackupReminderStatus,
   getInitialState,
   loadJournalState,
+  mergeJournalStates,
+  ParsedStatusPreview,
   parseStatusJsonFile,
   saveJournalState,
 } from '@/lib/storage';
@@ -34,6 +39,8 @@ export default function JournalWorkspace() {
   const [exportOpen, setExportOpen] = useState(false);
   const [mobileModulesOpen, setMobileModulesOpen] = useState(false);
   const [railNotice, setRailNotice] = useState<string | null>(null);
+  const [railPendingImport, setRailPendingImport] = useState<ParsedStatusPreview | null>(null);
+  const [highlightedResearchId, setHighlightedResearchId] = useState<string | null>(null);
   const railFileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -51,8 +58,12 @@ export default function JournalWorkspace() {
 
   const activeSection = state.lastSection;
   const activeModule = state.activeModule;
+  const totalNotes = countAllNotes(state);
+  const backupReminder = getBackupReminderStatus(state);
+  const unsavedBackupCount = backupReminder.shouldRemind ? backupReminder.unsavedCount : 0;
 
   const handleJumpModule = (id: ModuleId) => {
+    setHighlightedResearchId(null);
     setState((prev) => ({
       ...prev,
       activeModule: id,
@@ -62,7 +73,19 @@ export default function JournalWorkspace() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleJumpResearch = (fromModule: Exclude<ModuleId, 'research'>) => {
+    setHighlightedResearchId(MODULE_RESEARCH_MAP[fromModule]);
+    setState((prev) => ({
+      ...prev,
+      activeModule: 'research',
+      lastSection: 'workspace',
+      lastUpdatedAt: new Date().toISOString(),
+    }));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSelectOverview = () => {
+    setHighlightedResearchId(null);
     setState((prev) => ({
       ...prev,
       lastSection: 'overview',
@@ -71,10 +94,36 @@ export default function JournalWorkspace() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleMarkBackedUp = () => {
+    setState((prev) => ({
+      ...prev,
+      lastBackupAt: new Date().toISOString(),
+      notesCountAtLastBackup: countAllNotes(prev),
+      lastUpdatedAt: new Date().toISOString(),
+    }));
+  };
+
   const handleImportState = (nextState: JournalState) => {
+    const importedNotes = countAllNotes(nextState);
+    const now = new Date().toISOString();
     setState({
       ...nextState,
-      lastUpdatedAt: new Date().toISOString(),
+      lastBackupAt: now,
+      notesCountAtLastBackup: importedNotes,
+      lastUpdatedAt: now,
+    });
+  };
+
+  const handleMergeState = (incomingState: JournalState) => {
+    const now = new Date().toISOString();
+    setState((prev) => {
+      const merged = mergeJournalStates(prev, incomingState);
+      return {
+        ...merged,
+        lastBackupAt: now,
+        notesCountAtLastBackup: countAllNotes(merged),
+        lastUpdatedAt: now,
+      };
     });
   };
 
@@ -84,11 +133,12 @@ export default function JournalWorkspace() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `sofipsico-status-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = buildJsonBackupFilename(state.userName);
     document.body.appendChild(link);
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+    handleMarkBackedUp();
     setRailNotice('קובץ הסטטוס נשמר');
     setTimeout(() => setRailNotice(null), 2500);
   };
@@ -101,14 +151,22 @@ export default function JournalWorkspace() {
       const res = parseStatusJsonFile(String(reader.result));
       if (!res.state) {
         setRailNotice(res.error || 'קובץ לא תקין');
+        setRailPendingImport(null);
         return;
       }
-      handleImportState(res.state);
-      setRailNotice('הסטטוס הועלה בהצלחה');
-      setTimeout(() => setRailNotice(null), 2500);
+      setRailPendingImport(res);
+      setRailNotice(null);
     };
     reader.readAsText(file);
     e.target.value = '';
+  };
+
+  const handleRailExportWord = async () => {
+    const exported = await exportNotesToWordDocx(state, 'all');
+    if (!exported) {
+      setRailNotice('אין עדיין רשומות לייצוא');
+      setTimeout(() => setRailNotice(null), 2500);
+    }
   };
 
   return (
@@ -116,6 +174,7 @@ export default function JournalWorkspace() {
       <HeaderNav
         activeSection={activeSection}
         activeModule={activeModule}
+        unsavedBackupCount={unsavedBackupCount}
         onSelectOverview={handleSelectOverview}
         onJumpModule={handleJumpModule}
         onOpenExport={() => setExportOpen(true)}
@@ -127,7 +186,6 @@ export default function JournalWorkspace() {
             state={state}
             onSelectModule={handleJumpModule}
             onOpenExport={() => setExportOpen(true)}
-            onImportState={handleImportState}
           />
         ) : (
           <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 sm:py-8 lg:px-10">
@@ -230,12 +288,55 @@ export default function JournalWorkspace() {
                     />
                     <button
                       type="button"
-                      onClick={() => exportNotesToWordDocx(state, 'all')}
-                      className="flex w-full items-center gap-2 rounded-lg bg-[#8B5E34] px-3 py-2 text-xs font-medium text-white hover:bg-[#734D29]"
+                      onClick={handleRailExportWord}
+                      disabled={totalNotes === 0}
+                      className="flex w-full items-center gap-2 rounded-lg bg-[#8B5E34] px-3 py-2 text-xs font-medium text-white hover:bg-[#734D29] disabled:opacity-45 disabled:cursor-not-allowed"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>ייצא הכול ל-Word</span>
                     </button>
+                    {railPendingImport && railPendingImport.state && (
+                      <div className="rounded-lg border border-[#1E4D3B]/30 bg-[#FAF9F6] p-2.5 space-y-2 text-xs">
+                        <p className="font-semibold text-[#1C1917]">
+                          קובץ תקין: {countAllNotes(railPendingImport.state)} רשומות
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!railPendingImport.state) return;
+                              handleMergeState(railPendingImport.state);
+                              setRailPendingImport(null);
+                              setRailNotice('הרשומות מוזגו');
+                              setTimeout(() => setRailNotice(null), 2500);
+                            }}
+                            className="rounded-md bg-[#1E4D3B] px-2.5 py-1 font-medium text-white"
+                          >
+                            מזג
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!railPendingImport.state) return;
+                              handleImportState(railPendingImport.state);
+                              setRailPendingImport(null);
+                              setRailNotice('הסטטוס הוחלף');
+                              setTimeout(() => setRailNotice(null), 2500);
+                            }}
+                            className="rounded-md border border-[#D6CFC5] bg-white px-2.5 py-1 font-medium text-[#1C1917]"
+                          >
+                            החלף
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setRailPendingImport(null)}
+                            className="rounded-md px-2 py-1 text-[#57534E] hover:underline"
+                          >
+                            ביטול
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     {railNotice && <p className="text-xs font-medium text-[#1E4D3B]">{railNotice}</p>}
                   </div>
                 </div>
@@ -258,6 +359,8 @@ export default function JournalWorkspace() {
                         dailyCheckins: prev.dailyCheckins.filter((d) => d.id !== id),
                       }))
                     }
+                    onNavigateModule={handleJumpModule}
+                    onViewResearch={() => handleJumpResearch('daily')}
                   />
                 )}
 
@@ -283,7 +386,10 @@ export default function JournalWorkspace() {
                         customPrompts: [...prev.customPrompts, prompt],
                       }))
                     }
-                    onExportWord={() => exportNotesToWordDocx(state, 'expressive')}
+                    onExportWord={() => {
+                      void exportNotesToWordDocx(state, 'expressive');
+                    }}
+                    onViewResearch={() => handleJumpResearch('expressive')}
                   />
                 )}
 
@@ -302,7 +408,10 @@ export default function JournalWorkspace() {
                         cbtRecords: prev.cbtRecords.filter((r) => r.id !== id),
                       }))
                     }
-                    onExportWord={() => exportNotesToWordDocx(state, 'cbt')}
+                    onExportWord={() => {
+                      void exportNotesToWordDocx(state, 'cbt');
+                    }}
+                    onViewResearch={() => handleJumpResearch('cbt')}
                   />
                 )}
 
@@ -321,6 +430,7 @@ export default function JournalWorkspace() {
                         somaticLogs: prev.somaticLogs.filter((l) => l.id !== id),
                       }))
                     }
+                    onViewResearch={() => handleJumpResearch('somatic')}
                   />
                 )}
 
@@ -335,6 +445,7 @@ export default function JournalWorkspace() {
                         ),
                       }))
                     }
+                    onViewResearch={() => handleJumpResearch('act')}
                   />
                 )}
 
@@ -360,6 +471,7 @@ export default function JournalWorkspace() {
                         customPrompts: [...prev.customPrompts, prompt],
                       }))
                     }
+                    onViewResearch={() => handleJumpResearch('compassion')}
                   />
                 )}
 
@@ -367,6 +479,7 @@ export default function JournalWorkspace() {
                   <CardsAndCommunicationModule
                     favoriteCardIds={state.favoriteCardIds}
                     scripts={state.dearManScripts}
+                    customPrompts={state.customPrompts}
                     onToggleFavoriteCard={(id) =>
                       setState((prev) => ({
                         ...prev,
@@ -387,6 +500,13 @@ export default function JournalWorkspace() {
                         dearManScripts: prev.dearManScripts.filter((s) => s.id !== id),
                       }))
                     }
+                    onAddCustomCard={(card) =>
+                      setState((prev) => ({
+                        ...prev,
+                        customPrompts: [...prev.customPrompts, card],
+                      }))
+                    }
+                    onViewResearch={() => handleJumpResearch('cards')}
                   />
                 )}
 
@@ -441,10 +561,13 @@ export default function JournalWorkspace() {
                         triggerLogs: prev.triggerLogs.filter((t) => t.id !== id),
                       }))
                     }
+                    onViewResearch={() => handleJumpResearch('habits')}
                   />
                 )}
 
-                {activeModule === 'research' && <ResearchAndGroundingModule />}
+                {activeModule === 'research' && (
+                  <ResearchAndGroundingModule highlightedResearchId={highlightedResearchId} />
+                )}
               </div>
             </div>
           </div>
@@ -470,6 +593,7 @@ export default function JournalWorkspace() {
       <MobileBottomNav
         activeSection={activeSection}
         activeModule={activeModule}
+        unsavedBackupCount={unsavedBackupCount}
         onSelectOverview={handleSelectOverview}
         onSelectCheckin={() => handleJumpModule('daily')}
         onOpenModulesSheet={() => setMobileModulesOpen(true)}
@@ -491,6 +615,8 @@ export default function JournalWorkspace() {
         onClose={() => setExportOpen(false)}
         onUpdateUserName={(userName) => setState((prev) => ({ ...prev, userName }))}
         onImportState={handleImportState}
+        onMergeState={handleMergeState}
+        onMarkBackedUp={handleMarkBackedUp}
         onResetAll={() => setState(getInitialState())}
       />
     </div>

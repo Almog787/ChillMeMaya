@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Check, Pause, Play, RotateCcw, Trash2 } from 'lucide-react';
+import { BookOpen, Check, Pause, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BREATHING_PROTOCOLS, DBT_CRISIS_SKILLS } from '@/lib/journal-data';
 import { SomaticLogEntry } from '@/lib/journal-types';
@@ -10,6 +10,7 @@ interface SomaticRegulationModuleProps {
   logs: SomaticLogEntry[];
   onAddLog: (log: SomaticLogEntry) => void;
   onDeleteLog: (id: string) => void;
+  onViewResearch?: () => void;
 }
 
 const SENSORY_STEPS = [
@@ -24,6 +25,7 @@ export default function SomaticRegulationModule({
   logs,
   onAddLog,
   onDeleteLog,
+  onViewResearch,
 }: SomaticRegulationModuleProps) {
   const [protocolId, setProtocolId] = useState(BREATHING_PROTOCOLS[0].id);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -93,17 +95,29 @@ export default function SomaticRegulationModule({
 
   return (
     <div className="space-y-10">
-      <div className="border-b border-[#E5E0D8] pb-5">
-        <p className="text-xs text-[#57534E]">
-          04 · Balban, Huberman et al. (Stanford 2023) · Marsha Linehan (DBT TIPP & STOP)
-        </p>
-        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-          ויסות סומטי, נשימה מונחית ומיומנויות DBT
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-          כאשר העוררות הגופנית גבוהה, ויסות מלמטה-למעלה דרך הנשימה, הטמפרטורה והחושים מרגיע את
-          מערכת העצבים מהר יותר מניתוח מחשבתי בלבד.
-        </p>
+      <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs text-[#57534E]">
+            04 · Balban, Huberman et al. (Stanford 2023) · Marsha Linehan (DBT TIPP & STOP)
+          </p>
+          <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+            ויסות סומטי, נשימה מונחית ומיומנויות DBT
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+            כאשר העוררות הגופנית גבוהה, ויסות מלמטה-למעלה דרך הנשימה, הטמפרטורה והחושים מרגיע את
+            מערכת העצבים מהר יותר מניתוח מחשבתי בלבד.
+          </p>
+        </div>
+        {onViewResearch && (
+          <button
+            type="button"
+            onClick={onViewResearch}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
+          >
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>למקור בספריית המחקר ←</span>
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
