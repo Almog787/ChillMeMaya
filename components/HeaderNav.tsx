@@ -23,12 +23,12 @@ export default function HeaderNav({
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E5E0D8] bg-[#FAF9F6]/95 backdrop-blur-sm no-print">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-6 py-4 lg:px-10">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2.5 md:gap-8 md:px-6 md:py-4 lg:px-10">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
           onClick={onSelectOverview}
-          className="font-editorial text-xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 hover:text-[#1E4D3B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D3B]"
+          className="font-editorial text-lg sm:text-xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 hover:text-[#1E4D3B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D3B] min-h-[40px] flex items-center"
         >
           סופי פסיקו
         </button>
@@ -96,7 +96,7 @@ export default function HeaderNav({
           <button
             type="button"
             onClick={() => onJumpModule('daily')}
-            className="rounded-lg bg-[#1E4D3B] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#163A2C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D3B]"
+            className="rounded-lg bg-[#1E4D3B] px-3.5 py-2 sm:px-4 min-h-[40px] sm:min-h-[44px] text-xs sm:text-sm font-medium text-white whitespace-nowrap shrink-0 hover:bg-[#163A2C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E4D3B]"
           >
             צ׳ק-אין עכשיו
           </button>

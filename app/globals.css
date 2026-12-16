@@ -16,6 +16,7 @@
     scroll-behavior: smooth;
     background-color: var(--paper-bg);
     color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -24,6 +25,7 @@
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-editorial {
@@ -34,6 +36,16 @@
   .font-tabular {
     font-family: var(--font-mono), monospace;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Prevent iOS Safari automatic zoom on input focus */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="search"],
+  textarea,
+  select {
+    font-size: 16px;
   }
 }
 

@@ -106,7 +106,7 @@ export default function CompassionShadowModule({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Prompt Library */}
         <div className="space-y-4 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
               {[
                 { id: 'all', label: 'הכול' },
@@ -119,7 +119,7 @@ export default function CompassionShadowModule({
                   onClick={() =>
                     setFilterType(t.id as 'all' | 'self-compassion' | 'shadow-work')
                   }
-                  className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap ${
+                  className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap ${
                     filterType === t.id
                       ? 'bg-white text-[#1C1917] shadow-sm'
                       : 'text-[#57534E]'
@@ -132,7 +132,7 @@ export default function CompassionShadowModule({
             <button
               type="button"
               onClick={() => setShowAddPrompt((v) => !v)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>הוסף ({combinedPrompts.length}/20)</span>
@@ -187,7 +187,7 @@ export default function CompassionShadowModule({
         {/* 3-Pillar Guided Reflection Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
         >
           <div className="border-b border-[#E5E0D8] pb-4 space-y-1.5">
             <p className="text-xs text-[#57534E]">{activePrompt.subtitle}</p>
@@ -239,11 +239,11 @@ export default function CompassionShadowModule({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
               disabled={!mindfulObservation.trim() && !kindResponse.trim()}
-              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
             >
               שמור תרגול חמלה
             </button>

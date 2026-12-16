@@ -85,7 +85,7 @@ export default function CbtThoughtRecordModule({
         {/* 7-Step CBT Thought Record Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
         >
           <div className="space-y-1.5">
             <label htmlFor="cbt-sit" className="block text-sm font-medium text-[#1C1917]">
@@ -167,7 +167,7 @@ export default function CbtThoughtRecordModule({
                       toggleDistortion(dist.name);
                       setActiveDistortionInfo(dist.id);
                     }}
-                    className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`min-h-[40px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                       active
                         ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
                         : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
@@ -242,11 +242,11 @@ export default function CbtThoughtRecordModule({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
               disabled={!situation.trim() || !automaticThought.trim()}
-              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               שמור תיעוד CBT
             </button>
@@ -258,7 +258,7 @@ export default function CbtThoughtRecordModule({
 
         {/* Reference Guide for Burns' 10 Distortions */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
             <div className="flex items-center gap-2 text-xs text-[#57534E]">
               <BookOpen className="h-4 w-4 text-[#1E4D3B]" aria-hidden="true" />
               <span>מדריך עיוותי החשיבה · 10 מתוך 10 (דיוויד ברנס)</span>

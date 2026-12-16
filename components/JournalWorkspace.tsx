@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, FileText, Upload } from 'lucide-react';
+import { ChevronDown, Download, FileText, Upload } from 'lucide-react';
 import { MODULES_META } from '@/lib/journal-data';
 import { JournalState, ModuleId } from '@/lib/journal-types';
 import {
@@ -24,11 +24,15 @@ import CardsAndCommunicationModule from './CardsAndCommunicationModule';
 import HabitsAndPatternsModule from './HabitsAndPatternsModule';
 import ResearchAndGroundingModule from './ResearchAndGroundingModule';
 import ExportAndPagesModal from './ExportAndPagesModal';
+import MobileBottomNav from './MobileBottomNav';
+import MobileModuleSheet from './MobileModuleSheet';
+import PwaManager from './PwaManager';
 
 export default function JournalWorkspace() {
   const [state, setState] = useState<JournalState>(getInitialState);
   const [hydrated, setHydrated] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [mobileModulesOpen, setMobileModulesOpen] = useState(false);
   const [railNotice, setRailNotice] = useState<string | null>(null);
   const railFileInputRef = useRef<HTMLInputElement>(null);
 
@@ -117,7 +121,7 @@ export default function JournalWorkspace() {
         onOpenExport={() => setExportOpen(true)}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 pb-20 md:pb-0">
         {activeSection === 'overview' ? (
           <HeroOverview
             state={state}
@@ -126,10 +130,35 @@ export default function JournalWorkspace() {
             onImportState={handleImportState}
           />
         ) : (
-          <div className="mx-auto max-w-[1280px] px-6 py-8 lg:px-10">
+          <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 sm:py-8 lg:px-10">
+            {/* Mobile Compact Module Switcher Bar */}
+            <div className="mb-5 flex items-center justify-between gap-2 md:hidden no-print">
+              <button
+                type="button"
+                onClick={() => setMobileModulesOpen(true)}
+                className="flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl border border-[#D6CFC5] bg-white px-4 py-2.5 text-right text-sm font-semibold text-[#1C1917]"
+              >
+                <span className="truncate">
+                  {MODULES_META.find((m) => m.id === activeModule)?.index}.{' '}
+                  {MODULES_META.find((m) => m.id === activeModule)?.title}
+                </span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#1E4D3B]" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setExportOpen(true)}
+                className="flex min-h-[44px] items-center justify-center rounded-xl border border-[#D6CFC5] bg-white px-3.5 text-xs font-medium text-[#1E4D3B] whitespace-nowrap shrink-0"
+              >
+                סטטוס ו-Word
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               {/* Studio Rail: Clean 9-module navigation + Status JSON / Word quick controls */}
-              <aside aria-label="תפריט מודולים" className="lg:col-span-3 no-print space-y-4">
+              <aside
+                aria-label="תפריט מודולים"
+                className="hidden md:block lg:col-span-3 no-print space-y-4"
+              >
                 <div className="sticky top-24 space-y-4">
                   <div className="space-y-2 rounded-xl border border-[#E5E0D8] bg-white p-3">
                     <div className="flex items-center justify-between px-2 py-1.5 border-b border-[#E5E0D8]">
@@ -422,8 +451,8 @@ export default function JournalWorkspace() {
         )}
       </main>
 
-      <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] py-8 no-print">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
+      <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] pt-8 pb-24 md:pb-8 no-print">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
           <p>
             SofiPsico Journal · כלי כתיבה טיפולית וויסות עצמי · כל המידע נשמר מקומית בדפדפן
             שלך עם שמירה והעלאה של קובץ סטטוס JSON וייצוא ל-Word.
@@ -431,12 +460,30 @@ export default function JournalWorkspace() {
           <button
             type="button"
             onClick={() => setExportOpen(true)}
-            className="font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
+            className="font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0 flex items-center"
           >
             סטטוס JSON וייצוא ל-Word
           </button>
         </div>
       </footer>
+
+      <MobileBottomNav
+        activeSection={activeSection}
+        activeModule={activeModule}
+        onSelectOverview={handleSelectOverview}
+        onSelectCheckin={() => handleJumpModule('daily')}
+        onOpenModulesSheet={() => setMobileModulesOpen(true)}
+        onOpenExport={() => setExportOpen(true)}
+      />
+
+      <MobileModuleSheet
+        isOpen={mobileModulesOpen}
+        activeModule={activeModule}
+        onClose={() => setMobileModulesOpen(false)}
+        onSelectModule={handleJumpModule}
+      />
+
+      <PwaManager />
 
       <ExportAndPagesModal
         isOpen={exportOpen}

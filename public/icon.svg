@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#1E4D3B" />
+  <!-- Open journal pages -->
+  <path
+    d="M128 156 C128 142 140 132 154 134 C194 138 232 154 256 176 C280 154 318 138 358 134 C372 132 384 142 384 156 L384 352 C384 364 374 374 362 374 C322 374 282 382 256 396 C230 382 190 374 150 374 C138 374 128 364 128 352 Z"
+    fill="#FAF9F6"
+  />
+  <!-- Center spine crease -->
+  <line x1="256" y1="174" x2="256" y2="394" stroke="#D6CFC5" stroke-width="6" stroke-linecap="round" />
+  <!-- Subtle writing lines on left page -->
+  <line x1="162" y1="208" x2="226" y2="216" stroke="#1E4D3B" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round" />
+  <line x1="162" y1="244" x2="226" y2="252" stroke="#1E4D3B" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round" />
+  <line x1="162" y1="280" x2="212" y2="286" stroke="#1E4D3B" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round" />
+  <!-- Bookmark ribbon accent on right page -->
+  <path d="M310 138 L310 246 L326 232 L342 246 L342 135 Z" fill="#8B5E34" />
+</svg>

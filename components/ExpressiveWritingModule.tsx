@@ -226,7 +226,7 @@ export default function ExpressiveWritingModule({
         {/* Writing Canvas */}
         <form
           onSubmit={handleSave}
-          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-8"
+          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-8"
         >
           {/* Timer & Metadata */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
@@ -237,38 +237,40 @@ export default function ExpressiveWritingModule({
               </h3>
             </div>
 
-            <div className="flex items-center gap-3 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3.5 py-2">
+            <div className="flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3.5 py-2">
               <span className="font-tabular text-lg font-semibold text-[#1C1917]">
                 {mins}:{secs}
               </span>
-              <button
-                type="button"
-                onClick={() => setIsRunning((r) => !r)}
-                className="inline-flex items-center gap-1 rounded-md bg-[#1E4D3B] px-3 py-1 text-xs font-medium text-white hover:bg-[#163A2C]"
-              >
-                {isRunning ? (
-                  <>
-                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>השהה</span>
-                  </>
-                ) : (
-                  <>
-                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>התחל 15 דק׳</span>
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsRunning(false);
-                  setSecondsLeft(PENNEBAKER_SECONDS);
-                }}
-                aria-label="איפוס טיימר"
-                className="p-1 text-[#57534E] hover:text-[#1C1917]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsRunning((r) => !r)}
+                  className="inline-flex min-h-[40px] items-center gap-1 rounded-md bg-[#1E4D3B] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#163A2C]"
+                >
+                  {isRunning ? (
+                    <>
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>השהה</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>התחל 15 דק׳</span>
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsRunning(false);
+                    setSecondsLeft(PENNEBAKER_SECONDS);
+                  }}
+                  aria-label="איפוס טיימר"
+                  className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-md text-[#57534E] hover:text-[#1C1917]"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </div>
             </div>
           </div>
 
@@ -325,11 +327,11 @@ export default function ExpressiveWritingModule({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
               disabled={!content.trim()}
-              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
             >
               שמור כתיבה אקספרסיבית
             </button>
@@ -341,7 +343,7 @@ export default function ExpressiveWritingModule({
       </div>
 
       {/* Saved Expressive Entries */}
-      <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+      <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
             ארכיון כתיבה אקספרסיבית ({entries.length})
@@ -349,7 +351,7 @@ export default function ExpressiveWritingModule({
           <button
             type="button"
             onClick={onExportWord}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
           >
             <FileText className="h-3.5 w-3.5 text-[#8B5E34]" aria-hidden="true" />
             <span>ייצא פתקים ל-Word</span>

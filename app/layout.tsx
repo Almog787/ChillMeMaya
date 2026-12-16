@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Frank_Ruhl_Libre, Heebo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -23,10 +23,31 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export const viewport: Viewport = {
+  themeColor: '#1E4D3B',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata: Metadata = {
   title: 'SofiPsico Journal — היומן הטיפולי השלם',
   description:
     'מרחב כתיבה טיפולית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית: תיעוד מחשבות CBT, כתיבה אקספרסיבית, מצפן ערכים ACT וכלים סומטיים.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'סופי פסיקו',
+  },
+  icons: {
+    icon: [
+      { url: `${basePath}/icon.svg`, type: 'image/svg+xml' },
+      { url: `${basePath}/pwa-192x192.png`, sizes: '192x192', type: 'image/png' },
+    ],
+    apple: `${basePath}/apple-touch-icon.png`,
+  },
   openGraph: {
     title: 'SofiPsico Journal — היומן הטיפולי השלם',
     description:

@@ -78,21 +78,21 @@ export default function DailyCheckinModule({
         {/* Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+          className="space-y-6 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E0D8] pb-4">
             <span className="text-sm font-semibold text-[#1C1917]">זמן הצ׳ק-אין</span>
-            <div className="flex items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
+            <div className="grid grid-cols-3 w-full sm:w-auto items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
               {[
                 { id: 'morning', label: 'טקס בוקר' },
-                { id: 'midday', label: 'עצירת אמצע יום' },
+                { id: 'midday', label: 'אמצע יום' },
                 { id: 'evening', label: 'סגירת ערב' },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTimeOfDay(t.id as 'morning' | 'midday' | 'evening')}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[40px] sm:min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     timeOfDay === t.id
                       ? 'bg-white text-[#1C1917] shadow-sm'
                       : 'text-[#57534E] hover:text-[#1C1917]'
@@ -115,7 +115,7 @@ export default function DailyCheckinModule({
                   key={item.id}
                   type="button"
                   onClick={() => setEmotion(item.label)}
-                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors text-center whitespace-nowrap truncate ${
+                  className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-medium transition-colors text-center whitespace-nowrap truncate ${
                     emotion === item.label
                       ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
                       : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
@@ -263,10 +263,10 @@ export default function DailyCheckinModule({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
             <button
               type="submit"
-              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
             >
               שמור צ׳ק-אין ביומן
             </button>
@@ -279,7 +279,7 @@ export default function DailyCheckinModule({
         {/* Trend & History */}
         <div className="space-y-6 lg:col-span-5">
           {/* SVG Trend Box */}
-          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
                 מגמת אנרגיה ועוצמת רגש

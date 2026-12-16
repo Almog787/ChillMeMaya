@@ -101,24 +101,24 @@ export default function HabitsAndPatternsModule({
       </div>
 
       {/* 7-Day Habit Matrix */}
-      <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
             מטריצת 7 הימים האחרונים ({habits.length}/20 הרגלים)
           </h3>
 
-          <form onSubmit={handleCreateHabit} className="flex flex-wrap items-center gap-2">
+          <form onSubmit={handleCreateHabit} className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <input
               type="text"
               value={newHabitTitle}
               onChange={(e) => setNewHabitTitle(e.target.value)}
               placeholder="הרגל ויסות חדש..."
-              className="rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-1.5 text-sm focus:border-[#1E4D3B] focus:outline-none"
+              className="rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none min-h-[44px]"
             />
             <select
               value={newHabitCat}
               onChange={(e) => setNewHabitCat(e.target.value)}
-              className="rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-2.5 py-2 text-xs min-h-[44px]"
             >
               <option value="בסיס גופני">בסיס גופני</option>
               <option value="ויסות עצבי">ויסות עצבי</option>
@@ -127,7 +127,7 @@ export default function HabitsAndPatternsModule({
             </select>
             <button
               type="submit"
-              className="inline-flex items-center gap-1 rounded-lg bg-[#1E4D3B] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#163A2C]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#1E4D3B] px-4 py-2 text-xs font-medium text-white hover:bg-[#163A2C]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>הוסף</span>
@@ -135,7 +135,82 @@ export default function HabitsAndPatternsModule({
           </form>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Thumb-Friendly Habit Cards */}
+        <div className="space-y-3 md:hidden">
+          {habits.map((habit) => {
+            const weekHits = days.filter((d) => habit.completedDates.includes(d.iso)).length;
+            const todayIso = days[days.length - 1].iso;
+            const doneToday = habit.completedDates.includes(todayIso);
+
+            return (
+              <div
+                key={habit.id}
+                className="rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-4 space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <p className="text-sm font-semibold text-[#1C1917]">{habit.title}</p>
+                    <p className="text-xs text-[#57534E]">
+                      {habit.category} ·{' '}
+                      <span className="font-tabular font-semibold text-[#1E4D3B]">
+                        {weekHits}/7 ימים
+                      </span>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onDeleteHabit(habit.id)}
+                    aria-label={`מחיקת ${habit.title}`}
+                    className="flex min-h-[44px] min-w-[44px] -ml-2 -mt-2 items-center justify-center rounded-lg text-[#8C857B] hover:text-[#9A3412]"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onToggleHabitDate(habit.id, todayIso)}
+                  className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border text-xs font-semibold transition-colors ${
+                    doneToday
+                      ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                      : 'border-[#1E4D3B] bg-white text-[#1E4D3B]'
+                  }`}
+                >
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <span>{doneToday ? 'בוצע היום' : 'סמן כהושלם היום'}</span>
+                </button>
+
+                <div className="grid grid-cols-7 gap-1 pt-1">
+                  {days.map((d) => {
+                    const checked = habit.completedDates.includes(d.iso);
+                    const shortDay = d.label.split(' ')[0];
+                    return (
+                      <button
+                        key={d.iso}
+                        type="button"
+                        onClick={() => onToggleHabitDate(habit.id, d.iso)}
+                        aria-label={`${habit.title} ${d.label}`}
+                        className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-md border text-[11px] font-medium transition-colors ${
+                          checked
+                            ? 'border-[#1E4D3B] bg-[#1E4D3B]/15 text-[#1E4D3B]'
+                            : 'border-[#E5E0D8] bg-white text-[#57534E]'
+                        }`}
+                      >
+                        <span>{shortDay}</span>
+                        <span className="h-3.5 flex items-center">
+                          {checked ? <Check className="h-3 w-3" /> : '·'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop 7-Day Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-right">
             <thead>
               <tr className="border-b border-[#E5E0D8] text-xs text-[#57534E]">

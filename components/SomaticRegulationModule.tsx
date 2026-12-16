@@ -108,14 +108,14 @@ export default function SomaticRegulationModule({
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Interactive Breathwork Pacer */}
-        <div className="space-y-6 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7">
+        <div className="space-y-6 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7">
           <div className="flex flex-wrap gap-2">
             {BREATHING_PROTOCOLS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectProtocol(item.id)}
-                className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                   protocolId === item.id
                     ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
                     : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
@@ -160,11 +160,11 @@ export default function SomaticRegulationModule({
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors"
               >
                 {isPlaying ? (
                   <>
@@ -186,7 +186,7 @@ export default function SomaticRegulationModule({
                   setPhaseElapsed(0);
                   setCyclesCompleted(0);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-4 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>איפוס</span>
@@ -234,11 +234,11 @@ export default function SomaticRegulationModule({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="מה השתנה בנשימה או בכתפיים?"
-                className="flex-1 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none"
+                className="flex-1 min-h-[44px] rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#1E4D3B] px-5 py-2 text-sm font-medium text-white hover:bg-[#163A2C] whitespace-nowrap shrink-0"
+                className="min-h-[44px] rounded-lg bg-[#1E4D3B] px-5 py-2 text-sm font-medium text-white hover:bg-[#163A2C] whitespace-nowrap shrink-0"
               >
                 תעד תרגול
               </button>
@@ -251,7 +251,7 @@ export default function SomaticRegulationModule({
 
         {/* 5-4-3-2-1 Sensory Grounding + DBT Skills */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
                 קרקוע חושי 5-4-3-2-1

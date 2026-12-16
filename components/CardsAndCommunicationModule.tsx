@@ -117,7 +117,7 @@ export default function CardsAndCommunicationModule({
             <button
               type="button"
               onClick={handleDrawRandom}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
             >
               <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
               <span>שלוף קלף הבא</span>
@@ -133,7 +133,7 @@ export default function CardsAndCommunicationModule({
                   setSelectedCategory(cat);
                   setActiveCardIndex(0);
                 }}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   selectedCategory === cat
                     ? 'bg-[#1E4D3B] text-white'
                     : 'bg-[#F2EFE9] text-[#57534E] hover:text-[#1C1917]'
@@ -144,7 +144,7 @@ export default function CardsAndCommunicationModule({
             ))}
           </div>
 
-          <div className="flex min-h-[300px] flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-6">
+          <div className="flex min-h-[300px] flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-6">
             <div className="flex items-center justify-between text-xs text-[#57534E]">
               <span>
                 {currentCard.category} ·{' '}
@@ -182,7 +182,7 @@ export default function CardsAndCommunicationModule({
         {/* DEAR MAN Conversation Builder */}
         <form
           onSubmit={handleSaveScript}
-          className="space-y-4 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+          className="space-y-4 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
         >
           <div className="border-b border-[#E5E0D8] pb-3">
             <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
@@ -293,11 +293,11 @@ export default function CardsAndCommunicationModule({
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-4 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
             <button
               type="submit"
               disabled={!describe.trim() && !assert.trim()}
-              className="rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto min-h-[44px] rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
             >
               שמור תסריט שיחה
             </button>

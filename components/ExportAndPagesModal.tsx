@@ -10,6 +10,7 @@ import {
   parseStatusJsonFile,
 } from '@/lib/storage';
 import { exportNotesToWordDocx, WordExportScope } from '@/lib/word-export';
+import PWAInstallButton from './PWAInstallButton';
 
 interface ExportAndPagesModalProps {
   isOpen: boolean;
@@ -110,13 +111,21 @@ export default function ExportAndPagesModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs no-print"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
+      onClick={onClose}
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6 space-y-6 shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-4">
+      <div
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-5 sm:p-6 space-y-5 sm:space-y-6 shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mx-auto h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden" />
+        <div className="flex items-start justify-between gap-3 border-b border-[#E5E0D8] pb-4">
           <div>
-            <h2 id="export-modal-title" className="font-editorial text-2xl font-bold text-[#1C1917]">
-              שמירת סטטוס (JSON) וייצוא פתקים ל-Word
+            <h2
+              id="export-modal-title"
+              className="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917]"
+            >
+              שמירת סטטוס (JSON), Word ואפליקציה
             </h2>
             <p className="text-xs text-[#57534E] mt-0.5">
               המידע נשמר אוטומטית בדפדפן, וניתן לשמור או להעלות קובץ סטטוס בין מכשירים.
@@ -126,7 +135,7 @@ export default function ExportAndPagesModal({
             type="button"
             onClick={onClose}
             aria-label="סגור חלונית"
-            className="rounded-lg p-1.5 text-[#57534E] hover:bg-[#F2EFE9] hover:text-[#1C1917]"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-[#57534E] hover:bg-[#F2EFE9] hover:text-[#1C1917]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -235,7 +244,7 @@ export default function ExportAndPagesModal({
             <button
               type="button"
               onClick={handleDownloadMarkdown}
-              className="flex items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-4 py-2.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-4 py-2.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>ייצוא טקסט Markdown (.md)</span>
@@ -244,7 +253,7 @@ export default function ExportAndPagesModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="flex items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-4 py-2.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-4 py-2.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
               <span>הדפסה / שמירה כ-PDF</span>
@@ -262,6 +271,20 @@ export default function ExportAndPagesModal({
             {errorMsg}
           </p>
         )}
+
+        {/* Section 3: Install as PWA Web App */}
+        <div className="rounded-xl border border-[#E5E0D8] bg-white p-5 space-y-3">
+          <div className="space-y-1">
+            <h3 className="font-editorial text-lg font-bold text-[#1C1917]">
+              התקנה כאפליקציית ווב (PWA)
+            </h3>
+            <p className="text-xs leading-relaxed text-[#57534E]">
+              ניתן להתקין את היומן ישירות על מסך הבית בטלפון (iOS ואנדרואיד) או במחשב לעבודה במסך
+              מלא ובמצב אופליין.
+            </p>
+          </div>
+          <PWAInstallButton variant="full" alwaysShowGuideFallback />
+        </div>
 
         {/* GitHub Pages Deployment Info */}
         <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 text-xs leading-relaxed text-[#57534E]">

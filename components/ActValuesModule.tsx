@@ -61,7 +61,7 @@ export default function ActValuesModule({ domains, onUpdateDomain }: ActValuesMo
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* SVG Values Compass Chart */}
-        <div className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-5">
+        <div className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-5">
           <div className="flex items-center justify-between">
             <h3 className="font-editorial text-xl font-bold text-[#1C1917]">מצפן תחומי החיים</h3>
             <span className="font-tabular text-xs text-[#57534E]">
@@ -69,8 +69,8 @@ export default function ActValuesModule({ domains, onUpdateDomain }: ActValuesMo
             </span>
           </div>
 
-          <div className="flex justify-center">
-            <svg viewBox="0 0 280 280" className="h-72 w-72 overflow-visible">
+          <div className="flex justify-center overflow-hidden">
+            <svg viewBox="-12 -10 304 300" className="h-64 w-64 sm:h-72 sm:w-72 overflow-visible">
               {[2, 4, 6, 8, 10].map((ring) => (
                 <circle
                   key={ring}
@@ -175,7 +175,7 @@ export default function ActValuesModule({ domains, onUpdateDomain }: ActValuesMo
                   <button
                     type="button"
                     onClick={() => setDefusionStep((s) => (s + 1) % 3)}
-                    className="rounded-md bg-[#1E4D3B] px-3 py-1.5 text-xs font-medium text-white"
+                    className="min-h-[44px] rounded-md bg-[#1E4D3B] px-4 py-2 text-xs font-medium text-white"
                   >
                     העבר לשלב הבא
                   </button>
