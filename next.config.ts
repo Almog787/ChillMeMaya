@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     ? {
         output: 'export' as const,
         basePath: basePath || undefined,
-        assetPrefix: basePath ? `${basePath}/` : undefined,
+        trailingSlash: true,
         images: {
           unoptimized: true,
         },
