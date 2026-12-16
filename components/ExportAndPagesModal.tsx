@@ -117,7 +117,7 @@ export default function ExportAndPagesModal({
     const md = buildMarkdownExport(state);
     downloadFile(
       md,
-      `SofiPsico-notes-${new Date().toISOString().slice(0, 10)}.md`,
+      `maya-journal-notes-${new Date().toISOString().slice(0, 10)}.md`,
       'text/markdown;charset=utf-8'
     );
     setErrorMsg(null);
@@ -212,7 +212,7 @@ export default function ExportAndPagesModal({
             type="text"
             value={state.userName}
             onChange={(e) => onUpdateUserName(e.target.value)}
-            placeholder="לדוגמה: דניאל"
+            placeholder="לדוגמה: מאיה"
             className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
           />
           <p className="text-xs text-[#57534E]">

@@ -269,7 +269,7 @@ export default function ExpressiveWritingModule({
                   ) : (
                     <>
                       <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>התחל 15 דק׳</span>
+                      <span>התחילי 15 דק׳</span>
                     </>
                   )}
                 </button>
@@ -298,7 +298,7 @@ export default function ExpressiveWritingModule({
               rows={11}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="התחל לכתוב כאן ברצף... בלי למחוק או לתקן ניסוחים. רק לעצמך."
+              placeholder="התחילי לכתוב כאן ברצף... בלי למחוק או לתקן ניסוחים. רק לעצמך."
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-4 text-base leading-relaxed text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
             />
             <div className="flex items-center justify-between text-xs text-[#57534E]">

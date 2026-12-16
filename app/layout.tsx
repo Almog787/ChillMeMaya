@@ -33,13 +33,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'SofiPsico Journal — היומן הטיפולי השלם',
+  title: 'היומן של מאיה שקד — מרחב כתיבה וויסות',
   description:
     'מרחב כתיבה טיפולית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית: תיעוד מחשבות CBT, כתיבה אקספרסיבית, מצפן ערכים ACT וכלים סומטיים.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'סופי פסיקו',
+    title: 'היומן של מאיה',
   },
   icons: {
     icon: [
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     apple: `${basePath}/apple-touch-icon.png`,
   },
   openGraph: {
-    title: 'SofiPsico Journal — היומן הטיפולי השלם',
+    title: 'היומן של מאיה שקד',
     description:
       'מרחב כתיבה טיפולית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SofiPsico Journal — היומן הטיפולי השלם',
+    title: 'היומן של מאיה שקד',
     description:
       'מרחב כתיבה טיפולית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית.',
   },

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sofipsico-journal-v1';
+const CACHE_NAME = 'maya-journal-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

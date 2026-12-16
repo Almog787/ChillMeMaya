@@ -140,6 +140,11 @@ export default function ResearchAndGroundingModule({
           })}
         </div>
       )}
+
+      <p className="border-t border-[#E5E0D8] pt-4 text-xs text-[#57534E]">
+        מקור השראה למבנה הכלים: SofiPsico Journal (journal-il.sofipsico.com), לצד הספרות המחקרית
+        והקלינית המצוטטת לעיל.
+      </p>
     </div>
   );
 }

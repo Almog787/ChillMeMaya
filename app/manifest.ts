@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
 
   return {
     id: root,
-    name: 'SofiPsico Journal — היומן הטיפולי',
-    short_name: 'סופי פסיקו',
+    name: 'היומן של מאיה שקד — יומן כתיבה וויסות',
+    short_name: 'היומן של מאיה',
     description:
       'יומן טיפולי, כתיבה אקספרסיבית, תיעוד מחשבות CBT, ויסות סומטי ומעקב הרגלים בעברית — עובד מקומית ואופליין.',
     start_url: root,

@@ -93,7 +93,7 @@ export default function HeroOverview({
                 onClick={() => onSelectModule('daily')}
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
               >
-                <span>התחל צ׳ק-אין יומי</span>
+                <span>התחילי צ׳ק-אין יומי</span>
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
@@ -124,7 +124,7 @@ export default function HeroOverview({
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center text-[#57534E]">
                   <BookOpen className="h-8 w-8 text-[#1E4D3B]" />
-                  <span className="font-editorial text-xl text-[#1C1917]">SofiPsico Journal</span>
+                  <span className="font-editorial text-xl text-[#1C1917]">היומן של מאיה שקד</span>
                 </div>
               )}
             </div>
@@ -227,7 +227,7 @@ export default function HeroOverview({
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs text-[#57534E]">
             <Compass className="h-4 w-4 text-[#1E4D3B]" aria-hidden="true" />
-            <span>לחץ על כל מודול לכניסה ישירה לכלי הפעיל</span>
+            <span>לחצי על כל מודול לכניסה ישירה לכלי הפעיל</span>
           </span>
         </div>
 

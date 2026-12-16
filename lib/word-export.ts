@@ -178,7 +178,7 @@ export async function exportNotesToWordDocx(
         : 'כל הזמנים';
 
   children.push(
-    rtlParagraph('SofiPsico Journal — סיכום פתקים ורשומות', {
+    rtlParagraph('היומן של מאיה שקד — סיכום פתקים ורשומות', {
       bold: true,
       size: 38,
       color: '1E4D3B',
@@ -189,7 +189,7 @@ export async function exportNotesToWordDocx(
   );
 
   const metaLine = [
-    state.userName ? `משתמש/ת: ${state.userName}` : '',
+    state.userName ? `פרופיל: ${state.userName}` : '',
     `טווח: ${rangeLabel}`,
     `תאריך הפקה: ${new Date().toLocaleDateString('he-IL')}`,
   ]
@@ -361,7 +361,7 @@ export async function exportNotesToWordDocx(
   const link = document.createElement('a');
   const dateTag = new Date().toISOString().slice(0, 10);
   link.href = url;
-  link.download = `SofiPsico-notes-${options.dateRange}-${dateTag}.docx`;
+  link.download = `maya-journal-notes-${options.dateRange}-${dateTag}.docx`;
   document.body.appendChild(link);
   link.click();
   link.remove();

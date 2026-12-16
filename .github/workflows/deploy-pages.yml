@@ -1,4 +1,4 @@
-name: Deploy SofiPsico Journal to GitHub Pages
+name: Deploy Maya Journal to GitHub Pages
 
 on:
   push:

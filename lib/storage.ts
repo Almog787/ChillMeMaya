@@ -1,7 +1,8 @@
 import { DEFAULT_ACT_DOMAINS, DEFAULT_HABITS } from './journal-data';
 import { JournalState, ModuleId } from './journal-types';
 
-const STORAGE_KEY = 'sofipsico_journal_state_v1';
+const STORAGE_KEY = 'maya_journal_state_v1';
+const LEGACY_STORAGE_KEY = 'sofipsico_journal_state_v1';
 
 const VALID_MODULES: ModuleId[] = [
   'daily',
@@ -115,7 +116,7 @@ export function parseStatusJsonFile(rawText: string): ParsedStatusPreview {
       typeof payload.userName === 'string';
 
     if (!hasRecognizedField) {
-      return { state: null, error: 'הקובץ אינו מכיל נתוני סטטוס של SofiPsico Journal.' };
+      return { state: null, error: 'הקובץ אינו מכיל נתוני סטטוס תקינים של היומן.' };
     }
 
     const exportedAt =
@@ -149,15 +150,15 @@ export function buildJsonBackupFilename(userName?: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 28);
   return cleanName
-    ? `SofiPsico-backup-${cleanName}-${dateTag}.json`
-    : `SofiPsico-backup-${dateTag}.json`;
+    ? `maya-journal-backup-${cleanName}-${dateTag}.json`
+    : `maya-journal-backup-${dateTag}.json`;
 }
 
 export function createStatusJsonPayload(state: JournalState): string {
   const nowIso = new Date().toISOString();
   const totalNotes = countAllNotes(state);
   const envelope = {
-    schema: 'sofipsico-journal-status',
+    schema: 'maya-journal-status',
     schemaVersion: 2,
     exportedAt: nowIso,
     totalNotes,
@@ -220,7 +221,9 @@ export function mergeJournalStates(current: JournalState, incoming: JournalState
 export function loadJournalState(): JournalState {
   if (typeof window === 'undefined') return getInitialState();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return getInitialState();
     const parsed = JSON.parse(raw) as Partial<JournalState>;
     return normalizeJournalState(parsed);
@@ -273,7 +276,7 @@ export function getBackupReminderStatus(state: JournalState): {
 
 export function buildMarkdownExport(state: JournalState): string {
   const lines: string[] = [];
-  lines.push('# SofiPsico Journal — ייצוא יומן ופתקים אישיים');
+  lines.push('# היומן של מאיה שקד — ייצוא יומן ופתקים אישיים');
   if (state.userName) lines.push(`שם / פרופיל: ${state.userName}`);
   lines.push(`תאריך ייצוא: ${new Date().toLocaleDateString('he-IL')}`);
   lines.push('');
