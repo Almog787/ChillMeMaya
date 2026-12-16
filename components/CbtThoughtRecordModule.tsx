@@ -1,0 +1,354 @@
+'use client';
+
+import React, { useState } from 'react';
+import { BookOpen, FileText, Trash2 } from 'lucide-react';
+import { COGNITIVE_DISTORTIONS } from '@/lib/journal-data';
+import { CbtThoughtRecord } from '@/lib/journal-types';
+
+interface CbtThoughtRecordModuleProps {
+  records: CbtThoughtRecord[];
+  onAddRecord: (record: CbtThoughtRecord) => void;
+  onDeleteRecord: (id: string) => void;
+  onExportWord: () => void;
+}
+
+export default function CbtThoughtRecordModule({
+  records,
+  onAddRecord,
+  onDeleteRecord,
+  onExportWord,
+}: CbtThoughtRecordModuleProps) {
+  const [situation, setSituation] = useState('');
+  const [emotion, setEmotion] = useState('');
+  const [initialIntensity, setInitialIntensity] = useState(75);
+  const [automaticThought, setAutomaticThought] = useState('');
+  const [selectedDistortions, setSelectedDistortions] = useState<string[]>([]);
+  const [evidenceFor, setEvidenceFor] = useState('');
+  const [evidenceAgainst, setEvidenceAgainst] = useState('');
+  const [balancedThought, setBalancedThought] = useState('');
+  const [finalIntensity, setFinalIntensity] = useState(40);
+  const [activeDistortionInfo, setActiveDistortionInfo] = useState(COGNITIVE_DISTORTIONS[0].id);
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const toggleDistortion = (name: string) => {
+    setSelectedDistortions((prev) =>
+      prev.includes(name) ? prev.filter((d) => d !== name) : [...prev, name]
+    );
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!situation.trim() || !automaticThought.trim()) return;
+    onAddRecord({
+      id: `cbt-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      situation: situation.trim(),
+      emotion: emotion.trim() || 'מתח / אי-נוחות',
+      initialIntensity,
+      automaticThought: automaticThought.trim(),
+      distortions: selectedDistortions,
+      evidenceFor: evidenceFor.trim(),
+      evidenceAgainst: evidenceAgainst.trim(),
+      balancedThought: balancedThought.trim(),
+      finalIntensity,
+    });
+    setSituation('');
+    setEmotion('');
+    setAutomaticThought('');
+    setSelectedDistortions([]);
+    setEvidenceFor('');
+    setEvidenceAgainst('');
+    setBalancedThought('');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
+  };
+
+  const currentDistortion =
+    COGNITIVE_DISTORTIONS.find((d) => d.id === activeDistortionInfo) ?? COGNITIVE_DISTORTIONS[0];
+
+  return (
+    <div className="space-y-10">
+      <div className="border-b border-[#E5E0D8] pb-5">
+        <p className="text-xs text-[#57534E]">
+          03 · Aaron T. Beck (1979) · David D. Burns (Feeling Good, 1980)
+        </p>
+        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+          תיעוד והבניית מחשבות CBT (7 שלבים)
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+          יצירת מרווח בין האירוע לפרשנות האוטומטית: זיהוי עיוותי חשיבה, שקילת ראיות עובדתיות וניסוח
+          מחשבה מאוזנת ומציאותית יותר.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* 7-Step CBT Thought Record Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+        >
+          <div className="space-y-1.5">
+            <label htmlFor="cbt-sit" className="block text-sm font-medium text-[#1C1917]">
+              1. האירוע המפעיל (מי, מה, מתי — כעובדות יבשות)
+            </label>
+            <textarea
+              id="cbt-sit"
+              rows={2}
+              value={situation}
+              onChange={(e) => setSituation(e.target.value)}
+              placeholder="לדוגמה: שלחתי מייל חשוב בבוקר ולא קיבלתי מענה עד הערב."
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="cbt-emo" className="block text-sm font-medium text-[#1C1917]">
+                2. הרגש שעלה
+              </label>
+              <input
+                id="cbt-emo"
+                type="text"
+                value={emotion}
+                onChange={(e) => setEmotion(e.target.value)}
+                placeholder="לדוגמה: חרדה, אשמה, דחייה"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2.5 text-sm focus:border-[#1E4D3B] focus:outline-none"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs">
+                <label htmlFor="cbt-init" className="font-medium text-[#1C1917]">
+                  עוצמה ראשונית
+                </label>
+                <span className="font-tabular font-semibold text-[#8B5E34]">
+                  {initialIntensity}%
+                </span>
+              </div>
+              <input
+                id="cbt-init"
+                type="range"
+                min={0}
+                max={100}
+                step={5}
+                value={initialIntensity}
+                onChange={(e) => setInitialIntensity(Number(e.target.value))}
+                className="w-full accent-[#8B5E34]"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="cbt-auto" className="block text-sm font-medium text-[#1C1917]">
+              3. המחשבה האוטומטית שעברה בראש
+            </label>
+            <textarea
+              id="cbt-auto"
+              rows={2}
+              value={automaticThought}
+              onChange={(e) => setAutomaticThought(e.target.value)}
+              placeholder="לדוגמה: עשיתי טעות גורלית והם מתעלמים ממני בכוונה."
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <span className="block text-sm font-medium text-[#1C1917]">
+              4. אילו מעיוותי החשיבה (לפי ברנס) מופיעים כאן?
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {COGNITIVE_DISTORTIONS.map((dist) => {
+                const active = selectedDistortions.includes(dist.name);
+                return (
+                  <button
+                    key={dist.id}
+                    type="button"
+                    onClick={() => {
+                      toggleDistortion(dist.name);
+                      setActiveDistortionInfo(dist.id);
+                    }}
+                    className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                      active
+                        ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                        : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
+                    }`}
+                  >
+                    {dist.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="cbt-for" className="block text-sm font-medium text-[#1C1917]">
+                5א. עובדות שתומכות במחשבה
+              </label>
+              <textarea
+                id="cbt-for"
+                rows={3}
+                value={evidenceFor}
+                onChange={(e) => setEvidenceFor(e.target.value)}
+                placeholder="רק עובדות נצפות, ללא השערות..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="cbt-against" className="block text-sm font-medium text-[#1C1917]">
+                5ב. עובדות שסותרות או מרחיבות את התמונה
+              </label>
+              <textarea
+                id="cbt-against"
+                rows={3}
+                value={evidenceAgainst}
+                onChange={(e) => setEvidenceAgainst(e.target.value)}
+                placeholder="מקרים קודמים, עומס של הצד השני, הסברים חלופיים..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="cbt-bal" className="block text-sm font-medium text-[#1C1917]">
+              6. מחשבה חלופית ומאוזנת (ריאליסטית, לא חיובית מאולצת)
+            </label>
+            <textarea
+              id="cbt-bal"
+              rows={2}
+              value={balancedThought}
+              onChange={(e) => setBalancedThought(e.target.value)}
+              placeholder="לדוגמה: העובדה שלא ענו עד הערב אינה מעידה על כעס; ייתכן עומס עבודה, ואוכל לבדוק בעדינות מחר."
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-2 border-t border-[#E5E0D8] pt-4">
+            <div className="flex justify-between text-xs">
+              <label htmlFor="cbt-final" className="font-medium text-[#1C1917]">
+                7. עוצמת הרגש לאחר ההבניה מחדש
+              </label>
+              <span className="font-tabular font-semibold text-[#1E4D3B]">{finalIntensity}%</span>
+            </div>
+            <input
+              id="cbt-final"
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={finalIntensity}
+              onChange={(e) => setFinalIntensity(Number(e.target.value))}
+              className="w-full accent-[#1E4D3B]"
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="submit"
+              disabled={!situation.trim() || !automaticThought.trim()}
+              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+            >
+              שמור תיעוד CBT
+            </button>
+            {savedNotice && (
+              <span className="text-xs font-medium text-[#1E4D3B]">התיעוד נשמר בהצלחה</span>
+            )}
+          </div>
+        </form>
+
+        {/* Reference Guide for Burns' 10 Distortions */}
+        <div className="space-y-6 lg:col-span-5">
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+            <div className="flex items-center gap-2 text-xs text-[#57534E]">
+              <BookOpen className="h-4 w-4 text-[#1E4D3B]" aria-hidden="true" />
+              <span>מדריך עיוותי החשיבה · 10 מתוך 10 (דיוויד ברנס)</span>
+            </div>
+
+            <select
+              aria-label="בחר עיוות חשיבה לעיון"
+              value={activeDistortionInfo}
+              onChange={(e) => setActiveDistortionInfo(e.target.value)}
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm font-medium text-[#1C1917]"
+            >
+              {COGNITIVE_DISTORTIONS.map((d, i) => (
+                <option key={d.id} value={d.id}>
+                  {i + 1}. {d.name} ({d.englishName})
+                </option>
+              ))}
+            </select>
+
+            <div className="space-y-3 border-t border-[#E5E0D8] pt-4">
+              <div>
+                <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                  {currentDistortion.name}
+                </h3>
+                <p className="text-xs text-[#57534E]">{currentDistortion.englishName}</p>
+              </div>
+              <p className="text-sm leading-relaxed text-[#1C1917]">
+                {currentDistortion.definition}
+              </p>
+              <div className="rounded-lg bg-[#F2EFE9] p-3.5 space-y-1">
+                <p className="text-xs font-semibold text-[#57534E]">דוגמה נפוצה</p>
+                <p className="text-sm text-[#1C1917]">{currentDistortion.example}</p>
+              </div>
+              <div className="rounded-lg border border-[#E5E0D8] p-3.5 space-y-1">
+                <p className="text-xs font-semibold text-[#1E4D3B]">שאלה סוקרטית להפרכה</p>
+                <p className="text-sm text-[#1C1917]">{currentDistortion.challengeQuestion}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Saved CBT Records */}
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                תיעודים קודמים ({records.length})
+              </h3>
+              <button
+                type="button"
+                onClick={onExportWord}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] whitespace-nowrap shrink-0"
+              >
+                <FileText className="h-3.5 w-3.5 text-[#8B5E34]" aria-hidden="true" />
+                <span>ייצא ל-Word</span>
+              </button>
+            </div>
+            {records.length === 0 ? (
+              <p className="text-sm text-[#57534E]">
+                טרם נשמרו תיעודי CBT. השלמת טופס אחד כבר מספקת נתונים להשוואת עוצמת הרגש.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E5E0D8] max-h-[380px] overflow-y-auto pl-1">
+                {records.map((rec) => (
+                  <div key={rec.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-[#57534E]">
+                        <span className="font-semibold text-[#1C1917]">{rec.emotion}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-tabular">
+                          {rec.initialIntensity}% ← {rec.finalIntensity}%
+                        </span>
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteRecord(rec.id)}
+                        aria-label="מחיקת תיעוד CBT"
+                        className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <p className="text-xs text-[#57534E]">מחשבה: {rec.automaticThought}</p>
+                    {rec.balancedThought && (
+                      <p className="text-sm text-[#1E4D3B]">איזון: {rec.balancedThought}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

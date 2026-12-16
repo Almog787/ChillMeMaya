@@ -1,0 +1,295 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
+import { COMPASSION_PROMPTS } from '@/lib/journal-data';
+import { CompassionEntry, CustomPrompt } from '@/lib/journal-types';
+
+interface CompassionShadowModuleProps {
+  entries: CompassionEntry[];
+  customPrompts: CustomPrompt[];
+  onAddEntry: (entry: CompassionEntry) => void;
+  onDeleteEntry: (id: string) => void;
+  onAddCustomPrompt: (prompt: CustomPrompt) => void;
+}
+
+export default function CompassionShadowModule({
+  entries,
+  customPrompts,
+  onAddEntry,
+  onDeleteEntry,
+  onAddCustomPrompt,
+}: CompassionShadowModuleProps) {
+  const [filterType, setFilterType] = useState<'all' | 'self-compassion' | 'shadow-work'>('all');
+
+  const combinedPrompts = [
+    ...COMPASSION_PROMPTS,
+    ...customPrompts
+      .filter((p) => p.module === 'compassion')
+      .map((p) => ({
+        id: p.id,
+        type: 'self-compassion' as const,
+        title: p.title,
+        subtitle: p.category,
+        prompt: p.question,
+      })),
+  ];
+
+  const filteredPrompts =
+    filterType === 'all'
+      ? combinedPrompts
+      : combinedPrompts.filter((p) => p.type === filterType);
+
+  const [selectedId, setSelectedId] = useState(combinedPrompts[0].id);
+  const [mindfulObservation, setMindfulObservation] = useState('');
+  const [commonHumanity, setCommonHumanity] = useState('');
+  const [kindResponse, setKindResponse] = useState('');
+  const [showAddPrompt, setShowAddPrompt] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const [newQuestion, setNewQuestion] = useState('');
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const activePrompt =
+    combinedPrompts.find((p) => p.id === selectedId) ?? combinedPrompts[0];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mindfulObservation.trim() && !kindResponse.trim()) return;
+    onAddEntry({
+      id: `comp-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      type: activePrompt.type,
+      promptTitle: activePrompt.title,
+      mindfulObservation: mindfulObservation.trim(),
+      commonHumanity: commonHumanity.trim(),
+      kindResponse: kindResponse.trim(),
+    });
+    setMindfulObservation('');
+    setCommonHumanity('');
+    setKindResponse('');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
+  };
+
+  const handleAddPrompt = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTitle.trim() || !newQuestion.trim()) return;
+    const p: CustomPrompt = {
+      id: `cust-comp-${Date.now()}`,
+      module: 'compassion',
+      category: 'התבוננות אישית',
+      title: newTitle.trim(),
+      question: newQuestion.trim(),
+    };
+    onAddCustomPrompt(p);
+    setSelectedId(p.id);
+    setNewTitle('');
+    setNewQuestion('');
+    setShowAddPrompt(false);
+  };
+
+  return (
+    <div className="space-y-10">
+      <div className="border-b border-[#E5E0D8] pb-5">
+        <p className="text-xs text-[#57534E]">
+          06 · Dr. Kristin Neff (Self-Compassion, 2003) · Jungian Shadow Reflection
+        </p>
+        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+          חמלה עצמית ועבודת צל
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+          במקום מלחמה בביקורת פנימית, תרגול שלושת עמודי החמלה של נף וחקר טריגרים והשלכות
+          לצמיחה מתוך קבלה מפוכחת.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Prompt Library */}
+        <div className="space-y-4 lg:col-span-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
+              {[
+                { id: 'all', label: 'הכול' },
+                { id: 'self-compassion', label: 'חמלה עצמית' },
+                { id: 'shadow-work', label: 'עבודת צל' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() =>
+                    setFilterType(t.id as 'all' | 'self-compassion' | 'shadow-work')
+                  }
+                  className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap ${
+                    filterType === t.id
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-[#57534E]'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowAddPrompt((v) => !v)}
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>הוסף ({combinedPrompts.length}/20)</span>
+            </button>
+          </div>
+
+          {showAddPrompt && (
+            <form
+              onSubmit={handleAddPrompt}
+              className="space-y-3 rounded-xl border border-[#E5E0D8] bg-white p-4"
+            >
+              <input
+                type="text"
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                placeholder="כותרת"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+              <textarea
+                rows={2}
+                value={newQuestion}
+                onChange={(e) => setNewQuestion(e.target.value)}
+                placeholder="שאלת עומק"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+              <button
+                type="submit"
+                className="rounded-lg bg-[#1E4D3B] px-3 py-1.5 text-xs font-medium text-white"
+              >
+                שמור שאלה
+              </button>
+            </form>
+          )}
+
+          <div className="divide-y divide-[#E5E0D8] rounded-xl border border-[#E5E0D8] bg-white">
+            {filteredPrompts.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setSelectedId(p.id)}
+                className={`w-full p-4 text-right transition-colors ${
+                  selectedId === p.id ? 'bg-[#F2EFE9]' : 'hover:bg-[#FAF9F6]'
+                }`}
+              >
+                <p className="text-xs text-[#57534E]">{p.subtitle}</p>
+                <p className="mt-0.5 text-sm font-semibold text-[#1C1917]">{p.title}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 3-Pillar Guided Reflection Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+        >
+          <div className="border-b border-[#E5E0D8] pb-4 space-y-1.5">
+            <p className="text-xs text-[#57534E]">{activePrompt.subtitle}</p>
+            <h3 className="font-editorial text-2xl font-bold text-[#1C1917]">
+              {activePrompt.title}
+            </h3>
+            <p className="text-sm leading-relaxed text-[#57534E]">{activePrompt.prompt}</p>
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="comp-mindful" className="block text-sm font-medium text-[#1C1917]">
+              1. קשיבות מאוזנת (תיאור הכאב או הטריגר בלי להקטין ובלי להעצים)
+            </label>
+            <textarea
+              id="comp-mindful"
+              rows={3}
+              value={mindfulObservation}
+              onChange={(e) => setMindfulObservation(e.target.value)}
+              placeholder="מה כואב, מכעיס או מעורר בי ביקורת כרגע?"
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="comp-humanity" className="block text-sm font-medium text-[#1C1917]">
+              2. אנושיות משותפת (איך הקושי הזה מחבר אותי לחוויה האנושית המשותפת?)
+            </label>
+            <textarea
+              id="comp-humanity"
+              rows={2}
+              value={commonHumanity}
+              onChange={(e) => setCommonHumanity(e.target.value)}
+              placeholder="רבים אחרים חווים רגע כזה של טעות, עומס או פגיעות..."
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label htmlFor="comp-kind" className="block text-sm font-medium text-[#1C1917]">
+              3. טוב-לב עצמי / תובנה מחבקת (מה הייתי אומר לחבר טוב בדיוק במצב הזה?)
+            </label>
+            <textarea
+              id="comp-kind"
+              rows={3}
+              value={kindResponse}
+              onChange={(e) => setKindResponse(e.target.value)}
+              placeholder="כתוב לעצמך משפט תמיכה כן, בגובה העיניים..."
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-4">
+            <button
+              type="submit"
+              disabled={!mindfulObservation.trim() && !kindResponse.trim()}
+              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
+            >
+              שמור תרגול חמלה
+            </button>
+            {savedNotice && (
+              <span className="text-xs font-medium text-[#1E4D3B]">התרגול נשמר ביומן</span>
+            )}
+          </div>
+        </form>
+      </div>
+
+      {/* Saved Compassion Entries */}
+      {entries.length > 0 && (
+        <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+          <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+            רשומות חמלה ועבודת צל ({entries.length})
+          </h3>
+          <div className="divide-y divide-[#E5E0D8]">
+            {entries.map((item) => (
+              <div key={item.id} className="py-4 first:pt-0 last:pb-0 space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#1C1917]">
+                    {item.promptTitle} ·{' '}
+                    <span className="font-normal text-[#57534E]">
+                      {new Date(item.createdAt).toLocaleDateString('he-IL')}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onDeleteEntry(item.id)}
+                    aria-label="מחיקת רשומה"
+                    className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                {item.mindfulObservation && (
+                  <p className="text-sm text-[#57534E]">תצפית: {item.mindfulObservation}</p>
+                )}
+                {item.kindResponse && (
+                  <p className="text-sm text-[#1E4D3B]">מענה מיטיב: {item.kindResponse}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

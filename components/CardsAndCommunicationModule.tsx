@@ -1,0 +1,338 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Bookmark, Check, Copy, Shuffle, Trash2 } from 'lucide-react';
+import { REFLECTION_CARDS } from '@/lib/journal-data';
+import { DearManScript } from '@/lib/journal-types';
+
+interface CardsAndCommunicationModuleProps {
+  favoriteCardIds: string[];
+  scripts: DearManScript[];
+  onToggleFavoriteCard: (id: string) => void;
+  onAddScript: (script: DearManScript) => void;
+  onDeleteScript: (id: string) => void;
+}
+
+export default function CardsAndCommunicationModule({
+  favoriteCardIds,
+  scripts,
+  onToggleFavoriteCard,
+  onAddScript,
+  onDeleteScript,
+}: CardsAndCommunicationModuleProps) {
+  const categories = ['הכול', ...Array.from(new Set(REFLECTION_CARDS.map((c) => c.category)))];
+  const [selectedCategory, setSelectedCategory] = useState('הכול');
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+
+  const visibleCards =
+    selectedCategory === 'הכול'
+      ? REFLECTION_CARDS
+      : REFLECTION_CARDS.filter((c) => c.category === selectedCategory);
+  const currentCard = visibleCards[activeCardIndex % visibleCards.length] ?? REFLECTION_CARDS[0];
+  const isFavorite = favoriteCardIds.includes(currentCard.id);
+
+  // DEAR MAN State
+  const [recipient, setRecipient] = useState('');
+  const [describe, setDescribe] = useState('');
+  const [express, setExpress] = useState('');
+  const [assert, setAssert] = useState('');
+  const [reinforce, setReinforce] = useState('');
+  const [mindfulAnchor, setMindfulAnchor] = useState('');
+  const [negotiate, setNegotiate] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const compiledScript = [
+    describe ? `${describe.trim()}` : '',
+    express ? `${express.trim()}` : '',
+    assert ? `${assert.trim()}` : '',
+    reinforce ? `${reinforce.trim()}` : '',
+    negotiate ? `${negotiate.trim()}` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const handleDrawRandom = () => {
+    const nextIdx = (activeCardIndex + 1) % visibleCards.length;
+    setActiveCardIndex(nextIdx);
+  };
+
+  const handleCopyScript = async () => {
+    if (!compiledScript) return;
+    try {
+      await navigator.clipboard.writeText(compiledScript);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures in restricted environments
+    }
+  };
+
+  const handleSaveScript = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!describe.trim() && !assert.trim()) return;
+    onAddScript({
+      id: `dm-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+      recipient: recipient.trim() || 'שיחה חשובה',
+      describe: describe.trim(),
+      express: express.trim(),
+      assert: assert.trim(),
+      reinforce: reinforce.trim(),
+      mindfulAnchor: mindfulAnchor.trim(),
+      negotiate: negotiate.trim(),
+    });
+    setRecipient('');
+    setDescribe('');
+    setExpress('');
+    setAssert('');
+    setReinforce('');
+    setMindfulAnchor('');
+    setNegotiate('');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
+  };
+
+  return (
+    <div className="space-y-10">
+      <div className="border-b border-[#E5E0D8] pb-5">
+        <p className="text-xs text-[#57534E]">
+          07 · חפיסת קלפי התבוננות · Marsha Linehan — DBT DEAR MAN Interpersonal Effectiveness
+        </p>
+        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+          קלפי עומק ותסריט שיחה אסרטיבית (DEAR MAN)
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+          שליפת קלף מיקוד יומי והפיכת תובנה לתקשורת ישירה, ברורה ומכבדת בשיחות מאתגרות.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Interactive Reflection Card Deck */}
+        <div className="space-y-5 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+              חפיסת קלפים ({REFLECTION_CARDS.length}/20)
+            </h3>
+            <button
+              type="button"
+              onClick={handleDrawRandom}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+            >
+              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>שלוף קלף הבא</span>
+            </button>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setActiveCardIndex(0);
+                }}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                  selectedCategory === cat
+                    ? 'bg-[#1E4D3B] text-white'
+                    : 'bg-[#F2EFE9] text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex min-h-[300px] flex-col justify-between rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-6">
+            <div className="flex items-center justify-between text-xs text-[#57534E]">
+              <span>
+                {currentCard.category} ·{' '}
+                <span className="font-tabular">
+                  {(activeCardIndex % visibleCards.length) + 1}/{visibleCards.length}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => onToggleFavoriteCard(currentCard.id)}
+                aria-label="שמור קלף למועדפים"
+                className={`inline-flex items-center gap-1 text-xs font-medium ${
+                  isFavorite ? 'text-[#8B5E34]' : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                <Bookmark className="h-3.5 w-3.5" />
+                <span>{isFavorite ? 'נשמר' : 'שמור'}</span>
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="font-editorial text-2xl font-bold text-[#1C1917]">
+                {currentCard.title}
+              </h4>
+              <p className="text-base leading-relaxed text-[#1C1917]">{currentCard.question}</p>
+            </div>
+
+            <div className="border-t border-[#E5E0D8] pt-4">
+              <p className="text-xs font-semibold text-[#1E4D3B]">צעד המשך מוצע</p>
+              <p className="mt-1 text-sm text-[#57534E]">{currentCard.followUp}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* DEAR MAN Conversation Builder */}
+        <form
+          onSubmit={handleSaveScript}
+          className="space-y-4 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+        >
+          <div className="border-b border-[#E5E0D8] pb-3">
+            <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+              בונה שיחה אסרטיבית — DEAR MAN
+            </h3>
+            <p className="text-xs text-[#57534E]">
+              ניסוח ברור של בקשה או גבול ללא התגוננות וללא האשמה.
+            </p>
+          </div>
+
+          <input
+            type="text"
+            value={recipient}
+            onChange={(e) => setRecipient(e.target.value)}
+            placeholder="מול מי מתקיימת השיחה? (לדוגמה: מנהל, בת זוג, הורה)"
+            className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm focus:border-[#1E4D3B] focus:outline-none"
+          />
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                D — תיאור עובדתי (Describe)
+              </label>
+              <textarea
+                rows={2}
+                value={describe}
+                onChange={(e) => setDescribe(e.target.value)}
+                placeholder="כאשר השבוע הישיבות נקבעו אחרי 18:00..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                E — ביטוי רגש (Express)
+              </label>
+              <textarea
+                rows={2}
+                value={express}
+                onChange={(e) => setExpress(e.target.value)}
+                placeholder="הרגשתי עומס ותסכול כי חשוב לי להיות נוכח..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                A — בקשה מפורשת (Assert)
+              </label>
+              <textarea
+                rows={2}
+                value={assert}
+                onChange={(e) => setAssert(e.target.value)}
+                placeholder="אבקש שנקבע את שיחות העדכון עד השעה 17:00."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                R — תועלת הדדית (Reinforce)
+              </label>
+              <textarea
+                rows={2}
+                value={reinforce}
+                onChange={(e) => setReinforce(e.target.value)}
+                placeholder="כך אוכל להגיע מרוכז יותר ולסיים את המשימות בזמן."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                M — עוגן מיקוד מול הסחות (Mindful)
+              </label>
+              <input
+                type="text"
+                value={mindfulAnchor}
+                onChange={(e) => setMindfulAnchor(e.target.value)}
+                placeholder="משפט לחזור אליו: ״אני מבין, ועדיין חשוב לי ש...״"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                N — הצעה למשא ומתן (Negotiate)
+              </label>
+              <input
+                type="text"
+                value={negotiate}
+                onChange={(e) => setNegotiate(e.target.value)}
+                placeholder="מה יכול לעבוד עבור שנינו? (למשל פעם בשבוע בלבד)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm"
+              />
+            </div>
+          </div>
+
+          {compiledScript && (
+            <div className="rounded-lg bg-[#F2EFE9] p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#1E4D3B]">תצוגת טיוטת השיחה</span>
+                <button
+                  type="button"
+                  onClick={handleCopyScript}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#1C1917] hover:underline"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? 'הועתק' : 'העתק טיוטה'}</span>
+                </button>
+              </div>
+              <p className="text-sm leading-relaxed text-[#1C1917]">{compiledScript}</p>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-4 pt-1">
+            <button
+              type="submit"
+              disabled={!describe.trim() && !assert.trim()}
+              className="rounded-lg bg-[#1E4D3B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] disabled:opacity-40 whitespace-nowrap shrink-0"
+            >
+              שמור תסריט שיחה
+            </button>
+            {savedNotice && <span className="text-xs font-medium text-[#1E4D3B]">נשמר ביומן</span>}
+          </div>
+        </form>
+      </div>
+
+      {scripts.length > 0 && (
+        <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+          <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+            תסריטי שיחה שמורים ({scripts.length})
+          </h3>
+          <div className="divide-y divide-[#E5E0D8]">
+            {scripts.map((s) => (
+              <div key={s.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#1C1917]">{s.recipient}</span>
+                  <button
+                    type="button"
+                    onClick={() => onDeleteScript(s.id)}
+                    aria-label="מחק תסריט"
+                    className="text-[#8C857B] hover:text-[#9A3412] p-1"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <p className="text-sm text-[#57534E]">
+                  {[s.describe, s.express, s.assert].filter(Boolean).join(' · ')}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

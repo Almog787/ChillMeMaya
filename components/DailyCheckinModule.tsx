@@ -1,0 +1,397 @@
+'use client';
+
+import React, { useState } from 'react';
+import { Trash2 } from 'lucide-react';
+import { BODY_LOCATIONS, EMOTIONS_LIST } from '@/lib/journal-data';
+import { DailyCheckinEntry } from '@/lib/journal-types';
+import { getTodayISO } from '@/lib/storage';
+
+interface DailyCheckinModuleProps {
+  entries: DailyCheckinEntry[];
+  onAddEntry: (entry: DailyCheckinEntry) => void;
+  onDeleteEntry: (id: string) => void;
+}
+
+export default function DailyCheckinModule({
+  entries,
+  onAddEntry,
+  onDeleteEntry,
+}: DailyCheckinModuleProps) {
+  const [timeOfDay, setTimeOfDay] = useState<'morning' | 'midday' | 'evening'>('morning');
+  const [emotion, setEmotion] = useState(EMOTIONS_LIST[0].label);
+  const [intensity, setIntensity] = useState(5);
+  const [energy, setEnergy] = useState(6);
+  const [sleepHours, setSleepHours] = useState(7);
+  const [bodyLocation, setBodyLocation] = useState(BODY_LOCATIONS[0]);
+  const [intention, setIntention] = useState('');
+  const [good1, setGood1] = useState('');
+  const [good2, setGood2] = useState('');
+  const [good3, setGood3] = useState('');
+  const [note, setNote] = useState('');
+  const [savedNotice, setSavedNotice] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newEntry: DailyCheckinEntry = {
+      id: `chk-${Date.now()}`,
+      date: getTodayISO(),
+      createdAt: new Date().toISOString(),
+      timeOfDay,
+      emotion,
+      intensity,
+      energy,
+      sleepHours,
+      bodyLocation,
+      intention: intention.trim(),
+      threeGoodThings: [good1.trim(), good2.trim(), good3.trim()],
+      note: note.trim(),
+    };
+    onAddEntry(newEntry);
+    setIntention('');
+    setGood1('');
+    setGood2('');
+    setGood3('');
+    setNote('');
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 3000);
+  };
+
+  // Build clean SVG trend data from last 10 entries
+  const trendEntries = [...entries].slice(0, 10).reverse();
+
+  return (
+    <div className="space-y-10">
+      <div className="border-b border-[#E5E0D8] pb-5">
+        <p className="text-xs text-[#57534E]">
+          01 · Seligman (Three Good Things, 2005) · Gollwitzer (Implementation Intention, 1999)
+        </p>
+        <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
+          צ׳ק-אין יומי וטקס בוקר / ערב
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
+          מיפוי מהיר של מצב רגשי, תחושת גוף, שינה וכוונה התנהגותית אחת — או סגירת יום עם שלושה
+          דברים טובים שהתרחשו היום.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        {/* Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6 rounded-xl border border-[#E5E0D8] bg-white p-6 lg:col-span-7"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E0D8] pb-4">
+            <span className="text-sm font-semibold text-[#1C1917]">זמן הצ׳ק-אין</span>
+            <div className="flex items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
+              {[
+                { id: 'morning', label: 'טקס בוקר' },
+                { id: 'midday', label: 'עצירת אמצע יום' },
+                { id: 'evening', label: 'סגירת ערב' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTimeOfDay(t.id as 'morning' | 'midday' | 'evening')}
+                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                    timeOfDay === t.id
+                      ? 'bg-white text-[#1C1917] shadow-sm'
+                      : 'text-[#57534E] hover:text-[#1C1917]'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Emotion Grid */}
+          <div className="space-y-2.5">
+            <label className="block text-sm font-medium text-[#1C1917]">
+              מהו הרגש המרכזי הנוכחי?
+            </label>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {EMOTIONS_LIST.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setEmotion(item.label)}
+                  className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors text-center whitespace-nowrap truncate ${
+                    emotion === item.label
+                      ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                      : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Sliders */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <label htmlFor="chk-intensity" className="font-medium text-[#1C1917]">
+                  עוצמת הרגש
+                </label>
+                <span className="font-tabular font-semibold text-[#1E4D3B]">{intensity}/10</span>
+              </div>
+              <input
+                id="chk-intensity"
+                type="range"
+                min={1}
+                max={10}
+                value={intensity}
+                onChange={(e) => setIntensity(Number(e.target.value))}
+                className="w-full accent-[#1E4D3B]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <label htmlFor="chk-energy" className="font-medium text-[#1C1917]">
+                  רמת אנרגיה
+                </label>
+                <span className="font-tabular font-semibold text-[#1E4D3B]">{energy}/10</span>
+              </div>
+              <input
+                id="chk-energy"
+                type="range"
+                min={1}
+                max={10}
+                value={energy}
+                onChange={(e) => setEnergy(Number(e.target.value))}
+                className="w-full accent-[#1E4D3B]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <label htmlFor="chk-sleep" className="font-medium text-[#1C1917]">
+                  שעות שינה
+                </label>
+                <span className="font-tabular font-semibold text-[#1E4D3B]">{sleepHours} שע׳</span>
+              </div>
+              <input
+                id="chk-sleep"
+                type="range"
+                min={2}
+                max={12}
+                step={0.5}
+                value={sleepHours}
+                onChange={(e) => setSleepHours(Number(e.target.value))}
+                className="w-full accent-[#1E4D3B]"
+              />
+            </div>
+          </div>
+
+          {/* Body Location */}
+          <div className="space-y-2">
+            <label htmlFor="chk-body" className="block text-sm font-medium text-[#1C1917]">
+              איפה זה מורגש בגוף כרגע?
+            </label>
+            <select
+              id="chk-body"
+              value={bodyLocation}
+              onChange={(e) => setBodyLocation(e.target.value)}
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+            >
+              {BODY_LOCATIONS.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Intention */}
+          <div className="space-y-2">
+            <label htmlFor="chk-intention" className="block text-sm font-medium text-[#1C1917]">
+              כוונה התנהגותית אחת להיום (״אם יקרה X, אבחר ב-Y״)
+            </label>
+            <input
+              id="chk-intention"
+              type="text"
+              value={intention}
+              onChange={(e) => setIntention(e.target.value)}
+              placeholder="לדוגמה: אם ארגיש לחץ לפני הישיבה, אקח 3 נשיפות ארוכות לפני שאגיב"
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          {/* Three Good Things */}
+          <div className="space-y-2.5 border-t border-[#E5E0D8] pt-4">
+            <p className="text-sm font-medium text-[#1C1917]">
+              שלושה דברים טובים / ראויים להערכה (פרוטוקול סליגמן)
+            </p>
+            <div className="grid grid-cols-1 gap-2.5">
+              <input
+                type="text"
+                value={good1}
+                onChange={(e) => setGood1(e.target.value)}
+                placeholder="1. דבר אחד שהלך כשורה או העניק רגע של שקט..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={good2}
+                onChange={(e) => setGood2(e.target.value)}
+                placeholder="2. פעולה קטנה שעשיתי למען עצמי או אחר..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={good3}
+                onChange={(e) => setGood3(e.target.value)}
+                placeholder="3. למה זה קרה או מה אפשר להסיק מכך..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="chk-note" className="block text-sm font-medium text-[#1C1917]">
+              הערה חופשית קצרה
+            </label>
+            <textarea
+              id="chk-note"
+              rows={2}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="מה חשוב לי לזכור מנקודת הזמן הזו?"
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+            />
+          </div>
+
+          <div className="flex items-center justify-between gap-4 pt-2">
+            <button
+              type="submit"
+              className="rounded-lg bg-[#1E4D3B] px-6 py-2.5 text-sm font-medium text-white hover:bg-[#163A2C] transition-colors whitespace-nowrap shrink-0"
+            >
+              שמור צ׳ק-אין ביומן
+            </button>
+            {savedNotice && (
+              <span className="text-xs font-medium text-[#1E4D3B]">הרשומה נשמרה מקומית בהצלחה</span>
+            )}
+          </div>
+        </form>
+
+        {/* Trend & History */}
+        <div className="space-y-6 lg:col-span-5">
+          {/* SVG Trend Box */}
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                מגמת אנרגיה ועוצמת רגש
+              </h3>
+              <span className="font-tabular text-xs text-[#57534E]">
+                {trendEntries.length} רשומות אחרונות
+              </span>
+            </div>
+
+            {trendEntries.length < 2 ? (
+              <p className="py-8 text-center text-sm text-[#57534E]">
+                שמור לפחות 2 צ׳ק-אינים כדי לראות עקומת מגמה לאורך זמן.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                <svg viewBox="0 0 320 120" className="h-32 w-full overflow-visible">
+                  <line x1="0" y1="20" x2="320" y2="20" stroke="#E5E0D8" strokeDasharray="3 3" />
+                  <line x1="0" y1="60" x2="320" y2="60" stroke="#E5E0D8" strokeDasharray="3 3" />
+                  <line x1="0" y1="100" x2="320" y2="100" stroke="#E5E0D8" />
+                  <polyline
+                    fill="none"
+                    stroke="#1E4D3B"
+                    strokeWidth="2.5"
+                    points={trendEntries
+                      .map((entry, idx) => {
+                        const x = (idx / (trendEntries.length - 1)) * 300 + 10;
+                        const y = 100 - (entry.energy / 10) * 80;
+                        return `${x},${y}`;
+                      })
+                      .join(' ')}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="#8B5E34"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                    points={trendEntries
+                      .map((entry, idx) => {
+                        const x = (idx / (trendEntries.length - 1)) * 300 + 10;
+                        const y = 100 - (entry.intensity / 10) * 80;
+                        return `${x},${y}`;
+                      })
+                      .join(' ')}
+                  />
+                  {trendEntries.map((entry, idx) => {
+                    const x = (idx / (trendEntries.length - 1)) * 300 + 10;
+                    const yEnergy = 100 - (entry.energy / 10) * 80;
+                    return (
+                      <circle key={entry.id} cx={x} cy={yEnergy} r="3.5" fill="#1E4D3B" />
+                    );
+                  })}
+                </svg>
+                <div className="flex items-center gap-6 text-xs text-[#57534E]">
+                  <span className="flex items-center gap-2">
+                    <span className="inline-block h-0.5 w-4 bg-[#1E4D3B]" />
+                    <span>אנרגיה</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="inline-block h-0.5 w-4 border-t-2 border-dashed border-[#8B5E34]" />
+                    <span>עוצמת רגש</span>
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Recent Entries */}
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-6 space-y-4">
+            <h3 className="font-editorial text-xl font-bold text-[#1C1917]">היסטוריית צ׳ק-אין</h3>
+            {entries.length === 0 ? (
+              <p className="text-sm text-[#57534E]">
+                עדיין לא תועדו רשומות. הצ׳ק-אין הראשון שלך יופיע כאן מייד עם השמירה.
+              </p>
+            ) : (
+              <div className="divide-y divide-[#E5E0D8] max-h-[420px] overflow-y-auto pl-1">
+                {entries.map((item) => (
+                  <div key={item.id} className="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs text-[#57534E]">
+                        <span className="font-tabular">{item.date}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-semibold text-[#1C1917]">{item.emotion}</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-tabular">עוצמה {item.intensity}/10</span>
+                        <span aria-hidden="true"> · </span>
+                        <span className="font-tabular">אנרגיה {item.energy}/10</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteEntry(item.id)}
+                        aria-label="מחיקת רשומה"
+                        className="text-[#8C857B] hover:text-[#9A3412] p-1 transition-colors"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    {item.intention && (
+                      <p className="text-xs text-[#1E4D3B]">כוונה: {item.intention}</p>
+                    )}
+                    {item.threeGoodThings.some(Boolean) && (
+                      <p className="text-xs text-[#57534E]">
+                        טוב היום: {item.threeGoodThings.filter(Boolean).join(' · ')}
+                      </p>
+                    )}
+                    {item.note && <p className="text-sm text-[#1C1917]">{item.note}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
