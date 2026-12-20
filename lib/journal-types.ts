@@ -19,8 +19,11 @@ export interface DailyCheckinEntry {
   energy: number; // 1-10
   sleepHours: number;
   bodyLocation: string;
+  emotionNuance?: string;
   intention: string;
+  fallbackIntention?: string;
   threeGoodThings: [string, string, string];
+  goodThingsMyPart?: string;
   note: string;
 }
 
@@ -49,6 +52,9 @@ export interface CbtThoughtRecord {
   evidenceAgainst: string;
   balancedThought: string;
   finalIntensity: number; // 0-100
+  experimentPrediction?: string;
+  behavioralExperiment?: string;
+  experimentOutcome?: string;
 }
 
 export interface SomaticLogEntry {
@@ -89,6 +95,7 @@ export interface DearManScript {
   assert: string;
   reinforce: string;
   mindfulAnchor: string;
+  appearConfident?: string;
   negotiate: string;
 }
 

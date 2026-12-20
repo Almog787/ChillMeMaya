@@ -284,10 +284,13 @@ export function buildMarkdownExport(state: JournalState): string {
   lines.push(`## צ'ק-אין יומי (${state.dailyCheckins.length})`);
   for (const item of state.dailyCheckins) {
     lines.push(`### ${item.date} (${item.timeOfDay}) — ${item.emotion} (${item.intensity}/10)`);
+    if (item.emotionNuance) lines.push(`- ניואנס רגשי: ${item.emotionNuance}`);
     if (item.intention) lines.push(`- כוונה: ${item.intention}`);
+    if (item.fallbackIntention) lines.push(`- תוכנית גיבוי: ${item.fallbackIntention}`);
     if (item.bodyLocation) lines.push(`- תחושה בגוף: ${item.bodyLocation}`);
     const goods = item.threeGoodThings.filter(Boolean);
     if (goods.length > 0) lines.push(`- דברים טובים: ${goods.join(' | ')}`);
+    if (item.goodThingsMyPart) lines.push(`- החלק שלי בכך: ${item.goodThingsMyPart}`);
     if (item.note) lines.push(`- הערה: ${item.note}`);
     lines.push('');
   }
@@ -310,6 +313,9 @@ export function buildMarkdownExport(state: JournalState): string {
     lines.push(`- ראיות נגד: ${rec.evidenceAgainst}`);
     lines.push(`- מחשבה מאוזנת: ${rec.balancedThought}`);
     lines.push(`- עוצמה: ${rec.initialIntensity}% -> ${rec.finalIntensity}%`);
+    if (rec.behavioralExperiment) lines.push(`- ניסוי התנהגותי: ${rec.behavioralExperiment}`);
+    if (rec.experimentPrediction) lines.push(`- ניבוי מוקדם: ${rec.experimentPrediction}`);
+    if (rec.experimentOutcome) lines.push(`- תוצאה במציאות: ${rec.experimentOutcome}`);
     lines.push('');
   }
 

@@ -61,14 +61,14 @@ export default function ActValuesModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            05 · סטיבן הייז — תרפיית קבלה ומחויבות (ACT)
+            05 · הייז, סטרוסל ווילסון (1999/2012) · הייז, לואומה ועמיתים (2006) · Gloster et al. (2020)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             מצפן ערכים, פעולה מחויבת והפרדה קוגניטיבית
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            ב-ACT, המטרה אינה להיאבק במחשבות לא נעימות אלא לפעול בכיוון הערכים האישיים שלך גם לצד אי-נוחות.
-            מפי כאן את הפער בין מה שחשוב לך למה שקורה בפועל.
+            מפי כאן את הפער בין חשיבות למימוש ב-6 תחומי חיים (BEVS / VLQ). סקירות-על מראות יתרון של
+            ACT על המתנה ופלצבו, ללא עדיפות סטטיסטית על CBT פעיל.
           </p>
         </div>
         {onViewResearch && (

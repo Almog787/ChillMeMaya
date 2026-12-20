@@ -61,6 +61,7 @@ export default function CardsAndCommunicationModule({
   const [assert, setAssert] = useState('');
   const [reinforce, setReinforce] = useState('');
   const [mindfulAnchor, setMindfulAnchor] = useState('');
+  const [appearConfident, setAppearConfident] = useState('');
   const [negotiate, setNegotiate] = useState('');
   const [copied, setCopied] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
@@ -103,6 +104,7 @@ export default function CardsAndCommunicationModule({
       assert: assert.trim(),
       reinforce: reinforce.trim(),
       mindfulAnchor: mindfulAnchor.trim(),
+      appearConfident: appearConfident.trim() || undefined,
       negotiate: negotiate.trim(),
     });
     setRecipient('');
@@ -111,6 +113,7 @@ export default function CardsAndCommunicationModule({
     setAssert('');
     setReinforce('');
     setMindfulAnchor('');
+    setAppearConfident('');
     setNegotiate('');
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 3000);
@@ -140,13 +143,14 @@ export default function CardsAndCommunicationModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            07 · חפיסת קלפי התבוננות · מרשה לינהן — תקשורת אסרטיבית (DEAR MAN)
+            07 · חפיסת קלפי התבוננות · מרשה לינהן (2015) — תקשורת אסרטיבית בת 7 שלבים (DEAR MAN)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             קלפי עומק ותסריט שיחה אסרטיבית (DEAR MAN)
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            שליפת קלף מיקוד יומי והפיכת תובנה לתקשורת ישירה, ברורה ומכבדת בשיחות מאתגרות.
+            שליפת קלף מיקוד יומי והפיכת תובנה לתקשורת ישירה, ברורה ומכבדת בשיחות מאתגרות — כולל
+            שבעת השלבים הרשמיים (D, E, A, R, M, A, N).
           </p>
         </div>
         {onViewResearch && (
@@ -374,13 +378,25 @@ export default function CardsAndCommunicationModule({
             </div>
             <div>
               <label className="block text-xs font-medium text-[#1C1917] mb-1">
-                N — הצעה למשא ומתן (Negotiate)
+                A — הפגנת ביטחון ונוכחות (Appear confident)
+              </label>
+              <textarea
+                rows={2}
+                value={appearConfident}
+                onChange={(e) => setAppearConfident(e.target.value)}
+                placeholder="טון דיבור יציב, קשר עין, ללא התנצלות מיותרת..."
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                N — הצעה למשא ומתן וגמישות (Negotiate)
               </label>
               <textarea
                 rows={2}
                 value={negotiate}
                 onChange={(e) => setNegotiate(e.target.value)}
-                placeholder="מה יעבוד עבור שנינו? (למשל פעם בשבוע בלבד)"
+                placeholder="מה יעבוד עבור שנינו? (למשל פעם בשבוע בלבד או מענה בבוקר)"
                 className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-2.5 text-sm"
               />
             </div>
@@ -438,6 +454,9 @@ export default function CardsAndCommunicationModule({
                 <p className="text-sm text-[#57534E]">
                   {[s.describe, s.express, s.assert].filter(Boolean).join(' · ')}
                 </p>
+                {s.appearConfident && (
+                  <p className="text-xs text-[#1E4D3B]">נוכחות וביטחון: {s.appearConfident}</p>
+                )}
               </div>
             ))}
           </div>

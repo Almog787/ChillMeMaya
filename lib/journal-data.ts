@@ -16,8 +16,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '01',
     title: 'צ׳ק-אין יומי וטקס בוקר/ערב',
     shortTitle: 'צ׳ק-אין יומי',
-    framework: 'Seligman 2005 · Gollwitzer 1999',
-    summary: 'מיפוי רגש וגוף, שלוש נקודות אור וכוונה התנהגותית אחת.',
+    framework: 'Seligman 2005 · Gollwitzer 1999/2006',
+    summary: 'שיום ודיוק רגש, מיפוי גוף, שלוש נקודות אור וכוונת יישום ״אם–אז״ עם תוכנית גיבוי.',
     targetCount: 20,
   },
   {
@@ -25,8 +25,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '02',
     title: 'כתיבה אקספרסיבית חופשית',
     shortTitle: 'פרוטוקול פנבייקר',
-    framework: 'Pennebaker & Beall 1986',
-    summary: 'טיימר 15 דקות לכתיבה רציפה ללא צנזורה במשך 4 ימים.',
+    framework: 'Pennebaker & Beall 1986 · Frattaroli 2006',
+    summary: 'טיימר 15 דקות לכתיבה רציפה עם סגירת קרקוע קצרה והנחיות בטיחות.',
     targetCount: 20,
   },
   {
@@ -34,8 +34,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '03',
     title: 'תיעוד והבניית מחשבות CBT',
     shortTitle: 'יומן מחשבות CBT',
-    framework: 'Beck 1979 · Burns 1980',
-    summary: 'זיהוי 10 עיוותי חשיבה, בחינת ראיות ובניית מחשבה מאוזנת.',
+    framework: 'Beck 1979 · Cuijpers 2023',
+    summary: '10 עיוותי חשיבה, בחינת ראיות, מחשבה מאוזנת וניסוי התנהגותי (שלב 8 אופציונלי).',
     targetCount: 20,
   },
   {
@@ -43,8 +43,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '04',
     title: 'ויסות סומטי, נשימה ו-DBT',
     shortTitle: 'ויסות וקרקוע',
-    framework: 'Linehan DBT · Stanford 2023',
-    summary: 'אנחה פיזיולוגית בזמן אמת, קרקוע 5-4-3-2-1 ומיומנויות משבר TIPP ו-STOP.',
+    framework: 'Balban 2023 · Fincham 2023 · Linehan 2015',
+    summary: 'אנחה פיזיולוגית, נשימה קצובה, 5-4-3-2-1 ומיומנויות TIPP ו-STOP עם דגשי בטיחות.',
     targetCount: 20,
   },
   {
@@ -52,8 +52,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '05',
     title: 'מצפן ערכים והפרדה קוגניטיבית',
     shortTitle: 'מצפן ערכים ACT',
-    framework: 'Hayes ACT Hexaflex',
-    summary: 'מיפוי פערים בין חשיבות למימוש ב-6 תחומי חיים ותרגול דה-פיוז׳ן.',
+    framework: 'Hayes et al. 1999/2012 · Gloster 2020',
+    summary: 'מיפוי פערים בין חשיבות למימוש ב-6 תחומי חיים ותרגול הפרדה קוגניטיבית.',
     targetCount: 20,
   },
   {
@@ -61,8 +61,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '06',
     title: 'חמלה עצמית ועבודת צל',
     shortTitle: 'חמלה ועבודת צל',
-    framework: 'Kristin Neff 2003 · Jung',
-    summary: 'תרגול שלושת עמודי החמלה העצמית וחקירת טריגרים והשלכות.',
+    framework: 'Neff 2003a/b · Ferrari 2019 · Jung 1951/1959',
+    summary: 'שלושת עמודי החמלה עם הגנת Backdraft וחקירת טריגרים והשלכות.',
     targetCount: 20,
   },
   {
@@ -70,8 +70,8 @@ export const MODULES_META: ModuleMeta[] = [
     index: '07',
     title: 'קלפי התבוננות ובניית שיחה DEAR MAN',
     shortTitle: 'קלפים ותקשורת',
-    framework: 'Linehan Interpersonal Skills',
-    summary: 'חפיסת קלפי עומק לפי נושאים ומחולל תסריטי שיחה אסרטיביים.',
+    framework: 'Linehan 2015 (DBT)',
+    summary: 'חפיסת קלפי עומק ומחולל תסריטי שיחה אסרטיביים מלא בן 7 שלבים (DEAR MAN).',
     targetCount: 20,
   },
   {
@@ -79,17 +79,17 @@ export const MODULES_META: ModuleMeta[] = [
     index: '08',
     title: 'מעקב הרגלי ויסות וטריגרים',
     shortTitle: 'הרגלים וטריגרים',
-    framework: 'Behavioral Tracking',
-    summary: 'מטריצה שבועית של עוגני יציבות ותיעוד דפוסי תגובה לטריגרים.',
+    framework: 'Harkin 2016 · Lally 2010',
+    summary: 'מטריצה שבועית עם סקירת עומק ותיעוד דפוסי תגובה לטריגרים.',
     targetCount: 20,
   },
   {
     id: 'research',
     index: '09',
-    title: 'ספריית המחקר והמקורות המאומתים',
+    title: 'ספריית המחקר ודירוג הראיות',
     shortTitle: 'ספריית מחקר',
-    framework: 'Clinical Evidence Base',
-    summary: 'מאגר מחקרים קליניים מאומתים בפסיכולוגיה וכלים ליישום יומיומי.',
+    framework: 'Oxford CEBM 2011 · APA Tolin 2015',
+    summary: '20 מקורות אקדמיים מדורגים ב-5 מדרגות ראיה, כולל גודלי אפקט ו-DOI.',
     targetCount: 20,
   },
 ];
@@ -125,7 +125,7 @@ export interface CognitiveDistortion {
   challengeQuestion: string;
 }
 
-// All 10 classic cognitive distortions popularized by Dr. David Burns (Feeling Good, 1980) from Aaron Beck's CBT framework
+// 10 classic distortions popularized by David Burns (Feeling Good, 1980, bibliotherapy) alongside Beck's CBT framework (1979)
 export const COGNITIVE_DISTORTIONS: CognitiveDistortion[] = [
   {
     id: 'all-or-nothing',
@@ -161,11 +161,13 @@ export const COGNITIVE_DISTORTIONS: CognitiveDistortion[] = [
   },
   {
     id: 'jumping-to-conclusions',
-    name: 'קפיצה למסקנות',
-    englishName: 'Jumping to Conclusions',
-    definition: 'פרשנות שלילית נחרצת ללא עובדות — בקריאת מחשבות או בניבוי עתידות.',
-    example: '״היא לא ענתה להודעה כי היא כועסת עליי״ או ״ברור שהפגישה תיכשל״.',
-    challengeQuestion: 'אילו עובדות נצפות יש לי בפועל, ומהן שתי פרשנויות סבירות אחרות?',
+    name: 'קפיצה למסקנות (קריאת מחשבות / ניבוי עתיד)',
+    englishName: 'Jumping to Conclusions (Mind Reading / Fortune Telling)',
+    definition:
+      'שני תתי-סוגים מקוריים אצל ברנס: (1) קריאת מחשבות — הנחה שאת יודעת מה האחר חושב בלי לבדוק; (2) ניבוי עתיד — התייחסות לתחזית שלילית כאל עובדה ודאית.',
+    example: 'קריאת מחשבות: ״היא לא ענתה כי היא כועסת עליי״ · ניבוי עתיד: ״ברור שהפגישה תיכשל״.',
+    challengeQuestion:
+      'האם מדובר בקריאת מחשבות או בניבוי עתיד? אילו עובדות נצפות יש לי בפועל, ומהן שתי פרשנויות חלופיות סבירות?',
   },
   {
     id: 'magnification',
@@ -223,21 +225,23 @@ export const EXPRESSIVE_PROMPTS: WritingPromptItem[] = [
     category: 'פריקת עומס',
     title: 'מה יושב מתחת לפני השטח השבוע',
     question: 'מהו הדבר שגוזל ממך הכי הרבה אנרגיה נפשית בימים האחרונים, ושאת נמנעת מלבטא בקול?',
-    guidance: 'כתבי ברצף מבלי לעצור לתקן שגיאות כתיב או סגנון. שימי לב למעבר מתיאור עובדתי להבנת המשמעות האישית.',
+    guidance:
+      'כתבי ברצף מבלי לעצור לתקן שגיאות כתיב או סגנון. במחקר המקורי (1986) ניתנה אותה הנחיה זהה בכל 4 הימים — עירוב עובדות ורגשות.',
   },
   {
     id: 'exp-2',
     category: 'עיבוד אירוע',
     title: 'סיפור עם התחלה, אמצע וסגירה',
     question: 'בחרי אירוע לא פתור שממשיך לחזור למחשבותיך. תארי אותו כסיפור: מה קרה, מה הרגשת בגוף, ומה השתנה בתפיסה שלך מאז?',
-    guidance: 'מחקרו של פנבייקר מצא ששימוש במילים סיבתיות ותובנה ("כי", "הבנתי", "המשמעות") תומך בעיבוד רגשי יעיל.',
+    guidance:
+      'התאמה מאוחרת של הפרוטוקול משלבת התבוננות במשמעות; מומלץ לעקוב אם עולות תובנות ("כי", "הבנתי") בלי ללחוץ על סגירה בכוח.',
   },
   {
     id: 'exp-3',
     category: 'מכתב שלא נשלח',
     title: 'הדברים שלא נאמרו בזמן אמת',
     question: 'אם היית יכולה לכתוב מכתב כן לחלוטין לאדם קרוב — או לעצמך מתקופה קודמת — בלי שאף אחד יקרא אותו לעולם, מה היית כותבת?',
-    guidance: 'שמרי על פרטיות מלאה. הכתיבה נועדה רק עבורך כדי לשחרר עומס רגשי ממושך.',
+    guidance: 'שמרי על פרטיות מלאה. הכתיבה נועדה רק עבורך, ולאחריה מומלצות 2 דקות קרקוע ונשימה.',
   },
   {
     id: 'exp-4',
@@ -266,6 +270,7 @@ export interface BreathingProtocol {
   id: string;
   name: string;
   source: string;
+  evidenceNote: string;
   description: string;
   phases: Array<{
     label: string;
@@ -278,10 +283,12 @@ export interface BreathingProtocol {
 export const BREATHING_PROTOCOLS: BreathingProtocol[] = [
   {
     id: 'physiological-sigh',
-    name: 'אנחה פיזיולוגית (Physiological Sigh)',
-    source: 'Balban, Huberman et al., Stanford 2023 (Cell Reports Medicine)',
+    name: 'אנחה פיזיולוגית (מומלץ כברירת מחדל)',
+    source: 'Balban, Huberman, Spiegel et al., Stanford 2023 (Cell Reports Medicine)',
+    evidenceNote:
+      'התאמת ממשק: במחקר המקורי הנשימה נעשתה בקצב עצמי (שאיפה כפולה למילוי מרבי ונשיפה איטית ומלאה). השעון הוויזואלי (2.5 + 1.2 + 6.0 ש׳) הוא עזר קצב נוח בלבד — התאימי אותו לקיבולת הריאות שלך.',
     description:
-      'שאיפה כפולה דרך האף לפתיחת נאדיות הריאה, ואחריה נשיפה ארוכה ואיטית דרך הפה להורדת עוררות סימפתטית תוך 1–3 דקות.',
+      'שאיפה כפולה דרך האף לפתיחת נאדיות הריאה, ואחריה נשיפה ארוכה ואיטית דרך הפה. בניסוי המבוקר שיפרה את מצב הרוח והורידה קצב נשימה במנוחה (ללא שינוי מובהק ב-HRV או דופק מנוחה).',
     phases: [
       { label: 'שאיפה ראשונה (אף)', instruction: 'שאפי עמוק דרך האף', seconds: 2.5, scale: 1.25 },
       { label: 'שאיפה שנייה קצרה (אף)', instruction: 'הוסיפי שאיפה חדה נוספת למילוי מלא', seconds: 1.2, scale: 1.45 },
@@ -290,58 +297,64 @@ export const BREATHING_PROTOCOLS: BreathingProtocol[] = [
   },
   {
     id: 'dbt-paced',
-    name: 'נשימה קצובה DBT (הארכת נשיפה)',
-    source: 'Marsha Linehan — DBT TIPP Paced Breathing',
+    name: 'נשימה קצובה DBT (נשיפה איטית משאיפה)',
+    source: 'Marsha Linehan — DBT Skills Training Handouts (2015) · Lehrer et al. (2020)',
+    evidenceNote:
+      'הנחיית לינהן (2015): 5–6 נשימות בדקה עם נשיפה איטית מהשאיפה — אין חיוב קשיח ל-4/7. התזמון 5 ש׳ / 7 ש׳ כאן הוא דוגמה נפוצה בלבד (~5 נשימות לדקה).',
     description:
-      'קצב שבו הנשיפה ארוכה מהשאיפה מפעיל את עצב הוואגוס ומסייע בהורדת דופק ולחץ במצבי מצוקה.',
+      'נשימת תהודה איטית שבה הנשיפה ארוכה מהשאיפה, להורדת עוררות גופנית במצבי מתח או הצפה.',
     phases: [
-      { label: 'שאיפה רגועה', instruction: 'שאפי דרך האף לספירה של 4', seconds: 4, scale: 1.35 },
-      { label: 'נשיפה ממושכת', instruction: 'נשפי באטיות לספירה של 7', seconds: 7, scale: 0.9 },
+      { label: 'שאיפה רגועה (דוגמה)', instruction: 'שאפי בנחת דרך האף בקצב נוח (למשל 5 ש׳)', seconds: 5, scale: 1.35 },
+      { label: 'נשיפה ממושכת', instruction: 'נשפי לאט יותר מהשאיפה (למשל 7 ש׳)', seconds: 7, scale: 0.9 },
     ],
   },
   {
     id: 'box-breathing',
     name: 'נשימת קופסה (4-4-4-4)',
-    source: 'Autonomic Pacing Practice',
+    source: 'Autonomic Pacing Practice · ראיות מעורבות ומוגבלות (8 RCTs)',
+    evidenceNote:
+      'הערת ראיות ובטיחות: לעצירות נשימה קיימות ראיות מעורבות, ולאחר מאמץ גופני נשימה רציפה ללא עצירות נמצאה נוחה יותר. אם מופיעה סחרחורת או תחושת חוסר אוויר — דלגי על העצירות ועברי לנשיפה ממושכת.',
     description:
-      'ארבעה שלבים שווים לייצוב קשב, מיקוד נשימה והפחתת מחשבות דוהרות לפני פעולה חשובה.',
+      'ארבעה שלבים שווים למיקוד קשב והאטת קצב. מתאים רק אם עצירות הנשימה מרגישות נינוחות לחלוטין.',
     phases: [
-      { label: 'שאיפה', instruction: 'שאפי דרך האף (4 שניות)', seconds: 4, scale: 1.35 },
-      { label: 'החזקה מלאה', instruction: 'השהי את האוויר בנינוחות (4 שניות)', seconds: 4, scale: 1.35 },
-      { label: 'נשיפה', instruction: 'שחררי בהדרגה (4 שניות)', seconds: 4, scale: 0.92 },
-      { label: 'החזקה ריקה', instruction: 'מנוחה לפני המחזור הבא (4 שניות)', seconds: 4, scale: 0.92 },
+      { label: 'שאיפה', instruction: 'שאפי דרך האף (4 ש׳)', seconds: 4, scale: 1.35 },
+      { label: 'החזקה מלאה', instruction: 'השהי בנינוחות (4 ש׳ — דלגי אם לא נוח)', seconds: 4, scale: 1.35 },
+      { label: 'נשיפה', instruction: 'שחררי בהדרגה (4 ש׳)', seconds: 4, scale: 0.92 },
+      { label: 'החזקה ריקה', instruction: 'מנוחה רכה (4 ש׳ — דלגי אם לא נוח)', seconds: 4, scale: 0.92 },
     ],
   },
 ];
 
 export const DBT_CRISIS_SKILLS = [
   {
-    group: 'TIPP — ויסות פיזיולוגי מהיר (Marsha Linehan)',
+    group: 'TIPP — ויסות פיזיולוגי מהיר (Marsha Linehan, 2015)',
+    safetyNote:
+      'התוויות נגד חשובות: לפני מים קרים לפנים (רפלקס הצלילה) יש להימנע או להתייעץ רפואית במצבי מחלת לב/הפרעות קצב, שימוש בחוסמי בטא, הפרעות אכילה, תסמונת ריינו או לחץ דם לא מאוזן. לפני עצירות נשימה יש להימנע בהיריון, אפילפסיה, אסתמה חמורה או גלאוקומה.',
     items: [
       {
         code: 'T',
         title: 'טמפרטורה (Temperature)',
-        detail: 'שטיפת פנים במים קרים או הצמדת קומפרס קר ללחיים ולמצח למשך 30 שניות להפעלת רפלקס הצלילה והאטת דופק.',
+        detail: 'שטיפת פנים במים קרים או הצמדת קומפרס קר ללחיים ולמצח למשך עד 30 שניות להפעלת רפלקס הצלילה והאטת דופק (בכפוף להערת הבטיחות לעיל).',
       },
       {
         code: 'I',
         title: 'תנועה אינטנסיבית קצרה (Intense Exercise)',
-        detail: 'דקה עד שתיים של קפיצות, עלייה במדרגות או הליכה נמרצת לפריקת אדרנלין וקורטיזול עודפים.',
+        detail: 'דקה עד שתיים של קפיצות, עלייה במדרגות או הליכה נמרצת לפריקת עוררות גופנית עודפת.',
       },
       {
         code: 'P',
         title: 'נשימה קצובה (Paced Breathing)',
-        detail: 'נשיפה ארוכה משמעותית מהשאיפה (למשל 4 שניות שאיפה, 7 שניות נשיפה).',
+        detail: '5–6 נשימות בדקה כאשר הנשיפה איטית מהשאיפה (לדוגמה: 5 ש׳ שאיפה, 7 ש׳ נשיפה).',
       },
       {
         code: 'P',
         title: 'הרפיית שרירים זוגית (Paired Muscle Relaxation)',
-        detail: 'כיווץ מכוון של קבוצת שרירים (כתפיים/ידיים) בזמן שאיפה ושחרור מלא בזמן הנשיפה.',
+        detail: 'כיווץ עדין של קבוצת שרירים (כתפיים/ידיים) בזמן שאיפה ושחרור מלא בזמן הנשיפה.',
       },
     ],
   },
   {
-    group: 'STOP — עצירת תגובה אימפולסיבית (Marsha Linehan)',
+    group: 'STOP — עצירת תגובה אימפולסיבית (Marsha Linehan, 2015)',
     items: [
       { code: 'S', title: 'עצרי (Stop)', detail: 'קפאי לרגע. אל תגיבי, אל תשלחי הודעה ואל תקבלי החלטה מתוך סערה.' },
       { code: 'T', title: 'קחי צעד אחורה (Take a step back)', detail: 'התרחקי פיזית או מנטלית. קחי נשימה עמוקה אחת ליצירת מרווח.' },
@@ -390,7 +403,7 @@ export const DEFAULT_ACT_DOMAINS: ActValueDomain[] = [
     description: 'שייכות, תמיכה הדדית ונתינה בסביבה הקרובה.',
     importance: 7,
     alignment: 6,
-    committedAction: 'שיחת טלפון יזומה לבן משפחה או לחבר שחשוב לשמור איתו על קשר.',
+    committedAction: 'שיחת טלפון יזומה לבן משפחה או לחברה שחשוב לשמור על קשר.',
   },
   {
     id: 'rest',
@@ -436,21 +449,21 @@ export const COMPASSION_PROMPTS: CompassionPrompt[] = [
     id: 'shadow-1',
     type: 'shadow-work',
     title: 'השתקפות בטריגר (עבודת צל)',
-    subtitle: 'חקר תגובות חריפות',
+    subtitle: 'חקר תגובות חריפות · מסגרת פרשנית',
     prompt: 'איזו התנהגות של אדם אחר עוררה בך השבוע תגובה רגשית חזקה במיוחד? איזה צורך לא מסופק או חלק מוחבא בך התעורר מולה?',
   },
   {
     id: 'shadow-2',
     type: 'shadow-work',
     title: 'איכויות שוויתרתי עליהן כדי להשתלב',
-    subtitle: 'זהות והסתגלות',
+    subtitle: 'זהות והסתגלות · מסגרת פרשנית',
     prompt: 'אילו צדדים בך (עוצמה, רגישות, אסרטיביות, כעס לגיטימי, שובבות) למדת להסתיר כדי לא לאבד שייכות?',
   },
   {
     id: 'shadow-3',
     type: 'shadow-work',
     title: 'מה מסתתר מתחת לקנאה או השוואה',
-    subtitle: 'מפת תשוקות חסומות',
+    subtitle: 'מפת תשוקות חסומות · מסגרת פרשנית',
     prompt: 'כאשר את מרגישה צביטה של קנאה כלפי מישהו, איזו כמיהה אותנטית שלך מבקשת ממך תשומת לב?',
   },
 ];
@@ -517,149 +530,390 @@ export const DEFAULT_HABITS: HabitItem[] = [
   { id: 'hab-connect', title: 'שיחה או מפגש אנושי משמעותי', category: 'חיבור ושייכות', completedDates: [] },
 ];
 
+export type EvidenceTier = 1 | 2 | 3 | 4 | 5;
+
 export type ResearchEvidenceType =
-  | 'מחקר אמפירי מבוקר'
-  | 'מסגרת קלינית ותיאורטית משלימה';
+  | 'דרגה 1 · מטא-אנליזה / סקירת-על'
+  | 'דרגה 2 · ניסוי אקראי מבוקר (RCT)'
+  | 'דרגה 3 · מעבדה / רכיבים / מתאמי'
+  | 'דרגה 4 · תיקוף כלי מדידה'
+  | 'דרגה 5 · ספר קליני / מסגרת תיאורטית';
+
+export const EVIDENCE_TIER_LABELS: Record<EvidenceTier, ResearchEvidenceType> = {
+  1: 'דרגה 1 · מטא-אנליזה / סקירת-על',
+  2: 'דרגה 2 · ניסוי אקראי מבוקר (RCT)',
+  3: 'דרגה 3 · מעבדה / רכיבים / מתאמי',
+  4: 'דרגה 4 · תיקוף כלי מדידה',
+  5: 'דרגה 5 · ספר קליני / מסגרת תיאורטית',
+};
 
 export interface ResearchReference {
   id: string;
+  evidenceTier: EvidenceTier;
   evidenceType: ResearchEvidenceType;
   topic: string;
   authors: string;
   year: string;
   publication: string;
+  identifier: string;
+  effectSizeSummary: string;
   keyFinding: string;
   applicationInJournal: string;
+  lastReviewed: string;
   targetModule: Exclude<ModuleId, 'research'>;
   targetLabel: string;
 }
 
 export const MODULE_RESEARCH_MAP: Record<Exclude<ModuleId, 'research'>, string> = {
-  daily: 'res-seligman',
-  expressive: 'res-pennebaker',
-  cbt: 'res-beck-burns',
-  somatic: 'res-stanford-sigh',
-  act: 'res-hayes-act',
-  compassion: 'res-neff',
-  cards: 'res-linehan-dbt',
-  habits: 'res-gollwitzer',
+  daily: 'res-seligman-2005',
+  expressive: 'res-pennebaker-1986',
+  cbt: 'res-cuijpers-2023',
+  somatic: 'res-balban-2023',
+  act: 'res-gloster-2020',
+  compassion: 'res-ferrari-2019',
+  cards: 'res-linehan-2015',
+  habits: 'res-harkin-2016',
 };
 
+// 20 verified academic references graded by Oxford CEBM (2011) & APA (Tolin et al., 2015, doi:10.1111/cpsp.12122)
 export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
   {
-    id: 'res-beck-burns',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'הבניה קוגניטיבית ו-10 עיוותי חשיבה (CBT)',
-    authors: 'Dr. Aaron T. Beck; Dr. David D. Burns',
-    year: '1979 / 1980',
-    publication: 'Cognitive Therapy of Depression · Feeling Good: The New Mood Therapy',
+    id: 'res-cuijpers-2023',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה עדכנית ל-CBT (כולל הנחיה עצמית)',
+    authors: 'Cuijpers et al.',
+    year: '2023',
+    publication: 'World Psychiatry (409 ניסויים, N = 52,702)',
+    identifier: 'doi:10.1002/wps.21069',
+    effectSizeSummary: 'CBT מול ביקורת: g = 0.79 · CBT בהנחיה עצמית ללא מלווה: g = 0.45',
     keyFinding:
-      'המצוקה הרגשית אינה נובעת רק מהאירוע עצמו אלא מהמחשבות האוטומטיות והפרשנות הקוגניטיבית. מתן שם מדויק לעיוות חשיבה (כגון הכללת יתר או חשיבת שחור-לבן) מאפשר לבחון ראיות ולהפחית תסמיני חרדה ודיכאון.',
-    applicationInJournal: 'מודול 03 — טופס תיעוד המחשבות בן 7 השלבים ורשימת 10 עיוותי החשיבה.',
+      'תמיכה רחבת היקף ב-CBT בדיכאון. בהקשר של אפליקציה עצמאית, מדד הייחוס הרלוונטי הוא CBT ללא מלווה (g = 0.45), ולפי Karyotaki et al. (2021, N = 9,751, doi:10.1001/jamapsychiatry.2020.4364) במצוקה בינונית–קשה קיים יתרון ברור לליווי אנושי.',
+    applicationInJournal: 'מודול 03 — יומן מחשבות CBT בן 7 שלבים + שלב 8 ניסוי התנהגותי (McManus et al., 2012).',
+    lastReviewed: 'דצמבר 2026',
     targetModule: 'cbt',
     targetLabel: 'מעבר ליומן מחשבות CBT (03)',
   },
   {
-    id: 'res-pennebaker',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'פרוטוקול הכתיבה האקספרסיבית (4 ימים × 15 דקות)',
-    authors: 'Dr. James W. Pennebaker & Sandra K. Beall',
-    year: '1986',
-    publication: 'Journal of Abnormal Psychology (University of Texas at Austin)',
+    id: 'res-gloster-2020',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'סקירת-על של מטא-אנליזות על ACT',
+    authors: 'Gloster et al.',
+    year: '2020',
+    publication: 'Journal of Contextual Behavioral Science (20 מטא-אנליזות, k = 133, N = 12,477)',
+    identifier: 'doi:10.1016/j.jcbs.2020.09.009',
+    effectSizeSummary: 'דיכאון: g = 0.33 · חרדה: g = 0.24 · כאב כרוני: g = 0.44 מול המתנה/פלצבו',
     keyFinding:
-      'משתתפים שכתבו במשך 15 דקות ליום לאורך 4 ימים רצופים על חוויות רגשיות עמוקות הפגינו בטווח הארוך ירידה מובהקת בפניות למרכז הבריאות ושיפור במדדים חיסוניים, במיוחד כאשר פיתחו נרטיב סיבתי ותובנתי.',
-    applicationInJournal: 'מודול 02 — טיימר 15 דקות מובנה, מעקב 4 ימים ודירוג תחושה לפני ואחרי.',
-    targetModule: 'expressive',
-    targetLabel: 'מעבר לכתיבה אקספרסיבית (02)',
-  },
-  {
-    id: 'res-neff',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'שלושת מרכיבי החמלה העצמית',
-    authors: 'Dr. Kristin Neff',
-    year: '2003',
-    publication: 'Self and Identity · Self-Compassion Scale',
-    keyFinding:
-      'חמלה עצמית מורכבת משלושה צירים: טוב-לב עצמי מול שיפוטיות עצמית, אנושיות משותפת מול בידוד, וקשיבות מאוזנת מול הזדהות יתר. נמצא שהיא מנבאת חוסן נפשי יציב יותר מהערכה עצמית מותנית הצלחה.',
-    applicationInJournal: 'מודול 06 — מבנה התרגול התלת-שלבי ומכתב מהקול המיטיב.',
-    targetModule: 'compassion',
-    targetLabel: 'מעבר לחמלה עצמית ועבודת צל (06)',
-  },
-  {
-    id: 'res-stanford-sigh',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'האנחה הפיזיולוגית והארכת נשיפה',
-    authors: 'Melis Yilmaz Balban, Andrew Huberman, David Spiegel et al.',
-    year: '2023',
-    publication: 'Cell Reports Medicine (Stanford University School of Medicine)',
-    keyFinding:
-      'ניסוי מבוקר אקראי הראה שתרגול יומי קצר של 5 דקות נשימה מחזורית עם אנחה פיזיולוגית (שאיפה כפולה ונשיפה ממושכת) הפיק שיפור גדול יותר במצב הרוח והפחתת קצב נשימה במנוחה לעומת מדיטציית קשיבות בלבד.',
-    applicationInJournal: 'מודול 04 — נגן הנשימה המונחה בקצב שאיפה כפולה ונשיפה איטית.',
-    targetModule: 'somatic',
-    targetLabel: 'מעבר לוויסות ונשימה (04)',
-  },
-  {
-    id: 'res-linehan-dbt',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'מיומנויות ויסות מצוקה TIPP, STOP ו-DEAR MAN',
-    authors: 'Dr. Marsha M. Linehan',
-    year: '1993 / 2015',
-    publication: 'DBT Skills Training Manual',
-    keyFinding:
-      'במצבי הצפה רגשית גבוהה, כלים התנהגותיים-פיזיולוגיים (שינוי טמפרטורה, נשימה קצובה, עצירה מבוקרת) מורידים עוררות גופנית לפני ניסיון פתרון קוגניטיבי, ומסגרות תקשורת מובנות משפרות אסרטיביות והצבת גבולות.',
-    applicationInJournal: 'מודולים 04 ו-07 — כרטיסיות TIPP/STOP ומחולל שיחות DEAR MAN.',
-    targetModule: 'cards',
-    targetLabel: 'מעבר לקלפים ושיחות DEAR MAN (07)',
-  },
-  {
-    id: 'res-seligman',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'שלושה דברים טובים וייחוס יומיומי (פסיכולוגיה חיובית)',
-    authors: 'Dr. Martin E. P. Seligman, Tracy A. Steen, Nansook Park & Christopher Peterson',
-    year: '2005',
-    publication: 'American Psychologist',
-    keyFinding:
-      'כתיבה יומית של שלושה דברים שהלכו כשורה והסבר מדוע הם קרו (Three Good Things) במשך שבוע נמצאה קשורה לעלייה ממושכת ברווחה הנפשית ולירידה בתסמיני דכדוך במעקב של חצי שנה.',
-    applicationInJournal: 'מודול 01 — טקס הערב היומי עם שלוש נקודות האור.',
-    targetModule: 'daily',
-    targetLabel: 'מעבר לצ׳ק-אין יומי (01)',
-  },
-  {
-    id: 'res-gollwitzer',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'כוונות יישום ותכנון "אם-אז" (Implementation Intentions)',
-    authors: 'Dr. Peter M. Gollwitzer',
-    year: '1999',
-    publication: 'American Psychologist (Vol. 54, No. 7, pp. 493–503)',
-    keyFinding:
-      'קישור מפורש בין רמז מצבי צפוי לבין פעולה מוגדרת ("אם יקרה מצב X, אפעל בדרך Y") יוצר אוטומציה אסטרטגית ומגדיל משמעותית את הסיכוי לביצוע הרגלים ופעולות יחסית להצבת מטרה כללית בלבד.',
-    applicationInJournal: 'מודולים 01 ו-08 — שדה הכוונה ההתנהגותית בבוקר ומעקב עוגני השגרה.',
-    targetModule: 'habits',
-    targetLabel: 'מעבר להרגלים וטריגרים (08)',
-  },
-  {
-    id: 'res-hayes-act',
-    evidenceType: 'מחקר אמפירי מבוקר',
-    topic: 'תרפיית קבלה ומחויבות וגמישות פסיכולוגית (ACT Hexaflex)',
-    authors: 'Dr. Steven C. Hayes, Kirk D. Strosahl, Kelly G. Wilson & Jason B. Luoma',
-    year: '1999 / 2006',
-    publication: 'Behaviour Research and Therapy (2006) · Guilford Press (1999)',
-    keyFinding:
-      'במקום מאבק בתוכן המחשבות, יצירת הפרדה קוגניטיבית (Defusion), קבלה של אי-נוחות ופעולה מחויבת לאור ערכים אישיים מגבירות גמישות פסיכולוגית ומשפרות מדדי תפקוד ורווחה נפשית.',
-    applicationInJournal: 'מודול 05 — מצפן תחומי החיים ומעבדת ההפרדה הקוגניטיבית התלת-שלבית.',
+      'ACT מראה יתרון מובהק על המתנה ופלצבו במדדי תפקוד ומצוקה, אך חשוב לציין בשקיפות כי אינה עולה סטטיסטית על CBT פעיל.',
+    applicationInJournal: 'מודול 05 — מצפן ערכים ופעולה מחויבת (ACT).',
+    lastReviewed: 'דצמבר 2026',
     targetModule: 'act',
     targetLabel: 'מעבר למצפן ערכים ACT (05)',
   },
   {
-    id: 'res-jung-shadow',
-    evidenceType: 'מסגרת קלינית ותיאורטית משלימה',
-    topic: 'עבודת צל, השלכות ואינטגרציה אישית',
-    authors: 'Carl Gustav Jung',
-    year: '1951',
-    publication: 'Aion: Researches into the Phenomenology of the Self (Collected Works Vol. 9ii)',
+    id: 'res-fincham-2023',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה על תרגולי נשימה מודרכת',
+    authors: 'Fincham et al.',
+    year: '2023',
+    publication: 'Scientific Reports (מתח k = 12, N = 785; חרדה k = 20; דיכאון k = 18)',
+    identifier: 'doi:10.1038/s41598-022-27247-y',
+    effectSizeSummary: 'מתח: g = −0.35 · חרדה: g = −0.32 · דיכאון: g = −0.40 מול ביקורת',
     keyFinding:
-      'מודל עומק פסיכולוגי המתמקד בחלקים באישיות שהודחקו לצורך הסתגלות חברתית ונוטים להתבטא כהשלכה או כתגובה רגשית חריפה כלפי הזולת. ההכרה בהם משמשת כלי רפלקטיבי משלים (לא ניסוי קליני מבוקר).',
-    applicationInJournal: 'מודול 06 — שאלות עבודת צל לחקר טריגרים, השלכות וקנאה.',
+      'תרגולי נשימה איטית ומכוונת מפחיתים מתח, חרדה ודכדוך ברמה קטנה–בינונית. נתמך גם בסקירת נשימת תהודה (~5.5–6/דקה) של Lehrer et al. (2020, 58 RCTs, doi:10.1007/s10484-020-09466-z).',
+    applicationInJournal: 'מודול 04 — נגן הנשימה המונחה ונשיפה איטית משאיפה.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'somatic',
+    targetLabel: 'מעבר לוויסות ונשימה (04)',
+  },
+  {
+    id: 'res-ferrari-2019',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה של התערבויות חמלה עצמית',
+    authors: 'Ferrari et al.',
+    year: '2019',
+    publication: 'Mindfulness (k = 27 RCTs, N = 1,480)',
+    identifier: 'doi:10.1007/s12671-019-01134-6',
+    effectSizeSummary: 'חמלה: g = 0.75 · מתח: g = 0.67 · דיכאון: g = 0.66 · חרדה: g = 0.57 · ביקורת עצמית: g = 0.56',
+    keyFinding:
+      'תרגולי חמלה עצמית מפחיתים ביקורת עצמית ומחזקים ויסות רגשי. עדכון מתון יותר — Póka et al. (2024, doi:10.1007/s12144-023-04834-4) — מצא g = 0.49 לחמלה ו-g = 0.28 לרגש שלילי, עם יתרון לפנים-אל-פנים על אונליין עצמאי.',
+    applicationInJournal: 'מודול 06 — מבנה התרגול התלת-שלבי + אזהרת Backdraft (Germer & Neff, 2015).',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'compassion',
+    targetLabel: 'מעבר לחמלה עצמית (06)',
+  },
+  {
+    id: 'res-harkin-2016',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה על מעקב אחר התקדמות ויעדים',
+    authors: 'Harkin et al.',
+    year: '2016',
+    publication: 'Psychological Bulletin (k = 138 ניסויים, N = 19,951)',
+    identifier: 'doi:10.1037/bul0000025',
+    effectSizeSummary: 'כללי: d+ = 0.40 · מעקב פרטי: d+ = 0.19 · מדווח: d+ = 0.47 · פומבי: d+ = 0.55',
+    keyFinding:
+      'רישום התקדמות מגביר השגת יעדים. כיוון שביומן פרטי האפקט צנוע יותר (d+ = 0.19), רישום קבוע וסקירה שבועית מובנית מסייעים לצמצם את הפער. מבוסס גם על טקסונומיית Michie et al. (2009 / 2013).',
+    applicationInJournal: 'מודול 08 — מטריצת מעקב ההרגלים וסקירת 7 הימים.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'habits',
+    targetLabel: 'מעבר להרגלים וטריגרים (08)',
+  },
+  {
+    id: 'res-gollwitzer-sheeran-2006',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'כוונות יישום ותכנון ״אם–אז״ (כולל 1999)',
+    authors: 'Gollwitzer (1999); Gollwitzer & Sheeran (2006)',
+    year: '1999 / 2006',
+    publication: 'American Psychologist (54, 493–503) · Advances in Experimental Social Psychology (k = 94, N > 8,000)',
+    identifier: 'doi:10.1016/S0065-2601(06)38002-1',
+    effectSizeSummary: 'השגת יעד: d = 0.65 · הגנה מהסחות: d = 0.77 מול מטרה כללית',
+    keyFinding:
+      'חיבור מפורש בין רמז מצבי לפעולה מוגדרת (״אם יקרה X, אבחר ב-Y״) מגדיל משמעותית את הסיכוי לביצוע פעולות והרגלים. שדרוג מומלץ: הוספת תוכנית גיבוי למצבי הפרעה.',
+    applicationInJournal: 'מודול 01 — כוונה התנהגותית ״אם–אז״ ותבנית גיבוי קצרה.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'daily',
+    targetLabel: 'מעבר לצ׳ק-אין יומי (01)',
+  },
+  {
+    id: 'res-frattaroli-2006',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה לכתיבה אקספרסיבית (כולל מגבלות)',
+    authors: 'Frattaroli (2006); Reinhold, Bürkner & Holling (2018)',
+    year: '2006 / 2018',
+    publication: 'Psychological Bulletin (k = 146, N = 10,994) · Clinical Psychology: Science and Practice (k = 39 RCTs)',
+    identifier: 'doi:10.1037/0033-2909.132.6.823',
+    effectSizeSummary: 'Frattaroli: r = 0.075 (d = 0.151) · Smyth 1998: d = 0.47 (התנהגות בריאות d = 0.02)',
+    keyFinding:
+      'האפקט הממוצע של כתיבה אקספרסיבית קטן ומציאותי, וחזק יותר מ-3 מפגשים של 15 דק׳ ומעלה. ב-Reinhold (2018, doi:10.1111/cpsp.12224) לא נמצא אפקט ארוך-טווח מובהק על תסמיני דיכאון בכתיבה קצרה עצמאית.',
+    applicationInJournal: 'מודול 02 — מסגור ריאלי, טיימר 15 דק׳ והנחיית סגירה (Baikie & Wilhelm, 2005).',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'expressive',
+    targetLabel: 'מעבר לכתיבה אקספרסיבית (02)',
+  },
+  {
+    id: 'res-cregg-cheavens-2021',
+    evidenceTier: 1,
+    evidenceType: EVIDENCE_TIER_LABELS[1],
+    topic: 'מטא-אנליזה על תרגולי הכרת תודה',
+    authors: 'Cregg & Cheavens (2021); Diniz et al. (2023)',
+    year: '2021 / 2023',
+    publication: 'Journal of Happiness Studies (k = 27, N = 3,675) · Einstein (64 מחקרים)',
+    identifier: 'doi:10.1007/s10902-020-00236-6',
+    effectSizeSummary: 'חרדה/דיכאון בסיום: g = −0.29 · במעקב: g = −0.23 (ודאות GRADE נמוכה)',
+    keyFinding:
+      'תרגולי הכרת תודה מניבים אפקט קטן על חרדה, דיכאון ורווחה (Diniz et al., 2023, PMC10393216, doi:10.31744/einstein_journal/2023RW0371). לפי Lyubomirsky et al. (2005, doi:10.1037/1089-2680.9.2.111) עדיפה תדירות גמישה (1–3/שבוע) למניעת הסתגלות הדונית.',
+    applicationInJournal: 'מודול 01 — שלוש נקודות אור בגמישות תדירות ושאלת החלק האישי.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'daily',
+    targetLabel: 'מעבר לצ׳ק-אין יומי (01)',
+  },
+  {
+    id: 'res-seligman-2005',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'ניסוי ״שלושה דברים טובים״ ושחזור מאוחר',
+    authors: 'Seligman, Steen, Park & Peterson',
+    year: '2005',
+    publication: 'American Psychologist (6 זרועות; 577 נרשמו, 411 השלימו 6 חודשים)',
+    identifier: 'doi:10.1037/0003-066X.60.5.410',
+    effectSizeSummary: 'שחזור Mongrain & Anselmo-Matthews (2012): d = 0.15–0.22 באושר בלבד',
+    keyFinding:
+      'בניסוי המקורי נרשם שיפור במדדי אושר (SHI) ודכדוך (CES-D) לאורך חצי שנה. עם זאת, שחזור Mongrain (2012, doi:10.1002/jclp.21839) לא מצא יתרון על ״זיכרונות חיוביים״ או על הביקורת בדיכאון.',
+    applicationInJournal: 'מודול 01 — טקס סגירת ערב עם ציון חלק אישי בדברים שהצליחו.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'daily',
+    targetLabel: 'מעבר לצ׳ק-אין יומי (01)',
+  },
+  {
+    id: 'res-pennebaker-1986',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'פרוטוקול הכתיבה האקספרסיבית המקורי',
+    authors: 'James W. Pennebaker & Sandra K. Beall',
+    year: '1986',
+    publication: 'Journal of Abnormal Psychology (N = 46, 4 קבוצות, 15 דק׳ × 4 ערבים)',
+    identifier: 'doi:10.1037/0021-843X.95.3.274',
+    effectSizeSummary: 'תוצאה גבולית בפניות למרפאה (p = .055) בקבוצת עובדות + רגשות בלבד',
+    keyFinding:
+      'סטודנטים בריאים שכתבו עובדות ורגשות יחד נמנעו מעלייה בביקורים במרפאה בחצי השנה שלאחר מכן. ההנחיה המקורית הייתה זהה בכל 4 הימים; הרצף התמטי ימים 1–4 הוא עיבוד מאוחר.',
+    applicationInJournal: 'מודול 02 — טיימר 15 דק׳, שקיפות לגבי ירידה זמנית במצב הרוח ומעקב 4 ימים.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'expressive',
+    targetLabel: 'מעבר לכתיבה אקספרסיבית (02)',
+  },
+  {
+    id: 'res-balban-2023',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'אנחה פיזיולוגית מול מדיטציית קשיבות',
+    authors: 'Balban, Neri, Kogon, Weed, Nouriani, Jo, Holl, Zeitzer, Spiegel & Huberman',
+    year: '2023',
+    publication: 'Cell Reports Medicine (108 הוגרלו; ניתוח 28 יום: n = 27 מול n = 22)',
+    identifier: 'doi:10.1016/j.xcrm.2022.100895',
+    effectSizeSummary: 'יתרון מובהק במצב רוח חיובי וקצב נשימה; אין הבדל מובהק ב-HRV/דופק/שינה/חרדה תכונתית',
+    keyFinding:
+      '5 דקות יומיות של אנחה פיזיולוגית בקצב עצמי (שאיפה כפולה ונשיפה ממושכת) הפיקו שיפור גדול יותר ברגש חיובי והורידו קצב נשימה במנוחה לעומת קשיבות בלבד.',
+    applicationInJournal: 'מודול 04 — אנחה פיזיולוגית (שעון הקצב המוצג הוא עזר חזותי ולא תזמון קשיח מהמחקר).',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'somatic',
+    targetLabel: 'מעבר לוויסות ונשימה (04)',
+  },
+  {
+    id: 'res-neff-germer-2013',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'ניסוי אקראי מבוקר לתוכנית MSC (חמלה עצמית)',
+    authors: 'Kristin D. Neff & Christopher K. Germer',
+    year: '2013',
+    publication: 'Journal of Clinical Psychology (RCT: n = 25 מול n = 27 המתנה)',
+    identifier: 'doi:10.1002/jclp.21923',
+    effectSizeSummary: 'שיפור מובהק בחמלה עצמית, קשיבות ורווחה מול רשימת המתנה (מדגם קטן)',
+    keyFinding:
+      'תוכנית Mindful Self-Compassion העלתה חמלה עצמית והפחיתה חרדה ודכדוך במדגם קטן ברובו של נשים משכילות. לתרגול עצמי מומלץ לשלב הגנה מפני תופעת Backdraft (Germer & Neff, 2015).',
+    applicationInJournal: 'מודול 06 — שלושת עמודי החמלה והנחיית האטה/קרקוע במקרה של הצפה.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'compassion',
+    targetLabel: 'מעבר לחמלה עצמית (06)',
+  },
+  {
+    id: 'res-linehan-2015',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'אימון מיומנויות DBT והתאמה טרנס-אבחונית',
+    authors: 'Marsha M. Linehan et al. (2015); Neacsiu et al. (2014)',
+    year: '2014 / 2015',
+    publication: 'JAMA Psychiatry (N = 99) · Behaviour Research and Therapy (N = 44)',
+    identifier: 'doi:10.1001/jamapsychiatry.2014.3039',
+    effectSizeSummary: 'שיפור בוויסות רגשי ובהפחתת מצוקה (Neacsiu: doi:10.1016/j.brat.2014.05.005)',
+    keyFinding:
+      'מיומנויות TIPP, STOP ו-DEAR MAN משולבות בספר ההנחיות המלא של לינהן (2015, ISBN 978-1-4625-1699-5). נוסחת DEAR MAN הרשמית כוללת 7 שלבים (כולל A — Appear confident).',
+    applicationInJournal: 'מודולים 04 ו-07 — כרטיסיות TIPP/STOP ומחולל DEAR MAN בן 7 שלבים.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'cards',
+    targetLabel: 'מעבר ל-DEAR MAN (07)',
+  },
+  {
+    id: 'res-jamison-scogin-1995',
+    evidenceTier: 2,
+    evidenceType: EVIDENCE_TIER_LABELS[2],
+    topic: 'ביבליותרפיה קוגניטיבית (תמיכה ב-Feeling Good)',
+    authors: 'Jamison & Scogin (1995); David D. Burns (1980)',
+    year: '1980 / 1995',
+    publication: 'Journal of Consulting and Clinical Psychology (ספר ביבליותרפיה + RCT)',
+    identifier: 'doi:10.1037/0022-006X.63.4.644',
+    effectSizeSummary: 'ירידה מובהקת בתסמיני דיכאון בביבליותרפיה עצמית מול המתנה',
+    keyFinding:
+      'הספר Feeling Good של ברנס (1980) הוא ספר ביבליותרפיה פופולרי ולא מאמר שפיט; ה-RCT של Jamison & Scogin (1995) בודק בפועל ביבליותרפיה קוגניטיבית ככלי עצמאי ומציג יעילות מול קבוצת המתנה.',
+    applicationInJournal: 'מודול 03 — רשימת 10 עיוותי החשיבה (כולל הפרדת קריאת מחשבות/ניבוי עתיד).',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'cbt',
+    targetLabel: 'מעבר ליומן מחשבות CBT (03)',
+  },
+  {
+    id: 'res-lieberman-2007',
+    evidenceTier: 3,
+    evidenceType: EVIDENCE_TIER_LABELS[3],
+    topic: 'שיום רגש, גרנולריות ומיפוי סומטי',
+    authors: 'Lieberman et al. (2007); Torre & Lieberman (2018); Kashdan et al. (2015)',
+    year: '2007–2018',
+    publication: 'Psychological Science (n = 30) · Emotion Review · Current Directions',
+    identifier: 'doi:10.1111/j.1467-9280.2007.01916.x',
+    effectSizeSummary: 'מנגנון ויסות מרומז עדין (לא "מתג כיבוי") · נתמך במחקרי גרנולריות ואינטרוספציה',
+    keyFinding:
+      'שיום מילולי של רגש מפחית מעט תגובתיות אמיגדלה (Torre & Lieberman, 2018, doi:10.1177/1754073917742706). דיוק ניואנס רגשי (Kashdan et al., 2015, doi:10.1177/0963721414550708) ומיפוי גוף (Craig 2002, Farb 2013, Nummenmaa 2014) תורמים לוויסות יעיל.',
+    applicationInJournal: 'מודול 01 — בחירת רגש, שדה דיוק ניואנס רגשי ומיפוי תחושת גוף.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'daily',
+    targetLabel: 'מעבר לצ׳ק-אין יומי (01)',
+  },
+  {
+    id: 'res-levin-2012',
+    evidenceTier: 3,
+    evidenceType: EVIDENCE_TIER_LABELS[3],
+    topic: 'הפרדה קוגניטיבית (Defusion) ותהליכי ACT',
+    authors: 'Levin et al. (2012); Hayes et al. (2006); Larsson et al. (2016)',
+    year: '2006–2016',
+    publication: 'Behavior Therapy (k = 66 ניסויי מעבדה) · Behaviour Research and Therapy (44, 1–25)',
+    identifier: 'doi:10.1016/j.beth.2012.05.003',
+    effectSizeSummary: 'תמיכה מעבדתית בתהליך; Larsson (2016): ללא עליונות בין-קבוצתית מובהקת מול הבניה לאחר תיקון Bonferroni',
+    keyFinding:
+      'המאמר הנפרד של Hayes, Luoma, Bond, Masuda & Lillis (2006, doi:10.1016/j.brat.2005.06.006) ומחקרי מעבדה מציגים תמיכה במנגנון הדה-פיוז׳ן להפחתת הזדהות עם מחשבות שליליות.',
+    applicationInJournal: 'מודול 05 — מעבדת ההפרדה הקוגניטיבית התלת-שלבית.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'act',
+    targetLabel: 'מעבר למצפן ערכים ACT (05)',
+  },
+  {
+    id: 'res-lally-2010',
+    evidenceTier: 3,
+    evidenceType: EVIDENCE_TIER_LABELS[3],
+    topic: 'משך היווצרות הרגלים וגמישות בפספוס יום',
+    authors: 'Lally, van Jaarsveld, Potts & Wardle (2010); Singh et al. (2024)',
+    year: '2010 / 2024',
+    publication: 'European Journal of Social Psychology (n = 96; 82 נותחו) · Healthcare (20 מחקרים, N = 2,601)',
+    identifier: 'doi:10.1002/ejsp.674',
+    effectSizeSummary: 'חציון 66 ימים (טווח 18–254; Singh 2024: חציון 59–66 ימים) — לא ״21 יום״',
+    keyFinding:
+      'בניית אוטומטיות של הרגל אורכת בממוצע כחודשיים–שלושה עם שונות בין-אישית גדולה. פספוס של יום בודד לא פוגע באופן מהותי במסלול בניית ההרגל (Singh 2024, doi:10.3390/healthcare12232488).',
+    applicationInJournal: 'מודול 08 — מיתון ציפיות וגמישות במטריצת ההרגלים.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'habits',
+    targetLabel: 'מעבר להרגלים וטריגרים (08)',
+  },
+  {
+    id: 'res-neff-2003b',
+    evidenceTier: 4,
+    evidenceType: EVIDENCE_TIER_LABELS[4],
+    topic: 'תיקוף שאלון החמלה העצמית (SCS)',
+    authors: 'Kristin D. Neff (2003b)',
+    year: '2003',
+    publication: 'Self and Identity, 2(3), 223–250 (נפרד מהמאמר התיאורטי 2003a)',
+    identifier: 'doi:10.1080/15298860309027',
+    effectSizeSummary: 'תיקוף פסיכומטרי (לא RCT) · המאמר התיאורטי: Neff 2003a, 2(2), 85–101, doi:10.1080/15298860309032',
+    keyFinding:
+      'בנייה ותיקוף של סולם שלושת צירי החמלה העצמית (טוב-לב, אנושיות משותפת וקשיבות מול המקבילות השיפוטיות). משמש בסיס למדידת התהליך במחקרים המאוחרים.',
+    applicationInJournal: 'מודול 06 — מבנה שלוש השאלות בתרגול החמלה העצמית.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'compassion',
+    targetLabel: 'מעבר לחמלה עצמית (06)',
+  },
+  {
+    id: 'res-lundgren-2012',
+    evidenceTier: 4,
+    evidenceType: EVIDENCE_TIER_LABELS[4],
+    topic: 'תיקוף כלי מיפוי הערכים (BEVS / VLQ)',
+    authors: 'Lundgren et al. (2012); Wilson et al. (2010)',
+    year: '2010 / 2012',
+    publication: 'Cognitive and Behavioral Practice · The Psychological Record',
+    identifier: 'doi:10.1016/j.cbpra.2012.01.004',
+    effectSizeSummary: 'תיקוף פסיכומטרי של לוח המטרה Bull’s-Eye (BEVS) ושאלון VLQ (doi:10.1007/BF03395706)',
+    keyFinding:
+      'תיקוף של כלים חזותיים ומילוליים להערכת פערים בין חשיבות אישית לבין מימוש בפועל בתחומי חיים מרכזיים — הבסיס למדד הפער הממוצע במצפן.',
+    applicationInJournal: 'מודול 05 — מצפן הערכים האינטראקטיבי ב-6 תחומי חיים.',
+    lastReviewed: 'דצמבר 2026',
+    targetModule: 'act',
+    targetLabel: 'מעבר למצפן ערכים ACT (05)',
+  },
+  {
+    id: 'res-clinical-books-jung',
+    evidenceTier: 5,
+    evidenceType: EVIDENCE_TIER_LABELS[5],
+    topic: 'ספרים קליניים ומסגרות תיאורטיות (ללא RCT ישיר)',
+    authors: 'Beck, Rush, Shaw & Emery (1979) · Hayes, Strosahl & Wilson (1999/2012) · C. G. Jung (1951/1959)',
+    year: '1951–2012',
+    publication: 'Guilford Press (CBT & ACT) · Aion, CW Vol. 9ii, Princeton Univ. Press (Jung)',
+    identifier: 'ISBN 978-0-89862-919-4',
+    effectSizeSummary: 'דרגה 5: מדריכים קליניים ומסגרת פרשנית סמלית (לא ניסוי מבוקר)',
+    keyFinding:
+      'שלושה מקורות יסוד נפרדים: מדריך CBT הקליני (Beck 1979), ספר היסוד של ACT (Hayes, Strosahl & Wilson 1999/2012 — ללא Luoma), ועבודת הצל של יונג (Aion, גרמנית 1951 / אנגלית 1959) המשמשת להתבוננות סמלית בלבד.',
+    applicationInJournal: 'מודולים 03, 05 ו-06 (עבודת צל מסומנת במפורש כמסגרת פרשנית משלימה).',
+    lastReviewed: 'דצמבר 2026',
     targetModule: 'compassion',
     targetLabel: 'מעבר לעבודת צל וחמלה (06)',
   },

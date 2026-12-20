@@ -29,6 +29,9 @@ export default function CbtThoughtRecordModule({
   const [evidenceAgainst, setEvidenceAgainst] = useState('');
   const [balancedThought, setBalancedThought] = useState('');
   const [finalIntensity, setFinalIntensity] = useState(40);
+  const [behavioralExperiment, setBehavioralExperiment] = useState('');
+  const [experimentPrediction, setExperimentPrediction] = useState('');
+  const [experimentOutcome, setExperimentOutcome] = useState('');
   const [activeDistortionInfo, setActiveDistortionInfo] = useState(COGNITIVE_DISTORTIONS[0].id);
   const [savedNotice, setSavedNotice] = useState(false);
 
@@ -53,6 +56,9 @@ export default function CbtThoughtRecordModule({
       evidenceAgainst: evidenceAgainst.trim(),
       balancedThought: balancedThought.trim(),
       finalIntensity,
+      behavioralExperiment: behavioralExperiment.trim() || undefined,
+      experimentPrediction: experimentPrediction.trim() || undefined,
+      experimentOutcome: experimentOutcome.trim() || undefined,
     });
     setSituation('');
     setEmotion('');
@@ -61,6 +67,9 @@ export default function CbtThoughtRecordModule({
     setEvidenceFor('');
     setEvidenceAgainst('');
     setBalancedThought('');
+    setBehavioralExperiment('');
+    setExperimentPrediction('');
+    setExperimentOutcome('');
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 3000);
   };
@@ -73,14 +82,14 @@ export default function CbtThoughtRecordModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            03 · אהרון בק (1979) · דיוויד ברנס (1980) · CBT
+            03 · בק (1979) · ברנס ביבליותרפיה (1980; RCT Jamison &amp; Scogin, 1995) · Cuijpers et al. (2023)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
-            תיעוד והבניית מחשבות CBT (7 שלבים)
+            תיעוד והבניית מחשבות CBT (7+1 שלבים)
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            יצירת מרווח בין האירוע לפרשנות האוטומטית: זיהוי עיוותי חשיבה, שקילת ראיות עובדתיות וניסוח
-            מחשבה מאוזנת ומציאותית יותר.
+            יצירת מרווח בין האירוע לפרשנות האוטומטית: זיהוי עיוותי חשיבה, שקילת ראיות עובדתיות,
+            ניסוח מחשבה מאוזנת ואפשרות לניסוי התנהגותי קטן במציאות. (CBT עצמאי ללא מלווה: g = 0.45.)
           </p>
         </div>
         {onViewResearch && (
@@ -256,6 +265,47 @@ export default function CbtThoughtRecordModule({
             />
           </div>
 
+          {/* Optional Step 8: Behavioral Experiment (McManus et al., 2012) */}
+          <div className="space-y-3 rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-4">
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold text-[#1E4D3B]">
+                שלב 8 (רשות) · ניסוי התנהגותי קטן (McManus et al., 2012)
+              </p>
+              <p className="text-xs text-[#57534E]">
+                בדיקה קטנה במציאות מביאה לעיתים לשינוי אמונות עמוק ומהיר יותר מניתוח בכתב בלבד.
+              </p>
+            </div>
+            <div className="space-y-2.5">
+              <input
+                type="text"
+                value={experimentPrediction}
+                onChange={(e) => setExperimentPrediction(e.target.value)}
+                placeholder="הניבוי לבדיקה (לדוגמה: אם אשלח הודעת המשך קצרה, יכעסו עליי)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={behavioralExperiment}
+                onChange={(e) => setBehavioralExperiment(e.target.value)}
+                placeholder="פעולה קטנה לניסוי (לדוגמה: לשלוח הודעה עניינית מחר בבוקר)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={experimentOutcome}
+                onChange={(e) => setExperimentOutcome(e.target.value)}
+                placeholder="מה קרה בפועל? (ניתן למלא לאחר הביצוע)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <p className="rounded-lg bg-[#F2EFE9]/70 px-3.5 py-2.5 text-xs leading-relaxed text-[#57534E]">
+            <span className="font-semibold text-[#1C1917]">שומר מפני רומינציה (Watkins, 2008): </span>
+            אם את מוצאת את עצמך מנתחת מעל 10 דקות ללא ירידה במצוקה, עצרי ועברי לניסוי התנהגותי קטן
+            או למודול 04 (ויסות סומטי ונשימה).
+          </p>
+
           <div className="flex flex-wrap items-center justify-between gap-4">
             <button
               type="submit"
@@ -355,6 +405,12 @@ export default function CbtThoughtRecordModule({
                     <p className="text-xs text-[#57534E]">מחשבה: {rec.automaticThought}</p>
                     {rec.balancedThought && (
                       <p className="text-sm text-[#1E4D3B]">איזון: {rec.balancedThought}</p>
+                    )}
+                    {rec.behavioralExperiment && (
+                      <p className="text-xs text-[#8B5E34]">
+                        ניסוי: {rec.behavioralExperiment}
+                        {rec.experimentOutcome ? ` · בפועל: ${rec.experimentOutcome}` : ''}
+                      </p>
                     )}
                   </div>
                 ))}

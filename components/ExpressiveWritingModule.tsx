@@ -122,14 +122,15 @@ export default function ExpressiveWritingModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            02 · ג׳יימס פנבייקר וסנדרה ביל (1986) · כתיבה אקספרסיבית
+            02 · פנבייקר וביל (1986) · Frattaroli (2006) · Reinhold et al. (2018)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             כתיבה אקספרסיבית חופשית (פרוטוקול 4 הימים)
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            כתיבה רציפה של 15 דקות ללא עריכה עצמית על מחשבות ורגשות עמוקים. מחקרי פנבייקר הראו
-            שהעלאת חוויות לנרטיב סיבתי מאורגן מפחיתה עומס פיזיולוגי מתמשך.
+            כתיבה רציפה של 15 דקות ללא עריכה עצמית על עובדות ורגשות. במחקר המקורי (1986) ניתנה אותה
+            הנחיה זהה בכל 4 הימים; ההשפעה הממוצעת במטא-אנליזות היא קטנה ומציאותית (r = 0.075), ולא
+            נמצא אפקט ארוך-טווח מובהק על תסמיני דיכאון בכתיבה קצרה עצמאית בלבד.
           </p>
         </div>
 
@@ -293,6 +294,15 @@ export default function ExpressiveWritingModule({
             <p className="text-xs leading-relaxed text-[#57534E]">{selectedPrompt.guidance}</p>
           </div>
 
+          <div className="rounded-lg border border-[#8B5E34]/25 bg-[#FAF9F6] px-4 py-3 text-xs leading-relaxed text-[#57534E] space-y-1">
+            <p className="font-semibold text-[#1C1917]">דגשי בטיחות לפני הכתיבה (Baikie &amp; Wilhelm, 2005)</p>
+            <p>
+              ירידה זמנית במצב הרוח מיד לאחר הכתיבה היא תגובה צפויה ומתועדת — עדיף לא לתרגל ממש
+              לפני השינה. הכתיבה העצמית אינה מתאימה במצבי מצוקה אקוטית, טראומה טרייה מאוד או לופים
+              של רומינציה קשה.
+            </p>
+          </div>
+
           <div className="space-y-2">
             <textarea
               rows={11}
@@ -339,6 +349,12 @@ export default function ExpressiveWritingModule({
                 className="w-full accent-[#1E4D3B]"
               />
             </div>
+          </div>
+
+          <div className="rounded-lg border border-[#1E4D3B]/20 bg-[#F2EFE9]/50 px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+            <span className="font-semibold text-[#1E4D3B]">שלב סגירה מומלץ (2 דקות): </span>
+            לפני החזרה לשגרה, קחי כמה נשיפות איטיות דרך הפה, הרפי את הכתפיים והתבונני סביבך בשלושה
+            פריטים בחדר כדי לקרקע את הקשב להווה.
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4">

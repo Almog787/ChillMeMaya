@@ -86,7 +86,7 @@ export default function HabitsAndPatternsModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            08 · עוגנים התנהגותיים ומיפוי טריגרים
+            08 · Harkin et al. (2016) · Lally et al. (2010) · Singh et al. (2024)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             מעקב הרגלי ויסות ומיפוי טריגרים
@@ -285,6 +285,14 @@ export default function HabitsAndPatternsModule({
             </tbody>
           </table>
         </div>
+
+        <p className="rounded-lg bg-[#F2EFE9]/70 px-4 py-3 text-xs leading-relaxed text-[#57534E]">
+          <span className="font-semibold text-[#1C1917]">ממצא מעודד מהמחקר: </span>
+          היווצרות הרגל אורכת בממוצע כ-66 ימים (חציון 59–66, טווח 18–254) ולא ״21 יום״ — ופספוס של
+          יום בודד אינו פוגע במסלול (Lally et al., 2010; Singh et al., 2024). מאחר שמעקב פרטי בלבד
+          מניב אפקט צנוע יותר ממעקב מדווח (Harkin et al., 2016: d+ = 0.19 לעומת 0.47), סקירה שבועית
+          קצרה עוזרת לשמר עקביות.
+        </p>
       </div>
 
       {/* Trigger & Response Log */}

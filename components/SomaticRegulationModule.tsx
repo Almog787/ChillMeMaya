@@ -140,9 +140,12 @@ export default function SomaticRegulationModule({
             ))}
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-2">
             <p className="text-xs text-[#57534E]">{protocol.source}</p>
             <p className="text-sm leading-relaxed text-[#1C1917]">{protocol.description}</p>
+            <p className="rounded-lg bg-[#F2EFE9]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#57534E]">
+              {protocol.evidenceNote}
+            </p>
           </div>
 
           {/* Breathing Circle Canvas */}
@@ -266,17 +269,23 @@ export default function SomaticRegulationModule({
         {/* 5-4-3-2-1 Sensory Grounding + DBT Skills */}
         <div className="space-y-6 lg:col-span-5">
           <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-                קרקוע חושי 5-4-3-2-1
-              </h3>
-              <button
-                type="button"
-                onClick={() => setCheckedSenses([])}
-                className="text-xs text-[#57534E] hover:text-[#1C1917]"
-              >
-                איפוס
-              </button>
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                  קרקוע חושי 5-4-3-2-1
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setCheckedSenses([])}
+                  className="text-xs text-[#57534E] hover:text-[#1C1917]"
+                >
+                  איפוס
+                </button>
+              </div>
+              <p className="text-xs leading-relaxed text-[#57534E]">
+                פרקטיקת קשב קלינית נפוצה בסיכון נמוך (ללא ניסוי אקראי מבוקר ייעודי המאמת את
+                5-4-3-2-1 כפרוטוקול עצמאי).
+              </p>
             </div>
             <div className="divide-y divide-[#E5E0D8]">
               {SENSORY_STEPS.map((step) => {
@@ -320,6 +329,11 @@ export default function SomaticRegulationModule({
             {DBT_CRISIS_SKILLS.map((group) => (
               <div key={group.group} className="space-y-3">
                 <h3 className="font-editorial text-lg font-bold text-[#1C1917]">{group.group}</h3>
+                {'safetyNote' in group && group.safetyNote && (
+                  <p className="rounded-lg border border-[#8B5E34]/30 bg-[#FAF9F6] px-3.5 py-2.5 text-xs leading-relaxed text-[#57534E]">
+                    {group.safetyNote}
+                  </p>
+                )}
                 <div className="space-y-2.5">
                   {group.items.map((item, idx) => (
                     <div key={`${item.code}-${idx}`} className="flex items-start gap-3 text-sm">

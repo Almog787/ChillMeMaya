@@ -95,14 +95,14 @@ export default function CompassionShadowModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            06 · ד״ר קריסטין נף (חמלה עצמית, 2003) · עבודת צל יונגיאנית (מסגרת משלימה)
+            06 · נף (2003a/b) · Ferrari et al. (2019) · יונג (1951/1959, מסגרת פרשנית ללא RCT)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             חמלה עצמית ועבודת צל
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            במקום מלחמה בביקורת פנימית, תרגול שלושת עמודי החמלה של נף (מחקר אמפירי) לצד חקר
-            טריגרים והשלכות בעבודת צל (מסגרת רפלקטיבית משלימה).
+            תרגול שלושת עמודי החמלה של נף (נתמך ב-RCT ומטא-אנליזות; אפקט מתון יותר בתרגול עצמי
+            אונליין — Póka et al., 2024) לצד חקר טריגרים והשלכות כמסגרת פסיכודינמית/סמלית משלימה.
           </p>
         </div>
         {onViewResearch && (
@@ -210,6 +210,19 @@ export default function CompassionShadowModule({
             </h3>
             <p className="text-sm leading-relaxed text-[#57534E]">{activePrompt.prompt}</p>
           </div>
+
+          {activePrompt.type === 'self-compassion' && (
+            <div className="rounded-lg border border-[#8B5E34]/25 bg-[#FAF9F6] px-4 py-3 text-xs leading-relaxed text-[#57534E] space-y-1">
+              <p className="font-semibold text-[#1C1917]">
+                הכרה בתופעת Backdraft (Germer &amp; Neff, 2015)
+              </p>
+              <p>
+                לעיתים, במיוחד מול ביקורת עצמית חריפה או זיכרונות פגיעים, מפגש עם חום וחמלה עצמית
+                עשוי להציף זמנית כעס או אבל. אם עולה הצפה — עצרי, עברי לנשיפה איטית או לקרקוע חושי
+                במודול 04, וחזרי בקצב איטי ומווסת יותר.
+              </p>
+            </div>
+          )}
 
           <div className="space-y-1.5">
             <label htmlFor="comp-mindful" className="block text-sm font-medium text-[#1C1917]">

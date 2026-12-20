@@ -23,14 +23,17 @@ export default function DailyCheckinModule({
 }: DailyCheckinModuleProps) {
   const [timeOfDay, setTimeOfDay] = useState<'morning' | 'midday' | 'evening'>('morning');
   const [emotion, setEmotion] = useState(EMOTIONS_LIST[0].label);
+  const [emotionNuance, setEmotionNuance] = useState('');
   const [intensity, setIntensity] = useState(5);
   const [energy, setEnergy] = useState(6);
   const [sleepHours, setSleepHours] = useState(7);
   const [bodyLocation, setBodyLocation] = useState(BODY_LOCATIONS[0]);
   const [intention, setIntention] = useState('');
+  const [fallbackIntention, setFallbackIntention] = useState('');
   const [good1, setGood1] = useState('');
   const [good2, setGood2] = useState('');
   const [good3, setGood3] = useState('');
+  const [goodThingsMyPart, setGoodThingsMyPart] = useState('');
   const [note, setNote] = useState('');
   const [savedEntry, setSavedEntry] = useState<DailyCheckinEntry | null>(null);
 
@@ -42,19 +45,25 @@ export default function DailyCheckinModule({
       createdAt: new Date().toISOString(),
       timeOfDay,
       emotion,
+      emotionNuance: emotionNuance.trim() || undefined,
       intensity,
       energy,
       sleepHours,
       bodyLocation,
       intention: intention.trim(),
+      fallbackIntention: fallbackIntention.trim() || undefined,
       threeGoodThings: [good1.trim(), good2.trim(), good3.trim()],
+      goodThingsMyPart: goodThingsMyPart.trim() || undefined,
       note: note.trim(),
     };
     onAddEntry(newEntry);
+    setEmotionNuance('');
     setIntention('');
+    setFallbackIntention('');
     setGood1('');
     setGood2('');
     setGood3('');
+    setGoodThingsMyPart('');
     setNote('');
     setSavedEntry(newEntry);
   };
@@ -67,14 +76,15 @@ export default function DailyCheckinModule({
       <div className="border-b border-[#E5E0D8] pb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs text-[#57534E]">
-            01 · מרטין סליגמן (Three Good Things, 2005) · פיטר גולוויצר (כוונות יישום, 1999)
+            01 · סליגמן (2005) · גולוויצר ושירן (1999 / 2006) · שיום וגרנולריות רגשית (Lieberman 2007 · Kashdan 2015)
           </p>
           <h2 className="font-editorial text-3xl font-bold text-[#1C1917] mt-1">
             צ׳ק-אין יומי וטקס בוקר / ערב
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#57534E]">
-            מיפוי מהיר של מצב רגשי, תחושת גוף, שינה וכוונה התנהגותית אחת — או סגירת יום עם שלושה
-            דברים טובים שהתרחשו היום.
+            שיום מדויק של מצב רגשי (וויסות מרומז עדין), מיפוי גוף וכוונת יישום ״אם–אז״ עם תוכנית
+            גיבוי. למניעת שחיקה והסתגלות הדונית (Lyubomirsky, 2005), מומלץ למלא את שלוש נקודות האור
+            בגמישות — 1–3 פעמים בשבוע או כספרינט של 7 ימים.
           </p>
         </div>
         {onViewResearch && (
@@ -140,6 +150,13 @@ export default function DailyCheckinModule({
                 </button>
               ))}
             </div>
+            <input
+              type="text"
+              value={emotionNuance}
+              onChange={(e) => setEmotionNuance(e.target.value)}
+              placeholder="דיוק ניואנס רגשי (רשות — לדוגמה: אכזבה שקטה, חוסר מנוחה, הקלה מעורבת)"
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+            />
           </div>
 
           {/* Sliders */}
@@ -225,10 +242,10 @@ export default function DailyCheckinModule({
             </select>
           </div>
 
-          {/* Intention */}
-          <div className="space-y-2">
+          {/* Intention + Backup If-Then */}
+          <div className="space-y-2.5">
             <label htmlFor="chk-intention" className="block text-sm font-medium text-[#1C1917]">
-              כוונה התנהגותית אחת להיום (״אם יקרה X, אבחר ב-Y״)
+              כוונה התנהגותית להיום (״אם יקרה X, אבחר ב-Y״)
             </label>
             <input
               id="chk-intention"
@@ -238,13 +255,25 @@ export default function DailyCheckinModule({
               placeholder="לדוגמה: אם ארגיש לחץ לפני הישיבה, אקח 3 נשיפות ארוכות לפני שאגיב"
               className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
             />
+            <input
+              type="text"
+              value={fallbackIntention}
+              onChange={(e) => setFallbackIntention(e.target.value)}
+              placeholder="תוכנית גיבוי למצבי הפרעה (רשות): אם לא הצלחתי ב-X, אעשה Y"
+              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+            />
           </div>
 
           {/* Three Good Things */}
           <div className="space-y-2.5 border-t border-[#E5E0D8] pt-4">
-            <p className="text-sm font-medium text-[#1C1917]">
-              שלושה דברים טובים / ראויים להערכה (פרוטוקול סליגמן)
-            </p>
+            <div className="space-y-0.5">
+              <p className="text-sm font-medium text-[#1C1917]">
+                שלושה דברים טובים / ראויים להערכה (סליגמן, 2005)
+              </p>
+              <p className="text-xs text-[#57534E]">
+                בתדירות גמישה (1–3 פעמים בשבוע או ספרינט של 7 ימים) כדי לשמר את ההשפעה.
+              </p>
+            </div>
             <div className="grid grid-cols-1 gap-2.5">
               <input
                 type="text"
@@ -266,6 +295,13 @@ export default function DailyCheckinModule({
                 onChange={(e) => setGood3(e.target.value)}
                 placeholder="3. למה זה קרה או מה אפשר להסיק מכך..."
                 className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-sm text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
+              />
+              <input
+                type="text"
+                value={goodThingsMyPart}
+                onChange={(e) => setGoodThingsMyPart(e.target.value)}
+                placeholder="מה היה החלק שלי בכך? (שאלת המחקר של סליגמן — רשות)"
+                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] placeholder:text-[#8C857B] focus:border-[#1E4D3B] focus:outline-none"
               />
             </div>
           </div>
@@ -492,13 +528,22 @@ export default function DailyCheckinModule({
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
+                    {item.emotionNuance && (
+                      <p className="text-xs text-[#57534E]">ניואנס: {item.emotionNuance}</p>
+                    )}
                     {item.intention && (
                       <p className="text-xs text-[#1E4D3B]">כוונה: {item.intention}</p>
+                    )}
+                    {item.fallbackIntention && (
+                      <p className="text-xs text-[#8B5E34]">גיבוי: {item.fallbackIntention}</p>
                     )}
                     {item.threeGoodThings.some(Boolean) && (
                       <p className="text-xs text-[#57534E]">
                         טוב היום: {item.threeGoodThings.filter(Boolean).join(' · ')}
                       </p>
+                    )}
+                    {item.goodThingsMyPart && (
+                      <p className="text-xs text-[#1E4D3B]">החלק שלי: {item.goodThingsMyPart}</p>
                     )}
                     {item.note && <p className="text-sm text-[#1C1917]">{item.note}</p>}
                   </div>

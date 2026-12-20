@@ -211,15 +211,24 @@ export async function exportNotesToWordDocx(
       children.push(
         subHeader(`${item.date} · ${item.emotion} (עוצמה ${item.intensity}/10, אנרגיה ${item.energy}/10)`)
       );
+      if (item.emotionNuance) {
+        children.push(rtlParagraph(`ניואנס רגשי מדויק: ${item.emotionNuance}`));
+      }
       if (item.bodyLocation) {
         children.push(rtlParagraph(`תחושה בגוף: ${item.bodyLocation}`));
       }
       if (item.intention) {
         children.push(rtlParagraph(`כוונה יומית: ${item.intention}`));
       }
+      if (item.fallbackIntention) {
+        children.push(rtlParagraph(`תוכנית גיבוי (אם לא הצלחתי): ${item.fallbackIntention}`));
+      }
       const goods = item.threeGoodThings.filter(Boolean);
       if (goods.length > 0) {
         children.push(rtlParagraph(`שלושה דברים טובים: ${goods.join(' | ')}`));
+      }
+      if (item.goodThingsMyPart) {
+        children.push(rtlParagraph(`מה היה החלק שלי בכך: ${item.goodThingsMyPart}`));
       }
       if (item.note) {
         children.push(rtlParagraph(`פתק אישי: ${item.note}`));
@@ -269,6 +278,15 @@ export async function exportNotesToWordDocx(
       if (rec.balancedThought) {
         children.push(rtlParagraph(`מחשבה מאוזנת: ${rec.balancedThought}`, { bold: true }));
       }
+      if (rec.behavioralExperiment) {
+        children.push(rtlParagraph(`שלב 8 · ניסוי התנהגותי: ${rec.behavioralExperiment}`));
+      }
+      if (rec.experimentPrediction) {
+        children.push(rtlParagraph(`ניבוי לבדיקה: ${rec.experimentPrediction}`));
+      }
+      if (rec.experimentOutcome) {
+        children.push(rtlParagraph(`מה קרה בפועל: ${rec.experimentOutcome}`));
+      }
     }
   }
 
@@ -313,6 +331,8 @@ export async function exportNotesToWordDocx(
         .filter(Boolean)
         .join(' ');
       if (body) children.push(rtlParagraph(body));
+      if (s.mindfulAnchor) children.push(rtlParagraph(`M — עוגן מיקוד: ${s.mindfulAnchor}`));
+      if (s.appearConfident) children.push(rtlParagraph(`A — נוכחות וביטחון: ${s.appearConfident}`));
     }
   }
 
