@@ -219,7 +219,11 @@ export function mergeJournalStates(current: JournalState, incoming: JournalState
       new Set([...(current.selectedCoreValues ?? []), ...(incoming.selectedCoreValues ?? [])])
     ).slice(0, 5),
     habits: Array.from(habitsMap.values()),
-    actDomains: incoming.actDomains.length > 0 ? incoming.actDomains : current.actDomains,
+    actDomains:
+      incoming.actDomains.length > 0 &&
+      new Date(incoming.lastUpdatedAt).getTime() >= new Date(current.lastUpdatedAt).getTime()
+        ? incoming.actDomains
+        : current.actDomains,
   };
 }
 

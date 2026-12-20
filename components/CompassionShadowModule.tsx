@@ -149,7 +149,7 @@ export default function CompassionShadowModule({
               className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>הוסיפי ({combinedPrompts.length}/20 אישי)</span>
+              <span>הוסיפי ({combinedPrompts.length} שאלות)</span>
             </button>
           </div>
 

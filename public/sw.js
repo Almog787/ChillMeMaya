@@ -4,7 +4,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       const scopeUrl = self.registration.scope;
-      return cache.addAll([
+      const urls = [
         scopeUrl,
         `${scopeUrl}manifest.webmanifest`,
         `${scopeUrl}pwa-192x192.png`,
@@ -12,7 +12,8 @@ self.addEventListener('install', (event) => {
         `${scopeUrl}pwa-maskable-512x512.png`,
         `${scopeUrl}apple-touch-icon.png`,
         `${scopeUrl}icon.svg`,
-      ]).catch(() => undefined);
+      ];
+      return Promise.allSettled(urls.map((url) => cache.add(url)));
     })
   );
   self.skipWaiting();

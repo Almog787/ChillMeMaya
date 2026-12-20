@@ -56,8 +56,12 @@ export default function PWAInstallButton({
           aria-modal="true"
           aria-labelledby="pwa-guide-title"
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
+          onClick={() => setShowGuide(false)}
         >
-          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6 space-y-4 shadow-xl">
+          <div
+            className="w-full sm:max-w-md rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6 space-y-4 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="mx-auto h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden" />
             <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
               <h3 id="pwa-guide-title" className="font-editorial text-xl font-bold text-[#1C1917]">

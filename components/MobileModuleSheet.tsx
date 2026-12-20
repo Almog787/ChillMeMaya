@@ -40,7 +40,7 @@ export default function MobileModuleSheet({
           <button
             type="button"
             onClick={onClose}
-            aria-label="סגור תפריט"
+            aria-label="סגירת תפריט"
             className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#57534E]"
           >
             <X className="h-5 w-5" />

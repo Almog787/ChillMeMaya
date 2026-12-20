@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Check, Pause, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
@@ -65,29 +65,41 @@ export default function SomaticRegulationModule({
   const protocol =
     BREATHING_PROTOCOLS.find((p) => p.id === protocolId) ?? BREATHING_PROTOCOLS[0];
   const activePhase = protocol.phases[phaseIdx] ?? protocol.phases[0];
+  const phaseElapsedRef = useRef(0);
+  const phaseIdxRef = useRef(0);
+
+  useEffect(() => {
+    phaseIdxRef.current = phaseIdx;
+  }, [phaseIdx]);
 
   useEffect(() => {
     if (!isPlaying) return;
     const interval = window.setInterval(() => {
-      setPhaseElapsed((prev) => {
-        const next = prev + 0.1;
-        if (next >= activePhase.seconds) {
-          const nextPhaseIdx = (phaseIdx + 1) % protocol.phases.length;
-          if (nextPhaseIdx === 0) {
-            setCyclesCompleted((c) => c + 1);
-          }
-          setPhaseIdx(nextPhaseIdx);
-          return 0;
+      const currentIdx = phaseIdxRef.current;
+      const currentPhase = protocol.phases[currentIdx] ?? protocol.phases[0];
+      const next = phaseElapsedRef.current + 0.1;
+      if (next >= currentPhase.seconds) {
+        phaseElapsedRef.current = 0;
+        const nextPhaseIdx = (currentIdx + 1) % protocol.phases.length;
+        phaseIdxRef.current = nextPhaseIdx;
+        setPhaseElapsed(0);
+        setPhaseIdx(nextPhaseIdx);
+        if (nextPhaseIdx === 0) {
+          setCyclesCompleted((c) => c + 1);
         }
-        return next;
-      });
+      } else {
+        phaseElapsedRef.current = next;
+        setPhaseElapsed(next);
+      }
     }, 100);
     return () => window.clearInterval(interval);
-  }, [isPlaying, phaseIdx, activePhase.seconds, protocol.phases.length]);
+  }, [isPlaying, protocol.phases]);
 
   const handleSelectProtocol = (id: string) => {
     setProtocolId(id);
     setIsPlaying(false);
+    phaseIdxRef.current = 0;
+    phaseElapsedRef.current = 0;
     setPhaseIdx(0);
     setPhaseElapsed(0);
     setCyclesCompleted(0);
@@ -223,6 +235,8 @@ export default function SomaticRegulationModule({
                 type="button"
                 onClick={() => {
                   setIsPlaying(false);
+                  phaseIdxRef.current = 0;
+                  phaseElapsedRef.current = 0;
                   setPhaseIdx(0);
                   setPhaseElapsed(0);
                   setCyclesCompleted(0);

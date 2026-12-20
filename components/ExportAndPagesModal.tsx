@@ -6,7 +6,7 @@ import {
   Database,
   Download,
   Eye,
-  FileSpreadsheet,
+  FileText,
   ShieldCheck,
   SlidersHorizontal,
   Smartphone,
@@ -29,6 +29,7 @@ import {
   parseStatusJsonFile,
 } from '@/lib/storage';
 import {
+  buildWordDocumentModel,
   countMatchingWordRecords,
   exportNotesToWordDocx,
   WORD_EXPORT_MODULE_LABELS,
@@ -118,10 +119,15 @@ export default function ExportAndPagesModal({
 
   const totalNotes = countAllNotes(state);
   const reminder = getBackupReminderStatus(state);
+  const wordModel = buildWordDocumentModel(state, {
+    modules: selectedModules,
+    dateRange,
+  });
   const matchingWordCount = countMatchingWordRecords(state, {
     modules: selectedModules,
     dateRange,
   });
+  const canExportWord = wordModel.tocSections.length > 0;
 
   const downloadFile = (content: string, filename: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
@@ -148,9 +154,10 @@ export default function ExportAndPagesModal({
   };
 
   const handleDownloadWord = async () => {
-    if (matchingWordCount === 0) return;
+    if (!canExportWord) return;
     setExportingWord(true);
     setErrorMsg(null);
+    setJsonFeedback(null);
     try {
       const ok = await exportNotesToWordDocx(state, {
         modules: selectedModules,
@@ -366,16 +373,18 @@ export default function ExportAndPagesModal({
                   <button
                     type="button"
                     onClick={handleDownloadWord}
-                    disabled={exportingWord || matchingWordCount === 0}
+                    disabled={exportingWord || !canExportWord}
                     className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#8B5E34] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#734D29] disabled:opacity-40"
                   >
-                    <FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
                       {exportingWord
                         ? 'מפיק מסמך...'
                         : matchingWordCount > 0
                           ? `הורידי מסמך Word (.docx) · ${matchingWordCount}`
-                          : 'אין רשומות זמינות להורדה'}
+                          : canExportWord
+                            ? 'הורידי מסמך Word (.docx) · מצפן ערכים'
+                            : 'אין רשומות זמינות להורדה'}
                     </span>
                   </button>
 
@@ -528,7 +537,7 @@ export default function ExportAndPagesModal({
                         {storageHealth?.hasIndexedDB === false
                           ? 'לא זמין בדפדפן זה'
                           : storageHealth?.lastMirrorAt
-                            ? `סונכרן לאחרונה: ${new Date(storageHealth.lastMirrorAt).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}`
+                            ? `סונכרן לאחרונה: ${new Date(storageHealth.lastMirrorAt).toLocaleDateString('he-IL')} · ${new Date(storageHealth.lastMirrorAt).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}`
                             : 'פעיל — מסתנכרן אוטומטית עם כל שינוי'}
                         {storageHealth?.usageBytes !== null && storageHealth?.usageBytes !== undefined
                           ? ` · ${formatBytes(storageHealth.usageBytes)}`

@@ -677,6 +677,10 @@ export function buildWordDocumentModel(state: JournalState, options: WordExportO
     });
   }
 
+  const sectionCountLabels = Object.fromEntries(
+    tocSections.map((s) => [s.id, s.countLabel])
+  ) as Record<string, string>;
+
   return {
     filtered,
     rangeLabel,
@@ -684,6 +688,7 @@ export function buildWordDocumentModel(state: JournalState, options: WordExportO
     activeHabits,
     totalNotesCount,
     tocSections,
+    sectionCountLabels,
   };
 }
 
@@ -702,12 +707,20 @@ export async function exportNotesToWordDocx(
         }
       : optionsOrScope;
 
-  if (countMatchingWordRecords(state, options) === 0) {
+  const model = buildWordDocumentModel(state, options);
+  if (model.tocSections.length === 0) {
     return false;
   }
 
-  const { filtered, rangeLabel, generatedAt, activeHabits, totalNotesCount, tocSections } =
-    buildWordDocumentModel(state, options);
+  const {
+    filtered,
+    rangeLabel,
+    generatedAt,
+    activeHabits,
+    totalNotesCount,
+    tocSections,
+    sectionCountLabels,
+  } = model;
 
   const children: (Paragraph | Table)[] = [];
 
@@ -1446,7 +1459,8 @@ export async function exportNotesToWordDocx(
         '07',
         'קלפי התבוננות ותסריטי DEAR MAN',
         'תסריטי שיחה אסרטיבית ב-7 שלבים וקלפי עומק שנשמרו למועדפים.',
-        `${filtered.cards.length} תסריטים · ${filtered.favoriteCards.length} קלפים שמורים`
+        sectionCountLabels['sec-cards'] ||
+          `${filtered.cards.length} תסריטים · ${filtered.favoriteCards.length} קלפים שמורים`
       )
     );
 
@@ -1560,7 +1574,8 @@ export async function exportNotesToWordDocx(
         '08',
         'מעקב הרגלים ויומן טריגרים',
         'סיכום עקביות בביצוע הרגלים וניתוח טריגרים עם יעילות כלי הוויסות.',
-        `${activeHabits.length} הרגלים · ${filtered.triggers.length} טריגרים`
+        sectionCountLabels['sec-habits'] ||
+          `${activeHabits.length} הרגלים · ${filtered.triggers.length} טריגרים`
       )
     );
 

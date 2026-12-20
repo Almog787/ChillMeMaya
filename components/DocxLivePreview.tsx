@@ -172,11 +172,27 @@ export default function DocxLivePreview({
     [state, selectedModules, dateRange]
   );
 
-  const { filtered, rangeLabel, generatedAt, activeHabits, totalNotesCount, tocSections } = model;
+  const {
+    filtered,
+    rangeLabel,
+    generatedAt,
+    activeHabits,
+    totalNotesCount,
+    tocSections,
+    sectionCountLabels,
+  } = model;
 
   const hasAnySection = tocSections.length > 0;
   // Cover + TOC + each active section sheet
   const totalPages = hasAnySection ? 2 + tocSections.length : 1;
+
+  const pageBySectionId = useMemo(() => {
+    const map: Record<string, number> = {};
+    tocSections.forEach((sec, idx) => {
+      map[sec.id] = 3 + idx;
+    });
+    return map;
+  }, [tocSections]);
 
   const jumpToSection = (sectionId: string) => {
     const container = scrollRef.current;
@@ -192,8 +208,6 @@ export default function DocxLivePreview({
     compassion: 'חמלה עצמית ועבודת צל (06)',
     cards: 'קלפי התבוננות (07)',
   };
-
-  let runningPage = 2;
 
   return (
     <div className="flex flex-col rounded-xl border border-[#D6CFC5] bg-[#EAE5DC]/60 overflow-hidden h-full">
@@ -358,7 +372,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-daily"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-daily'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -421,7 +435,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-expressive"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-expressive'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -457,7 +471,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-cbt"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-cbt'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -543,7 +557,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-somatic"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-somatic'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -602,7 +616,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-act"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-act'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -672,7 +686,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-compassion"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-compassion'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >
@@ -715,7 +729,7 @@ export default function DocxLivePreview({
                 <SheetChrome
                   sectionId="preview-sec-cards"
                   rangeLabel={rangeLabel}
-                  pageNumber={++runningPage}
+                  pageNumber={pageBySectionId['sec-cards'] ?? 3}
                   totalPages={totalPages}
                   generatedAt={generatedAt}
                 >
@@ -723,7 +737,10 @@ export default function DocxLivePreview({
                     indexLabel="07"
                     title="קלפי התבוננות ותסריטי DEAR MAN"
                     subtitle="תסריטי שיחה אסרטיבית ב-7 שלבים וקלפי עומק שנשמרו למועדפים."
-                    countText={`${filtered.cards.length} תסריטים · ${filtered.favoriteCards.length} קלפים שמורים`}
+                    countText={
+                      sectionCountLabels['sec-cards'] ||
+                      `${filtered.cards.length} תסריטים · ${filtered.favoriteCards.length} קלפים שמורים`
+                    }
                   />
 
                   {filtered.cards.length > 0 && (
@@ -733,13 +750,13 @@ export default function DocxLivePreview({
                       </h5>
                       {filtered.cards.map((s) => {
                         const steps = [
-                          ['D — תיאור עובדתי', s.describe],
-                          ['E — ביטוי רגש', s.express],
-                          ['A — בקשה מפורשת', s.assert],
-                          ['R — תועלת הדדית', s.reinforce],
-                          ['M — עוגן מיקוד', s.mindfulAnchor],
-                          ['A — הפגנת ביטחון', s.appearConfident || ''],
-                          ['N — משא ומתן', s.negotiate],
+                          ['D — תיאור עובדתי (Describe)', s.describe],
+                          ['E — ביטוי רגש (Express)', s.express],
+                          ['A — בקשה מפורשת (Assert)', s.assert],
+                          ['R — תועלת הדדית (Reinforce)', s.reinforce],
+                          ['M — עוגן מיקוד (Mindful)', s.mindfulAnchor],
+                          ['A — הפגנת ביטחון (Appear confident)', s.appearConfident || ''],
+                          ['N — משא ומתן (Negotiate)', s.negotiate],
                         ].filter(([, val]) => Boolean(val && val.trim()));
 
                         const compiled = [s.describe, s.express, s.assert, s.reinforce, s.negotiate]
@@ -813,7 +830,7 @@ export default function DocxLivePreview({
                 <SheetChrome
                   sectionId="preview-sec-habits"
                   rangeLabel={rangeLabel}
-                  pageNumber={++runningPage}
+                  pageNumber={pageBySectionId['sec-habits'] ?? 3}
                   totalPages={totalPages}
                   generatedAt={generatedAt}
                 >
@@ -821,7 +838,10 @@ export default function DocxLivePreview({
                     indexLabel="08"
                     title="מעקב הרגלים ויומן טריגרים"
                     subtitle="סיכום עקביות בביצוע הרגלים וניתוח טריגרים עם יעילות כלי הוויסות."
-                    countText={`${activeHabits.length} הרגלים · ${filtered.triggers.length} טריגרים`}
+                    countText={
+                      sectionCountLabels['sec-habits'] ||
+                      `${activeHabits.length} הרגלים · ${filtered.triggers.length} טריגרים`
+                    }
                   />
 
                   {activeHabits.length > 0 && (
@@ -905,7 +925,7 @@ export default function DocxLivePreview({
               <SheetChrome
                 sectionId="preview-sec-custom"
                 rangeLabel={rangeLabel}
-                pageNumber={++runningPage}
+                pageNumber={pageBySectionId['sec-custom'] ?? 3}
                 totalPages={totalPages}
                 generatedAt={generatedAt}
               >

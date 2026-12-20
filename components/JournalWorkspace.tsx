@@ -238,11 +238,17 @@ export default function JournalWorkspace() {
   };
 
   const handleRailExportWord = async () => {
-    const exported = await exportNotesToWordDocx(state, 'all');
-    if (!exported) {
-      setRailNotice('אין עדיין רשומות לייצוא');
-      setTimeout(() => setRailNotice(null), 2500);
+    try {
+      const exported = await exportNotesToWordDocx(state, 'all');
+      if (!exported) {
+        setRailNotice('אין עדיין רשומות לייצוא');
+      } else {
+        setRailNotice('מסמך ה-Word הופק');
+      }
+    } catch {
+      setRailNotice('שגיאה בהפקת מסמך Word');
     }
+    setTimeout(() => setRailNotice(null), 2500);
   };
 
   return (

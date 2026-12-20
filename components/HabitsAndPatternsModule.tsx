@@ -118,7 +118,7 @@ export default function HabitsAndPatternsModule({
       <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-            מאגר ההרגלים האישי — 7 הימים האחרונים ({habits.length}/20)
+            מאגר ההרגלים האישי — 7 הימים האחרונים ({habits.length})
           </h3>
 
           <form onSubmit={handleCreateHabit} className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">

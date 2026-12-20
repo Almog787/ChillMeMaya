@@ -15,7 +15,7 @@ interface ResearchAndGroundingModuleProps {
 }
 
 const TIER_OPTIONS: Array<{ value: 'הכול' | EvidenceTier; label: string }> = [
-  { value: 'הכול', label: 'כל הדרגות (20)' },
+  { value: 'הכול', label: `כל הדרגות (${VERIFIED_RESEARCH_LIBRARY.length})` },
   { value: 1, label: 'דרגה 1 · מטא-אנליזה' },
   { value: 2, label: 'דרגה 2 · RCT בודד' },
   { value: 3, label: 'דרגה 3 · מעבדה / רכיבים' },
