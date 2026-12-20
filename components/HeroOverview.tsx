@@ -83,7 +83,7 @@ export default function HeroOverview({
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#57534E]">
                 כלי כתיבה, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל רשומה
-                נשמרת מקומית בדפדפן, עם גיבוי JSON וייצוא מסודר ל-Word, Markdown ו-PDF.
+                נשמרת מקומית במכשיר, עם גיבוי JSON והפקת מסמך Word (.docx) מעוצב.
               </p>
             </div>
 

@@ -16,6 +16,13 @@ import {
   parseStatusJsonFile,
   saveJournalState,
 } from '@/lib/storage';
+import {
+  clearIndexedDB,
+  detectStandaloneMode,
+  mirrorStateToIndexedDB,
+  readStateFromIndexedDB,
+  requestPersistentStorage,
+} from '@/lib/persistent-storage';
 import { exportNotesToWordDocx } from '@/lib/word-export';
 import HeaderNav from './HeaderNav';
 import HeroOverview from './HeroOverview';
@@ -41,20 +48,89 @@ export default function JournalWorkspace() {
   const [railNotice, setRailNotice] = useState<string | null>(null);
   const [railPendingImport, setRailPendingImport] = useState<ParsedStatusPreview | null>(null);
   const [highlightedResearchId, setHighlightedResearchId] = useState<string | null>(null);
+  const [lastMirrorAt, setLastMirrorAt] = useState<string | null>(null);
+  const [recoveredNotice, setRecoveredNotice] = useState(false);
   const railFileInputRef = useRef<HTMLInputElement>(null);
+  const latestStateRef = useRef<JournalState>(state);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setState(loadJournalState());
+    latestStateRef.current = state;
+  }, [state]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      const localState = loadJournalState();
+      const localNotes = countAllNotes(localState);
+
+      if (detectStandaloneMode()) {
+        // Silently ask browsers for eviction-resistant persistent storage when installed as a PWA
+        void requestPersistentStorage();
+      }
+
+      const idbSnap = await readStateFromIndexedDB();
+      if (cancelled) return;
+
+      if (idbSnap) {
+        const idbNotes = countAllNotes(idbSnap.state);
+        const localHasData =
+          localNotes > 0 ||
+          localState.favoriteCardIds.length > 0 ||
+          localState.customPrompts.length > 0 ||
+          (localState.selectedCoreValues?.length ?? 0) > 0;
+        const idbHasMoreData =
+          !localHasData &&
+          (idbNotes > 0 ||
+            idbSnap.state.favoriteCardIds.length > 0 ||
+            idbSnap.state.customPrompts.length > 0 ||
+            (idbSnap.state.selectedCoreValues?.length ?? 0) > 0);
+
+        setLastMirrorAt(idbSnap.savedAt);
+        if (idbHasMoreData) {
+          saveJournalState(idbSnap.state);
+          setState(idbSnap.state);
+          setRecoveredNotice(true);
+          window.setTimeout(() => setRecoveredNotice(false), 6000);
+          setHydrated(true);
+          return;
+        }
+      }
+
+      setState(localState);
       setHydrated(true);
     }, 0);
-    return () => window.clearTimeout(timer);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
     saveJournalState(state);
+    const mirrorTimer = window.setTimeout(() => {
+      void mirrorStateToIndexedDB(state).then((savedAt) => {
+        if (savedAt) setLastMirrorAt(savedAt);
+      });
+    }, 250);
+    return () => window.clearTimeout(mirrorTimer);
   }, [state, hydrated]);
+
+  // Flush immediately to IndexedDB when app moves to background (vital for iOS/Android PWAs)
+  useEffect(() => {
+    if (!hydrated) return;
+    const handleVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        saveJournalState(latestStateRef.current);
+        void mirrorStateToIndexedDB(latestStateRef.current).then((savedAt) => {
+          if (savedAt) setLastMirrorAt(savedAt);
+        });
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, [hydrated]);
 
   const activeSection = state.lastSection;
   const activeModule = state.activeModule;
@@ -180,6 +256,17 @@ export default function JournalWorkspace() {
         onOpenExport={() => setExportOpen(true)}
       />
 
+      {recoveredNotice && (
+        <div
+          role="status"
+          className="mx-auto mt-3 max-w-[1280px] px-4 sm:px-6 lg:px-10 w-full no-print"
+        >
+          <div className="rounded-xl border border-[#1E4D3B]/30 bg-[#EEF3F0] px-4 py-2.5 text-xs font-medium text-[#1E4D3B]">
+            הרשומות שוחזרו אוטומטית מהגיבוי המקומי הכפול (IndexedDB) לאחר שנראה שאחסון הדפדפן נוקה.
+          </div>
+        </div>
+      )}
+
       <main className="flex-1 pb-20 md:pb-0">
         {activeSection === 'overview' ? (
           <HeroOverview
@@ -289,7 +376,13 @@ export default function JournalWorkspace() {
                     <button
                       type="button"
                       onClick={handleRailExportWord}
-                      disabled={totalNotes === 0}
+                      disabled={
+                        totalNotes === 0 &&
+                        state.favoriteCardIds.length === 0 &&
+                        state.customPrompts.length === 0 &&
+                        (state.selectedCoreValues?.length ?? 0) === 0 &&
+                        !state.habits.some((h) => h.completedDates.length > 0)
+                      }
                       className="flex w-full items-center gap-2 rounded-lg bg-[#8B5E34] px-3 py-2 text-xs font-medium text-white hover:bg-[#734D29] disabled:opacity-45 disabled:cursor-not-allowed"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -592,8 +685,8 @@ export default function JournalWorkspace() {
       <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] pt-8 pb-24 md:pb-8 no-print">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
           <p>
-            היומן של מאיה שקד · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית בדפדפן
-            עם גיבוי JSON וייצוא ל-Word, Markdown ו-PDF.
+            היומן של מאיה שקד · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית במכשיר
+            עם גיבוי JSON והפקת מסמך Word (.docx).
           </p>
           <button
             type="button"
@@ -627,12 +720,17 @@ export default function JournalWorkspace() {
       <ExportAndPagesModal
         isOpen={exportOpen}
         state={state}
+        lastMirrorAt={lastMirrorAt}
         onClose={() => setExportOpen(false)}
         onUpdateUserName={(userName) => setState((prev) => ({ ...prev, userName }))}
         onImportState={handleImportState}
         onMergeState={handleMergeState}
         onMarkBackedUp={handleMarkBackedUp}
-        onResetAll={() => setState(getInitialState())}
+        onResetAll={() => {
+          void clearIndexedDB();
+          setLastMirrorAt(null);
+          setState(getInitialState());
+        }}
       />
     </div>
   );
