@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Bookmark, BookOpen, Check, Copy, Plus, Shuffle, Trash2 } from 'lucide-react';
-import { REFLECTION_CARDS } from '@/lib/journal-data';
+import { DBT_FAST_SKILLS, DBT_GIVE_SKILLS, REFLECTION_CARDS } from '@/lib/journal-data';
 import { CustomPrompt, DearManScript } from '@/lib/journal-types';
 
 interface CardsAndCommunicationModuleProps {
@@ -65,6 +65,21 @@ export default function CardsAndCommunicationModule({
   const [negotiate, setNegotiate] = useState('');
   const [copied, setCopied] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [conversationGoal, setConversationGoal] = useState<'goal' | 'relationship' | 'selfRespect'>('goal');
+  const [checkedGive, setCheckedGive] = useState<string[]>([]);
+  const [checkedFast, setCheckedFast] = useState<string[]>([]);
+
+  const toggleGiveItem = (code: string) => {
+    setCheckedGive((prev) =>
+      prev.includes(code) ? prev.filter((item) => item !== code) : [...prev, code]
+    );
+  };
+
+  const toggleFastItem = (code: string) => {
+    setCheckedFast((prev) =>
+      prev.includes(code) ? prev.filter((item) => item !== code) : [...prev, code]
+    );
+  };
 
   const compiledScript = [
     describe ? `${describe.trim()}` : '',
@@ -293,19 +308,174 @@ export default function CardsAndCommunicationModule({
           </div>
         </div>
 
-        {/* DEAR MAN Conversation Builder */}
-        <form
-          onSubmit={handleSaveScript}
-          className="space-y-4 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
-        >
-          <div className="border-b border-[#E5E0D8] pb-3">
-            <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
-              בונה שיחה אסרטיבית — DEAR MAN
-            </h3>
-            <p className="text-xs text-[#57534E]">
-              ניסוח ברור של בקשה או גבול ללא התגוננות וללא האשמה.
-            </p>
+        {/* Conversation Goal Switcher (DEAR MAN / GIVE / FAST) + Builder */}
+        <div className="space-y-5 lg:col-span-7">
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
+            <div className="space-y-1">
+              <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                מהי המטרה העיקרית של השיחה?
+              </h3>
+              <p className="text-xs text-[#57534E]">
+                שלושת כלי היעילות הבין-אישית של DBT (לינהן, 2015): בחרי את המוקד המרכזי לרגע זה.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 rounded-lg bg-[#F2EFE9] p-1">
+              <button
+                type="button"
+                onClick={() => setConversationGoal('goal')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  conversationGoal === 'goal'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                השגת מטרה (DEAR MAN)
+              </button>
+              <button
+                type="button"
+                onClick={() => setConversationGoal('relationship')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  conversationGoal === 'relationship'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                שמירה על הקשר (GIVE)
+              </button>
+              <button
+                type="button"
+                onClick={() => setConversationGoal('selfRespect')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  conversationGoal === 'selfRespect'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                כבוד עצמי וגבולות (FAST)
+              </button>
+            </div>
+
+            {conversationGoal === 'goal' && (
+              <p className="rounded-lg bg-[#FAF9F6] border border-[#E5E0D8] px-3.5 py-2.5 text-xs leading-relaxed text-[#57534E]">
+                <span className="font-semibold text-[#1E4D3B]">DEAR MAN מומלץ עכשיו: </span>
+                כשהמטרה היא לבקש שינוי ברור, להציב גבול או לנהל משא ומתן — מלאי את 7 השלבים שלמטה.
+              </p>
+            )}
+
+            {conversationGoal === 'relationship' && (
+              <div className="space-y-3 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[#1E4D3B]">
+                    צ׳ק-ליסט GIVE — שמירה על חיבור וכבוד הדדי ({checkedGive.length}/{DBT_GIVE_SKILLS.length})
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setCheckedGive([])}
+                    className="text-xs text-[#57534E] hover:text-[#1C1917]"
+                  >
+                    איפוס
+                  </button>
+                </div>
+                <div className="divide-y divide-[#E5E0D8]">
+                  {DBT_GIVE_SKILLS.map((skill) => {
+                    const done = checkedGive.includes(skill.code);
+                    return (
+                      <button
+                        key={skill.code}
+                        type="button"
+                        onClick={() => toggleGiveItem(skill.code)}
+                        className="flex min-h-[44px] w-full items-start gap-3 py-2.5 text-right"
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                            done
+                              ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                              : 'border-[#D6CFC5] bg-white'
+                          }`}
+                        >
+                          {done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                        </span>
+                        <div>
+                          <p
+                            className={`text-sm font-semibold ${
+                              done ? 'line-through text-[#8C857B]' : 'text-[#1C1917]'
+                            }`}
+                          >
+                            {skill.code} — {skill.title}
+                          </p>
+                          <p className="text-xs text-[#57534E]">{skill.detail}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {conversationGoal === 'selfRespect' && (
+              <div className="space-y-3 rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[#1E4D3B]">
+                    צ׳ק-ליסט FAST — שמירה על כבוד עצמי ויושרה ({checkedFast.length}/{DBT_FAST_SKILLS.length})
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setCheckedFast([])}
+                    className="text-xs text-[#57534E] hover:text-[#1C1917]"
+                  >
+                    איפוס
+                  </button>
+                </div>
+                <div className="divide-y divide-[#E5E0D8]">
+                  {DBT_FAST_SKILLS.map((skill) => {
+                    const done = checkedFast.includes(skill.code);
+                    return (
+                      <button
+                        key={skill.code}
+                        type="button"
+                        onClick={() => toggleFastItem(skill.code)}
+                        className="flex min-h-[44px] w-full items-start gap-3 py-2.5 text-right"
+                      >
+                        <span
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                            done
+                              ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                              : 'border-[#D6CFC5] bg-white'
+                          }`}
+                        >
+                          {done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                        </span>
+                        <div>
+                          <p
+                            className={`text-sm font-semibold ${
+                              done ? 'line-through text-[#8C857B]' : 'text-[#1C1917]'
+                            }`}
+                          >
+                            {skill.code} — {skill.title}
+                          </p>
+                          <p className="text-xs text-[#57534E]">{skill.detail}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
+
+          <form
+            onSubmit={handleSaveScript}
+            className="space-y-4 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6"
+          >
+            <div className="border-b border-[#E5E0D8] pb-3">
+              <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                בונה שיחה אסרטיבית — DEAR MAN
+              </h3>
+              <p className="text-xs text-[#57534E]">
+                ניסוח ברור של בקשה או גבול ללא התגוננות וללא האשמה.
+              </p>
+            </div>
 
           <input
             type="text"
@@ -429,7 +599,8 @@ export default function CardsAndCommunicationModule({
             </button>
             {savedNotice && <span className="text-xs font-medium text-[#1E4D3B]">נשמר ביומן</span>}
           </div>
-        </form>
+          </form>
+        </div>
       </div>
 
       {scripts.length > 0 && (

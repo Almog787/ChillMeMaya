@@ -44,6 +44,7 @@ export function getInitialState(): JournalState {
     triggerLogs: [],
     customPrompts: [],
     favoriteCardIds: [],
+    selectedCoreValues: [],
   };
 }
 
@@ -85,6 +86,7 @@ export function normalizeJournalState(parsed: Partial<JournalState>): JournalSta
     triggerLogs: Array.isArray(parsed.triggerLogs) ? parsed.triggerLogs : [],
     customPrompts: Array.isArray(parsed.customPrompts) ? parsed.customPrompts : [],
     favoriteCardIds: Array.isArray(parsed.favoriteCardIds) ? parsed.favoriteCardIds : [],
+    selectedCoreValues: Array.isArray(parsed.selectedCoreValues) ? parsed.selectedCoreValues : [],
   };
 }
 
@@ -213,6 +215,9 @@ export function mergeJournalStates(current: JournalState, incoming: JournalState
     triggerLogs: mergeById(current.triggerLogs, incoming.triggerLogs),
     customPrompts: mergeById(current.customPrompts, incoming.customPrompts),
     favoriteCardIds: Array.from(new Set([...current.favoriteCardIds, ...incoming.favoriteCardIds])),
+    selectedCoreValues: Array.from(
+      new Set([...(current.selectedCoreValues ?? []), ...(incoming.selectedCoreValues ?? [])])
+    ).slice(0, 5),
     habits: Array.from(habitsMap.values()),
     actDomains: incoming.actDomains.length > 0 ? incoming.actDomains : current.actDomains,
   };
@@ -329,6 +334,9 @@ export function buildMarkdownExport(state: JournalState): string {
   }
 
   lines.push('## מצפן ערכים ACT');
+  if (state.selectedCoreValues && state.selectedCoreValues.length > 0) {
+    lines.push(`ערכי ליבה שנבחרו: ${state.selectedCoreValues.join(', ')}`);
+  }
   for (const d of state.actDomains) {
     lines.push(
       `- **${d.name}**: חשיבות ${d.importance}/10, מימוש ${d.alignment}/10 — צעד מחויב: ${d.committedAction}`

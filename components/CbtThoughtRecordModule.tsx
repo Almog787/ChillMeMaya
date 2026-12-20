@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { BookOpen, FileText, Trash2 } from 'lucide-react';
-import { COGNITIVE_DISTORTIONS } from '@/lib/journal-data';
+import { BookOpen, FileText, Search, Trash2 } from 'lucide-react';
+import { CBT_DETECTIVE_PROMPTS, COGNITIVE_DISTORTIONS } from '@/lib/journal-data';
 import { CbtThoughtRecord } from '@/lib/journal-types';
 
 interface CbtThoughtRecordModuleProps {
@@ -20,6 +20,7 @@ export default function CbtThoughtRecordModule({
   onExportWord,
   onViewResearch,
 }: CbtThoughtRecordModuleProps) {
+  const [mode, setMode] = useState<'quick' | 'full'>('full');
   const [situation, setSituation] = useState('');
   const [emotion, setEmotion] = useState('');
   const [initialIntensity, setInitialIntensity] = useState(75);
@@ -41,9 +42,18 @@ export default function CbtThoughtRecordModule({
     );
   };
 
+  const applyDetectivePrompt = (target: 'for' | 'against', starter: string) => {
+    if (target === 'for') {
+      setEvidenceFor((prev) => (prev.trim() ? `${prev.trimEnd()}\n${starter}` : starter));
+    } else {
+      setEvidenceAgainst((prev) => (prev.trim() ? `${prev.trimEnd()}\n${starter}` : starter));
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!situation.trim() || !automaticThought.trim()) return;
+    const isQuick = mode === 'quick';
     onAddRecord({
       id: `cbt-${Date.now()}`,
       createdAt: new Date().toISOString(),
@@ -51,14 +61,14 @@ export default function CbtThoughtRecordModule({
       emotion: emotion.trim() || 'מתח / אי-נוחות',
       initialIntensity,
       automaticThought: automaticThought.trim(),
-      distortions: selectedDistortions,
-      evidenceFor: evidenceFor.trim(),
-      evidenceAgainst: evidenceAgainst.trim(),
-      balancedThought: balancedThought.trim(),
-      finalIntensity,
-      behavioralExperiment: behavioralExperiment.trim() || undefined,
-      experimentPrediction: experimentPrediction.trim() || undefined,
-      experimentOutcome: experimentOutcome.trim() || undefined,
+      distortions: isQuick ? [] : selectedDistortions,
+      evidenceFor: isQuick ? '' : evidenceFor.trim(),
+      evidenceAgainst: isQuick ? '' : evidenceAgainst.trim(),
+      balancedThought: isQuick ? '' : balancedThought.trim(),
+      finalIntensity: isQuick ? initialIntensity : finalIntensity,
+      behavioralExperiment: isQuick ? undefined : behavioralExperiment.trim() || undefined,
+      experimentPrediction: isQuick ? undefined : experimentPrediction.trim() || undefined,
+      experimentOutcome: isQuick ? undefined : experimentOutcome.trim() || undefined,
     });
     setSituation('');
     setEmotion('');
@@ -110,6 +120,39 @@ export default function CbtThoughtRecordModule({
           onSubmit={handleSubmit}
           className="space-y-5 rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 lg:col-span-7"
         >
+          {/* Mode Toggle: Quick ABC vs Full ABCDE + Behavioral Experiment */}
+          <div className="space-y-2 border-b border-[#E5E0D8] pb-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 rounded-lg bg-[#F2EFE9] p-1">
+              <button
+                type="button"
+                onClick={() => setMode('quick')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  mode === 'quick'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                מצב מהיר (ABC · 3 שלבים)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('full')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  mode === 'full'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                מצב מלא (ABCDE + ניסוי התנהגותי)
+              </button>
+            </div>
+            <p className="text-xs text-[#57534E]">
+              {mode === 'quick'
+                ? 'לרגעים שבהם אין פנאי לניתוח ארוך: תפסי רק את האירוע, הרגש והמחשבה האוטומטית (ABC).'
+                : 'תהליך מלא לבחינת ראיות, עיוותי חשיבה, ניסוח מאוזן ואפשרות לניסוי במציאות.'}
+            </p>
+          </div>
+
           <div className="space-y-1.5">
             <label htmlFor="cbt-sit" className="block text-sm font-medium text-[#1C1917]">
               1. האירוע המפעיל (מי, מה, מתי — כעובדות יבשות)
@@ -175,130 +218,164 @@ export default function CbtThoughtRecordModule({
             />
           </div>
 
-          <div className="space-y-2">
-            <span className="block text-sm font-medium text-[#1C1917]">
-              4. אילו מעיוותי החשיבה (לפי ברנס) מופיעים כאן?
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {COGNITIVE_DISTORTIONS.map((dist) => {
-                const active = selectedDistortions.includes(dist.name);
-                return (
-                  <button
-                    key={dist.id}
-                    type="button"
-                    onClick={() => {
-                      toggleDistortion(dist.name);
-                      setActiveDistortionInfo(dist.id);
-                    }}
-                    className={`min-h-[40px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
-                      active
-                        ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
-                        : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
-                    }`}
-                  >
-                    {dist.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          {mode === 'full' && (
+            <>
+              <div className="space-y-2">
+                <span className="block text-sm font-medium text-[#1C1917]">
+                  4. אילו מעיוותי החשיבה (לפי ברנס) מופיעים כאן?
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {COGNITIVE_DISTORTIONS.map((dist) => {
+                    const active = selectedDistortions.includes(dist.name);
+                    return (
+                      <button
+                        key={dist.id}
+                        type="button"
+                        onClick={() => {
+                          toggleDistortion(dist.name);
+                          setActiveDistortionInfo(dist.id);
+                        }}
+                        className={`min-h-[40px] rounded-md border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                          active
+                            ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                            : 'border-[#E5E0D8] bg-[#FAF9F6] text-[#1C1917] hover:border-[#1E4D3B]/50'
+                        }`}
+                      >
+                        {dist.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <label htmlFor="cbt-for" className="block text-sm font-medium text-[#1C1917]">
-                5א. עובדות שתומכות במחשבה
-              </label>
-              <textarea
-                id="cbt-for"
-                rows={3}
-                value={evidenceFor}
-                onChange={(e) => setEvidenceFor(e.target.value)}
-                placeholder="רק עובדות נצפות, ללא השערות..."
-                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label htmlFor="cbt-against" className="block text-sm font-medium text-[#1C1917]">
-                5ב. עובדות שסותרות או מרחיבות את התמונה
-              </label>
-              <textarea
-                id="cbt-against"
-                rows={3}
-                value={evidenceAgainst}
-                onChange={(e) => setEvidenceAgainst(e.target.value)}
-                placeholder="מקרים קודמים, עומס של הצד השני, הסברים חלופיים..."
-                className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
-              />
-            </div>
-          </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E4D3B]">
+                  <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>עבודת בילוש על המחשבה (לחצי להוספת פתיח שאלה)</span>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <label htmlFor="cbt-for" className="block text-sm font-medium text-[#1C1917]">
+                      5א. עובדות שתומכות במחשבה
+                    </label>
+                    <textarea
+                      id="cbt-for"
+                      rows={3}
+                      value={evidenceFor}
+                      onChange={(e) => setEvidenceFor(e.target.value)}
+                      placeholder="רק עובדות נצפות, ללא השערות..."
+                      className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+                    />
+                    <div className="flex flex-wrap gap-1.5">
+                      {CBT_DETECTIVE_PROMPTS.filter((p) => p.target === 'for').map((prompt) => (
+                        <button
+                          key={prompt.id}
+                          type="button"
+                          onClick={() => applyDetectivePrompt(prompt.target, prompt.starter)}
+                          className="min-h-[38px] rounded-md border border-[#D6CFC5] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+                        >
+                          + {prompt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="cbt-against" className="block text-sm font-medium text-[#1C1917]">
+                      5ב. עובדות שסותרות או מרחיבות את התמונה
+                    </label>
+                    <textarea
+                      id="cbt-against"
+                      rows={3}
+                      value={evidenceAgainst}
+                      onChange={(e) => setEvidenceAgainst(e.target.value)}
+                      placeholder="מקרים קודמים, עומס של הצד השני, הסברים חלופיים..."
+                      className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+                    />
+                    <div className="flex flex-wrap gap-1.5">
+                      {CBT_DETECTIVE_PROMPTS.filter((p) => p.target === 'against').map((prompt) => (
+                        <button
+                          key={prompt.id}
+                          type="button"
+                          onClick={() => applyDetectivePrompt(prompt.target, prompt.starter)}
+                          className="min-h-[38px] rounded-md border border-[#D6CFC5] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9]"
+                        >
+                          + {prompt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-          <div className="space-y-1.5">
-            <label htmlFor="cbt-bal" className="block text-sm font-medium text-[#1C1917]">
-              6. מחשבה חלופית ומאוזנת (ריאליסטית, לא חיובית מאולצת)
-            </label>
-            <textarea
-              id="cbt-bal"
-              rows={2}
-              value={balancedThought}
-              onChange={(e) => setBalancedThought(e.target.value)}
-              placeholder="לדוגמה: העובדה שלא ענו עד הערב אינה מעידה על כעס; ייתכן עומס עבודה, ואוכל לבדוק בעדינות מחר."
-              className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
-            />
-          </div>
+              <div className="space-y-1.5">
+                <label htmlFor="cbt-bal" className="block text-sm font-medium text-[#1C1917]">
+                  6. מחשבה חלופית ומאוזנת (ריאליסטית, לא חיובית מאולצת)
+                </label>
+                <textarea
+                  id="cbt-bal"
+                  rows={2}
+                  value={balancedThought}
+                  onChange={(e) => setBalancedThought(e.target.value)}
+                  placeholder="לדוגמה: העובדה שלא ענו עד הערב אינה מעידה על כעס; ייתכן עומס עבודה, ואוכל לבדוק בעדינות מחר."
+                  className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] p-3 text-sm focus:border-[#1E4D3B] focus:outline-none"
+                />
+              </div>
 
-          <div className="space-y-2 border-t border-[#E5E0D8] pt-4">
-            <div className="flex justify-between text-xs">
-              <label htmlFor="cbt-final" className="font-medium text-[#1C1917]">
-                7. עוצמת הרגש לאחר ההבניה מחדש
-              </label>
-              <span className="font-tabular font-semibold text-[#1E4D3B]">{finalIntensity}%</span>
-            </div>
-            <input
-              id="cbt-final"
-              type="range"
-              min={0}
-              max={100}
-              step={5}
-              value={finalIntensity}
-              onChange={(e) => setFinalIntensity(Number(e.target.value))}
-              className="w-full accent-[#1E4D3B]"
-            />
-          </div>
+              <div className="space-y-2 border-t border-[#E5E0D8] pt-4">
+                <div className="flex justify-between text-xs">
+                  <label htmlFor="cbt-final" className="font-medium text-[#1C1917]">
+                    7. עוצמת הרגש לאחר ההבניה מחדש
+                  </label>
+                  <span className="font-tabular font-semibold text-[#1E4D3B]">{finalIntensity}%</span>
+                </div>
+                <input
+                  id="cbt-final"
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={finalIntensity}
+                  onChange={(e) => setFinalIntensity(Number(e.target.value))}
+                  className="w-full accent-[#1E4D3B]"
+                />
+              </div>
 
-          {/* Optional Step 8: Behavioral Experiment (McManus et al., 2012) */}
-          <div className="space-y-3 rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-4">
-            <div className="space-y-0.5">
-              <p className="text-xs font-semibold text-[#1E4D3B]">
-                שלב 8 (רשות) · ניסוי התנהגותי קטן (McManus et al., 2012)
-              </p>
-              <p className="text-xs text-[#57534E]">
-                בדיקה קטנה במציאות מביאה לעיתים לשינוי אמונות עמוק ומהיר יותר מניתוח בכתב בלבד.
-              </p>
-            </div>
-            <div className="space-y-2.5">
-              <input
-                type="text"
-                value={experimentPrediction}
-                onChange={(e) => setExperimentPrediction(e.target.value)}
-                placeholder="הניבוי לבדיקה (לדוגמה: אם אשלח הודעת המשך קצרה, יכעסו עליי)"
-                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
-              />
-              <input
-                type="text"
-                value={behavioralExperiment}
-                onChange={(e) => setBehavioralExperiment(e.target.value)}
-                placeholder="פעולה קטנה לניסוי (לדוגמה: לשלוח הודעה עניינית מחר בבוקר)"
-                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
-              />
-              <input
-                type="text"
-                value={experimentOutcome}
-                onChange={(e) => setExperimentOutcome(e.target.value)}
-                placeholder="מה קרה בפועל? (ניתן למלא לאחר הביצוע)"
-                className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
-              />
-            </div>
-          </div>
+              {/* Optional Step 8: Behavioral Experiment (McManus et al., 2012) */}
+              <div className="space-y-3 rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-4">
+                <div className="space-y-0.5">
+                  <p className="text-xs font-semibold text-[#1E4D3B]">
+                    שלב 8 (רשות) · ניסוי התנהגותי קטן (McManus et al., 2012)
+                  </p>
+                  <p className="text-xs text-[#57534E]">
+                    בדיקה קטנה במציאות מביאה לעיתים לשינוי אמונות עמוק ומהיר יותר מניתוח בכתב בלבד.
+                  </p>
+                </div>
+                <div className="space-y-2.5">
+                  <input
+                    type="text"
+                    value={experimentPrediction}
+                    onChange={(e) => setExperimentPrediction(e.target.value)}
+                    placeholder="הניבוי לבדיקה (לדוגמה: אם אשלח הודעת המשך קצרה, יכעסו עליי)"
+                    className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={behavioralExperiment}
+                    onChange={(e) => setBehavioralExperiment(e.target.value)}
+                    placeholder="פעולה קטנה לניסוי (לדוגמה: לשלוח הודעה עניינית מחר בבוקר)"
+                    className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={experimentOutcome}
+                    onChange={(e) => setExperimentOutcome(e.target.value)}
+                    placeholder="מה קרה בפועל? (ניתן למלא לאחר הביצוע)"
+                    className="w-full rounded-lg border border-[#D6CFC5] bg-white px-3 py-2 text-xs text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           <p className="rounded-lg bg-[#F2EFE9]/70 px-3.5 py-2.5 text-xs leading-relaxed text-[#57534E]">
             <span className="font-semibold text-[#1C1917]">שומר מפני רומינציה (Watkins, 2008): </span>

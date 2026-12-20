@@ -437,6 +437,18 @@ export default function JournalWorkspace() {
                 {activeModule === 'act' && (
                   <ActValuesModule
                     domains={state.actDomains}
+                    selectedCoreValues={state.selectedCoreValues ?? []}
+                    onToggleCoreValue={(value) =>
+                      setState((prev) => {
+                        const current = prev.selectedCoreValues ?? [];
+                        const next = current.includes(value)
+                          ? current.filter((v) => v !== value)
+                          : current.length < 5
+                            ? [...current, value]
+                            : current;
+                        return { ...prev, selectedCoreValues: next };
+                      })
+                    }
                     onUpdateDomain={(updated) =>
                       setState((prev) => ({
                         ...prev,

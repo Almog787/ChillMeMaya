@@ -3,7 +3,12 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Check, Pause, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { BREATHING_PROTOCOLS, DBT_CRISIS_SKILLS } from '@/lib/journal-data';
+import {
+  BREATHING_PROTOCOLS,
+  DBT_ACCEPTS_SKILLS,
+  DBT_CRISIS_SKILLS,
+  DBT_IMPROVE_SKILLS,
+} from '@/lib/journal-data';
 import { SomaticLogEntry } from '@/lib/journal-types';
 
 interface SomaticRegulationModuleProps {
@@ -36,7 +41,26 @@ export default function SomaticRegulationModule({
   const [postArousal, setPostArousal] = useState(4);
   const [notes, setNotes] = useState('');
   const [checkedSenses, setCheckedSenses] = useState<number[]>([]);
+  const [toleranceTab, setToleranceTab] = useState<'accepts' | 'improve'>('accepts');
+  const [checkedAccepts, setCheckedAccepts] = useState<number[]>([]);
+  const [checkedImprove, setCheckedImprove] = useState<number[]>([]);
   const [savedNotice, setSavedNotice] = useState(false);
+
+  const activeToleranceItems =
+    toleranceTab === 'accepts' ? DBT_ACCEPTS_SKILLS : DBT_IMPROVE_SKILLS;
+  const activeToleranceChecked = toleranceTab === 'accepts' ? checkedAccepts : checkedImprove;
+
+  const toggleToleranceItem = (index: number) => {
+    if (toleranceTab === 'accepts') {
+      setCheckedAccepts((prev) =>
+        prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
+      );
+    } else {
+      setCheckedImprove((prev) =>
+        prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
+      );
+    }
+  };
 
   const protocol =
     BREATHING_PROTOCOLS.find((p) => p.id === protocolId) ?? BREATHING_PROTOCOLS[0];
@@ -349,6 +373,93 @@ export default function SomaticRegulationModule({
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Interactive DBT ACCEPTS & IMPROVE Checklists */}
+          <div className="rounded-xl border border-[#E5E0D8] bg-white p-4 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-editorial text-xl font-bold text-[#1C1917]">
+                  עמידות במצוקה · ACCEPTS ו-IMPROVE
+                </h3>
+                <p className="text-xs text-[#57534E] mt-0.5">
+                  מיומנויות DBT מוכרות (לינהן, 2015) לסיכון נמוך ולוויסות רגשי רגעי.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  toleranceTab === 'accepts' ? setCheckedAccepts([]) : setCheckedImprove([])
+                }
+                className="min-h-[36px] text-xs text-[#57534E] hover:text-[#1C1917]"
+              >
+                איפוס
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F2EFE9] p-1">
+              <button
+                type="button"
+                onClick={() => setToleranceTab('accepts')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  toleranceTab === 'accepts'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                ACCEPTS · הסחה ({checkedAccepts.length}/{DBT_ACCEPTS_SKILLS.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setToleranceTab('improve')}
+                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  toleranceTab === 'improve'
+                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    : 'text-[#57534E] hover:text-[#1C1917]'
+                }`}
+              >
+                IMPROVE · שיפור הרגע ({checkedImprove.length}/{DBT_IMPROVE_SKILLS.length})
+              </button>
+            </div>
+
+            <div className="divide-y divide-[#E5E0D8]">
+              {activeToleranceItems.map((item, idx) => {
+                const done = activeToleranceChecked.includes(idx);
+                return (
+                  <button
+                    key={`${toleranceTab}-${item.code}-${idx}`}
+                    type="button"
+                    onClick={() => toggleToleranceItem(idx)}
+                    className="flex min-h-[44px] w-full items-start gap-3 py-3 text-right transition-colors hover:bg-[#FAF9F6]"
+                  >
+                    <span
+                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                        done
+                          ? 'border-[#1E4D3B] bg-[#1E4D3B] text-white'
+                          : 'border-[#D6CFC5] bg-white'
+                      }`}
+                    >
+                      {done && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
+                    </span>
+                    <div className="space-y-0.5 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-tabular text-xs font-bold text-[#1E4D3B]">
+                          {item.code}
+                        </span>
+                        <span
+                          className={`text-sm font-semibold ${
+                            done ? 'line-through text-[#8C857B]' : 'text-[#1C1917]'
+                          }`}
+                        >
+                          {item.title}
+                        </span>
+                      </div>
+                      <p className="text-xs leading-relaxed text-[#57534E]">{item.detail}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {logs.length > 0 && (

@@ -145,8 +145,8 @@ export const COGNITIVE_DISTORTIONS: CognitiveDistortion[] = [
   },
   {
     id: 'mental-filter',
-    name: 'מסנן מנטלי',
-    englishName: 'Mental Filter',
+    name: 'מסנן מנטלי (ראיית מנהרה)',
+    englishName: 'Mental Filter / Tunnel Vision',
     definition: 'התמקדות בלעדית בפרט שלילי אחד והתעלמות מכל שאר התמונה.',
     example: '״קיבלתי תשע מחמאות והערה אחת — וכל מה שאני חושבת עליו הוא ההערה.״',
     challengeQuestion: 'מה אני מסננת החוצה כרגע כדי להוכיח את התחושה הקשה?',
@@ -918,3 +918,271 @@ export const VERIFIED_RESEARCH_LIBRARY: ResearchReference[] = [
     targetLabel: 'מעבר לעבודת צל וחמלה (06)',
   },
 ];
+
+// ================================================================
+// Module 03 — CBT Detective Work Guiding Questions (CCI-inspired)
+// ================================================================
+export interface DetectivePrompt {
+  id: string;
+  target: 'for' | 'against';
+  label: string;
+  starter: string;
+}
+
+export const CBT_DETECTIVE_PROMPTS: DetectivePrompt[] = [
+  {
+    id: 'det-fact',
+    target: 'for',
+    label: 'עובדה או פרשנות?',
+    starter: 'העובדה המצולמת בלבד ללא השערה: ',
+  },
+  {
+    id: 'det-friend',
+    target: 'against',
+    label: 'מה הייתי אומרת לחברה?',
+    starter: 'אילו חברה קרובה הייתה חווה זאת, הייתי מזכירה לה ש',
+  },
+  {
+    id: 'det-odds',
+    target: 'against',
+    label: 'מה הסיכוי הריאלי?',
+    starter: 'מתוך פעמים קודמות שבהן חששתי כך, התוצאה בפועל הייתה: ',
+  },
+  {
+    id: 'det-missing',
+    target: 'against',
+    label: 'איזה מידע חסר לי?',
+    starter: 'עובדה שעדיין איני יודעת או שהייתה עשויה להסביר אחרת: ',
+  },
+];
+
+// ================================================================
+// Module 05 — Expanded ACT Defusion, Dropping Anchor & Values Sort
+// ================================================================
+export interface DefusionSample {
+  theme: string;
+  thought: string;
+}
+
+export const ACT_DEFUSION_SAMPLES: DefusionSample[] = [
+  { theme: 'עומס', thought: 'אני לא עומדת בעומס' },
+  { theme: 'השוואה', thought: 'כולם מתקדמים מהר ממני' },
+  { theme: 'פרפקציוניזם', thought: 'אם זה לא מושלם אין טעם לנסות' },
+  { theme: 'פחד מדחייה', thought: 'אם אגיד לא, יכעסו או יתרחקו ממני' },
+];
+
+export interface DefusionTechnique {
+  id: string;
+  title: string;
+  buildText: (thought: string) => string;
+  prompt: string;
+}
+
+export const ACT_DEFUSION_TECHNIQUES: DefusionTechnique[] = [
+  {
+    id: 'thank-mind',
+    title: 'תודה למוח שמנסה להגן',
+    buildText: (t) => `״תודה מוח, אני רואה שאתה מנסה להזהיר אותי דרך המחשבה ׳${t}׳.״`,
+    prompt: 'ההתייחסות למוח כמנגנון הגנה חרוץ מפחיתה את הדחיפות להיאבק בו.',
+  },
+  {
+    id: 'name-story',
+    title: 'שם הסיפור החוזר',
+    buildText: (t) => `״הנה שוב הסיפור המוכר שלי עולה ברקע — הסיפור על ׳${t}׳.״`,
+    prompt: 'כשמזהים מחשבה כ״פרק חוזר״ קל יותר להמשיך בפעולה משמעותית.',
+  },
+  {
+    id: 'leaves-stream',
+    title: 'כמו עלה בזרם',
+    buildText: (t) => `הניחי את המשפט ״${t}״ על עלה דמיוני וצפי בו נסחף לאט עם המים.`,
+    prompt: 'אינך צריכה לגרש את העלה או לתפוס אותו — רק לתת לו לחלוף.',
+  },
+  {
+    id: 'workability',
+    title: 'שאלת היעילות (לא אמת/שקר)',
+    buildText: (t) => `״אם אחזיק חזק במחשבה ׳${t}׳ עכשיו — האם היא עוזרת לי לחיות כפי שחשוב לי?״`,
+    prompt: 'ב-ACT בודקים פחות אם המחשבה ״נכונה״ ויותר אם היא מועילה ברגע הזה.',
+  },
+];
+
+export interface AnchorStep {
+  code: string;
+  title: string;
+  detail: string;
+}
+
+export const ACT_ANCHOR_STEPS: AnchorStep[] = [
+  {
+    code: 'A',
+    title: 'הכרה (Acknowledge)',
+    detail: 'הכירי בשקט במחשבות וברגשות שנוכחים עכשיו, בלי לנסות לדחוף אותם החוצה.',
+  },
+  {
+    code: 'C',
+    title: 'חזרה לגוף (Come back into body)',
+    detail: 'דחפי בעדינות את כפות הרגליים לרצפה, יישרי את הגב והניעי קלות את הכתפיים והאצבעות.',
+  },
+  {
+    code: 'E',
+    title: 'התחברות לסביבה (Engage)',
+    detail: 'פתחי את המבט אל החדר — הבחיני בחמישה דברים נראים, בצליל אחד ובמה שאת עושה כרגע.',
+  },
+];
+
+export const ACT_CORE_VALUES_BANK: string[] = [
+  'כנות',
+  'חמלה',
+  'חופש ואוטונומיה',
+  'סקרנות ולמידה',
+  'חיבור ואינטימיות',
+  'אומץ',
+  'מנוחה ואיזון',
+  'יצירתיות',
+  'בריאות וחיוניות',
+  'הגינות',
+  'הוקרת תודה',
+  'שייכות וקהילה',
+  'התמדה',
+  'הומור וקלילות',
+  'קבלה עצמית',
+  'משמעות ותרומה',
+  'אחריות אישית',
+  'נוכחות והקשבה',
+  'גבולות ברורים',
+  'אסתטיקה ויופי',
+];
+
+// ================================================================
+// Module 04 — DBT Distress Tolerance: ACCEPTS & IMPROVE (Linehan)
+// ================================================================
+export interface AcronymSkillItem {
+  code: string;
+  title: string;
+  detail: string;
+}
+
+export const DBT_ACCEPTS_SKILLS: AcronymSkillItem[] = [
+  {
+    code: 'A',
+    title: 'פעילויות (Activities)',
+    detail: 'עיסוק ממוקד בתחביב, הליכה קצרה, סידור מגירה או שיחת חולין רגועה.',
+  },
+  {
+    code: 'C',
+    title: 'נתינה / תרומה (Contributing)',
+    detail: 'הודעת אכפתיות למישהו, עזרה קטנה או הסטת הקשב ממעגל הכאב אל הזולת.',
+  },
+  {
+    code: 'C',
+    title: 'השוואה מווסתת (Comparisons)',
+    detail: 'השוואה לרגע קשה יותר שכבר הצלחת לעבור, להזכיר לעצמך שיש בך יכולת עמידה.',
+  },
+  {
+    code: 'E',
+    title: 'רגש נגדי (Emotions)',
+    detail: 'צפייה בקטע מצחיק, האזנה למוזיקה קצבית או קריאת סיפור שמעורר רגש אחר.',
+  },
+  {
+    code: 'P',
+    title: 'הנחה זמנית בצד (Pushing away)',
+    detail: 'בחירה מודעת לשים את הנושא ב״מגירה סגורה״ לשעה הקרובה עד שהעוררות תרד.',
+  },
+  {
+    code: 'T',
+    title: 'מחשבות מעסיקות (Thoughts)',
+    detail: 'תשבץ, ספירה לאחור בקפיצות של 7, פתרון חידה או שינון מילים משיר מוכר.',
+  },
+  {
+    code: 'S',
+    title: 'תחושות פיזיות בטוחות (Sensations)',
+    detail: 'החזקת קוביות קרח ביד, כוס תה חמימה, מרקם נעים או שמיעת צליל חד וברור.',
+  },
+];
+
+export const DBT_IMPROVE_SKILLS: AcronymSkillItem[] = [
+  {
+    code: 'I',
+    title: 'דמיון מיטיב (Imagery)',
+    detail: 'דמייני מקום שקט ובטוח לפרטי פרטים — אור, ריח, טמפרטורה ותחושת קרקע יציבה.',
+  },
+  {
+    code: 'M',
+    title: 'משמעות (Meaning)',
+    detail: 'מציאת ערך או למידה קטנה בתוך הרגע המאתגר, בלי להקטין את הכאב.',
+  },
+  {
+    code: 'P',
+    title: 'כוונה / תפילה / מנטרה (Prayer)',
+    detail: 'היפתחות לרגע הזה דרך משפט מיקוד, תפילה אישית או קבלה שקטה.',
+  },
+  {
+    code: 'R',
+    title: 'הרפיה (Relaxation)',
+    detail: 'נשיפה איטית וממושכת, הרפיית לסת וכתפיים, מתיחה עדינה או מקלחת חמימה.',
+  },
+  {
+    code: 'O',
+    title: 'דבר אחד ברגע (One thing)',
+    detail: 'מיקוד מלא בפעולה יחידה וקטנה כאן ועכשיו — שטיפת כוס, נשימה או צעד אחד.',
+  },
+  {
+    code: 'V',
+    title: 'חופשה קצרצרה (Vacation)',
+    detail: 'הפסקת 10 דקות ללא מסכים, דרישות או פתרון בעיות — פסק זמן נשימתי מוצהר.',
+  },
+  {
+    code: 'E',
+    title: 'עידוד עצמי (Encouragement)',
+    detail: 'דיבור פנימי יציב וריאלי: ״אני עוברת רגע קשה, גם זה ישתנה״.',
+  },
+];
+
+// ================================================================
+// Module 07 — DBT Interpersonal Effectiveness: GIVE & FAST
+// ================================================================
+export const DBT_GIVE_SKILLS: AcronymSkillItem[] = [
+  {
+    code: 'G',
+    title: 'עדינות (Gentle)',
+    detail: 'שמירה על כבוד הדדי: ללא תקיפה, איומים, זלזול או שפיטה.',
+  },
+  {
+    code: 'I',
+    title: 'התעניינות אמיתית (Interested)',
+    detail: 'הקשבה לצד השני עד הסוף, קשר עין והימנעות מקטיעת דבריו.',
+  },
+  {
+    code: 'V',
+    title: 'תיקוף (Validate)',
+    detail: 'הכרה ברגשות, בצרכים ובנקודת המבט של האחר — גם אם אינך מסכימה עם המסקנה.',
+  },
+  {
+    code: 'E',
+    title: 'נימה קלילה ונינוחה (Easy manner)',
+    detail: 'חיוך עדין כשמתאים, טון רגוע והורדת מתח מיותר בשיחה.',
+  },
+];
+
+export const DBT_FAST_SKILLS: AcronymSkillItem[] = [
+  {
+    code: 'F',
+    title: 'הוגנות (Fair)',
+    detail: 'שמירה על הוגנות גם כלפי עצמך וגם כלפי האדם שמולך.',
+  },
+  {
+    code: 'A',
+    title: 'ללא התנצלות יתר (no Apologies)',
+    detail: 'לא להתנצל על עצם הבקשה, הרגש או ההצבה של גבול סביר.',
+  },
+  {
+    code: 'S',
+    title: 'נאמנות לערכים (Stick to values)',
+    detail: 'לא לוותר על היושרה והערכים החשובים לך רק כדי לרצות או להימנע מאי-נוחות.',
+  },
+  {
+    code: 'T',
+    title: 'כנות (Truthful)',
+    detail: 'דיבור ישיר ומדויק — ללא הגזמות, הסתרות או הצגת חוסר אונים מלאכותי.',
+  },
+];
+

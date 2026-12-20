@@ -358,6 +358,11 @@ export async function exportNotesToWordDocx(
 
   if (options.modules.includes('act')) {
     children.push(sectionHeader('מצפן ערכים ACT'));
+    if (state.selectedCoreValues && state.selectedCoreValues.length > 0) {
+      children.push(
+        rtlParagraph(`ערכי ליבה שנבחרו: ${state.selectedCoreValues.join(', ')}`, { bold: true })
+      );
+    }
     for (const d of filtered.act) {
       children.push(
         rtlParagraph(

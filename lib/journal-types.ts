@@ -143,4 +143,5 @@ export interface JournalState {
   triggerLogs: TriggerLogEntry[];
   customPrompts: CustomPrompt[];
   favoriteCardIds: string[];
+  selectedCoreValues?: string[];
 }
