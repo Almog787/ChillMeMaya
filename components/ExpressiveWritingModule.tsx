@@ -385,7 +385,7 @@ export default function ExpressiveWritingModule({
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3.5 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F2EFE9] disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
           >
             <FileText className="h-3.5 w-3.5 text-[#8B5E34]" aria-hidden="true" />
-            <span>ייצוא פתקים ל-Word</span>
+            <span>ייצוא לדוקס (.docx)</span>
           </button>
         </div>
         {entries.length === 0 ? (

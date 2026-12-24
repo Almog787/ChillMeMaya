@@ -32,7 +32,7 @@ export default function HeaderNav({
           onClick={onSelectOverview}
           className="font-editorial text-base sm:text-xl font-bold tracking-tight text-[#1C1917] whitespace-nowrap shrink-0 hover:text-[#1E4D3B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E4D3B] min-h-[40px] flex items-center"
         >
-          היומן של מאיה שקד
+          היומן האישי
         </button>
 
         {/* Zone 2: 5 concise single-line navigation links */}

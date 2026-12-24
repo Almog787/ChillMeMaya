@@ -544,7 +544,7 @@ export default function ActValuesModule({
               </h3>
               <p className="text-xs leading-relaxed text-[#57534E]">
                 בחרי עד 5 ערכים שמהווים עבורך מצפן אישי בתקופה הנוכחית. הבחירה נשמרת אוטומטית ביומן
-                ונכללת במסמך ה-Word (.docx).
+                ונכללת במסמך הדוקס (.docx).
               </p>
             </div>
             <span className="font-tabular rounded-md border border-[#E5E0D8] bg-[#FAF9F6] px-2.5 py-1 text-xs font-semibold text-[#1E4D3B] whitespace-nowrap shrink-0">

@@ -550,8 +550,8 @@ function buildDocFilename(userName: string | undefined, dateRange: WordDateRange
     .replace(/^-+|-+$/g, '')
     .slice(0, 28);
   return cleanName
-    ? `maya-journal-${cleanName}-${dateRange}-${dateTag}.docx`
-    : `maya-journal-${dateRange}-${dateTag}.docx`;
+    ? `personal-journal-${cleanName}-${dateRange}-${dateTag}.docx`
+    : `personal-journal-${dateRange}-${dateTag}.docx`;
 }
 
 export interface WordTocSection {
@@ -771,7 +771,7 @@ export async function exportNotesToWordDocx(
   );
 
   children.push(
-    rtlParagraph('היומן של מאיה שקד', {
+    rtlParagraph('היומן האישי', {
       size: 56,
       bold: true,
       color: COLORS.forest,
@@ -838,8 +838,12 @@ export async function exportNotesToWordDocx(
       rows: [
         new TableRow({
           cantSplit: true,
-          children: kpis.map((kpi) =>
+          children: kpis.map((kpi, idx) =>
             new TableCell({
+              width: {
+                size: idx === 3 ? CONTENT_WIDTH_DXA - kpiWidth * 3 : kpiWidth,
+                type: WidthType.DXA,
+              },
               shading: { fill: COLORS.cream, type: ShadingType.CLEAR },
               margins: { top: 180, bottom: 180, left: 100, right: 100 },
               borders: {
@@ -876,7 +880,7 @@ export async function exportNotesToWordDocx(
 
   // Metadata Box
   const metaRows: Array<[string, string]> = [
-    ['פרופיל / שם', state.userName.trim() || 'היומן של מאיה שקד'],
+    ['פרופיל / שם', state.userName.trim() || 'היומן האישי'],
     ['טווח תאריכים', rangeLabel],
     ['תאריך הפקה', generatedAt],
     ['פרטיות ואחסון', 'המסמך הופק מקומית במכשירך בלבד — ללא שליחת מידע לשרת חיצוני'],
@@ -1718,8 +1722,8 @@ export async function exportNotesToWordDocx(
   // DOCUMENT BUILD WITH RUNNING HEADER / FOOTER
   // ================================================================
   const doc = new Document({
-    creator: state.userName.trim() || 'היומן של מאיה שקד',
-    title: 'היומן של מאיה שקד — אוגדן רשומות מסודר',
+    creator: state.userName.trim() || 'היומן האישי',
+    title: 'היומן האישי — אוגדן רשומות מסודר',
     description: `אוגדן אישי (${rangeLabel}) הופק בתאריך ${generatedAt}`,
     features: {
       updateFields: true,
@@ -1774,7 +1778,7 @@ export async function exportNotesToWordDocx(
                 },
                 spacing: { before: 0, after: 80 },
                 children: [
-                  rtlRun('היומן של מאיה שקד', { bold: true, size: 18, color: COLORS.forest }),
+                  rtlRun('היומן האישי', { bold: true, size: 18, color: COLORS.forest }),
                   rtlRun(`   ·   אוגדן רשומות אישי (${rangeLabel})`, {
                     size: 17,
                     color: COLORS.muted,
@@ -1815,7 +1819,9 @@ export async function exportNotesToWordDocx(
     ],
   });
 
-  const blob = await Packer.toBlob(doc);
+  const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  const rawBlob = await Packer.toBlob(doc);
+  const blob = rawBlob.type === DOCX_MIME ? rawBlob : new Blob([rawBlob], { type: DOCX_MIME });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
@@ -1823,6 +1829,6 @@ export async function exportNotesToWordDocx(
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   return true;
 }

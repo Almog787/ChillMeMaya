@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maya-journal-v2';
+const CACHE_NAME = 'personal-journal-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

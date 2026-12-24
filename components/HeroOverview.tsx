@@ -83,7 +83,7 @@ export default function HeroOverview({
               </h1>
               <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#57534E]">
                 כלי כתיבה, ויסות סומטי, CBT, ACT וחמלה עצמית במקום אחד נקי ופרטי. כל רשומה
-                נשמרת מקומית במכשיר, עם גיבוי JSON והפקת מסמך Word (.docx) מעוצב.
+                נשמרת מקומית במכשיר, עם גיבוי JSON והפקת מסמך דוקס (.docx) מעוצב ל-Google Docs ול-Word.
               </p>
             </div>
 
@@ -124,7 +124,7 @@ export default function HeroOverview({
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-8 text-center text-[#57534E]">
                   <BookOpen className="h-8 w-8 text-[#1E4D3B]" />
-                  <span className="font-editorial text-xl text-[#1C1917]">היומן של מאיה שקד</span>
+                  <span className="font-editorial text-xl text-[#1C1917]">היומן האישי</span>
                 </div>
               )}
             </div>

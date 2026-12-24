@@ -213,7 +213,7 @@ export default function JournalWorkspace() {
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     handleMarkBackedUp();
     setRailNotice('קובץ הסטטוס נשמר');
     setTimeout(() => setRailNotice(null), 2500);
@@ -243,10 +243,10 @@ export default function JournalWorkspace() {
       if (!exported) {
         setRailNotice('אין עדיין רשומות לייצוא');
       } else {
-        setRailNotice('מסמך ה-Word הופק');
+        setRailNotice('מסמך (.docx) הופק');
       }
     } catch {
-      setRailNotice('שגיאה בהפקת מסמך Word');
+      setRailNotice('שגיאה בהפקת המסמך');
     }
     setTimeout(() => setRailNotice(null), 2500);
   };
@@ -300,7 +300,7 @@ export default function JournalWorkspace() {
                 onClick={() => setExportOpen(true)}
                 className="flex min-h-[44px] items-center justify-center rounded-xl border border-[#D6CFC5] bg-white px-3.5 text-xs font-medium text-[#1E4D3B] whitespace-nowrap shrink-0"
               >
-                סטטוס ו-Word
+                סטטוס ומסמך
               </button>
             </div>
 
@@ -392,7 +392,7 @@ export default function JournalWorkspace() {
                       className="flex w-full items-center gap-2 rounded-lg bg-[#8B5E34] px-3 py-2 text-xs font-medium text-white hover:bg-[#734D29] disabled:opacity-45 disabled:cursor-not-allowed"
                     >
                       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>ייצאי הכול ל-Word</span>
+                      <span>ייצאי הכול לדוקס (.docx)</span>
                     </button>
                     {railPendingImport && railPendingImport.state && (
                       <div className="rounded-lg border border-[#1E4D3B]/30 bg-[#FAF9F6] p-2.5 space-y-2 text-xs">
@@ -691,15 +691,15 @@ export default function JournalWorkspace() {
       <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] pt-8 pb-24 md:pb-8 no-print">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
           <p>
-            היומן של מאיה שקד · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית במכשיר
-            עם גיבוי JSON והפקת מסמך Word (.docx).
+            היומן האישי · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית במכשיר
+            עם גיבוי JSON והפקת מסמך (.docx) ל-Google Docs ול-Word.
           </p>
           <button
             type="button"
             onClick={() => setExportOpen(true)}
             className="font-medium text-[#1E4D3B] hover:underline whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0 flex items-center"
           >
-            סטטוס JSON וייצוא ל-Word
+            גיבוי JSON וייצוא מסמך
           </button>
         </div>
       </footer>

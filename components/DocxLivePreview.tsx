@@ -44,10 +44,10 @@ function SheetChrome({
       {!isCover && (
         <div className="flex items-center justify-between border-b border-[#E5E0D8] px-5 py-2.5 text-[10px] text-[#57534E]">
           <span>
-            <strong className="text-[#1E4D3B]">היומן של מאיה שקד</strong> · אוגדן רשומות אישי (
+            <strong className="text-[#1E4D3B]">היומן האישי</strong> · אוגדן רשומות אישי (
             {rangeLabel})
           </span>
-          <span className="font-tabular">תצוגת Word (.docx)</span>
+          <span className="font-tabular">תצוגת מסמך (.docx)</span>
         </div>
       )}
 
@@ -215,7 +215,7 @@ export default function DocxLivePreview({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D6CFC5] bg-[#FAF9F6] px-4 py-2.5">
         <div className="flex items-center gap-2 text-xs font-semibold text-[#1E4D3B]">
           <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>תצוגה מקדימה חיה של קובץ ה-Word</span>
+          <span>תצוגה מקדימה חיה של המסמך (.docx)</span>
         </div>
         <span className="font-tabular text-[11px] text-[#57534E]">
           {hasAnySection
@@ -247,7 +247,7 @@ export default function DocxLivePreview({
                 יומן כתיבה, בהירות וויסות עצמי
               </p>
               <h3 className="font-editorial text-3xl sm:text-4xl font-bold text-[#1E4D3B]">
-                היומן של מאיה שקד
+                היומן האישי
               </h3>
               <div className="mx-auto my-2 h-0.5 w-24 bg-[#8B5E34]" />
               <p className="text-xs text-[#57534E]">
@@ -276,7 +276,7 @@ export default function DocxLivePreview({
             {/* Metadata Table */}
             <div className="overflow-hidden border border-[#E5E0D8] text-right text-[11px]">
               {[
-                ['פרופיל / שם', state.userName.trim() || 'היומן של מאיה שקד'],
+                ['פרופיל / שם', state.userName.trim() || 'היומן האישי'],
                 ['טווח תאריכים', rangeLabel],
                 ['תאריך הפקה', generatedAt],
                 ['פרטיות ואחסון', 'המסמך הופק מקומית במכשירך בלבד — ללא שליחת מידע לשרת חיצוני'],
@@ -311,7 +311,7 @@ export default function DocxLivePreview({
             <p className="font-semibold text-[#1C1917]">אין כרגע פרקים להצגה בבחירה הנוכחית</p>
             <p>
               {selectedModules.length === 0
-                ? 'סמני את החלקים שתרצי לכלול במסמך ה-Word כדי שיופיעו כאן בזמן אמת.'
+                ? 'סמני את החלקים שתרצי לכלול במסמך (.docx) כדי שיופיעו כאן בזמן אמת.'
                 : 'לא נמצאו רשומות בטווח התאריכים שנבחר. נסי לבחור ״הכול״ או לתעד רשומה ראשונה.'}
             </p>
           </div>

@@ -138,7 +138,7 @@ export default function ExportAndPagesModal({
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleDownloadJsonStatus = () => {
@@ -164,12 +164,12 @@ export default function ExportAndPagesModal({
         dateRange,
       });
       if (ok) {
-        setStatusMsg('מסמך ה-Word (.docx) הופק והורד בהצלחה.');
+        setStatusMsg('המסמך (.docx) הופק והורד בהצלחה — נפתח ב-Google Docs וב-Word.');
       } else {
         setErrorMsg('אין רשומות בטווח ובחלקים שנבחרו.');
       }
     } catch {
-      setErrorMsg('אירעה שגיאה ביצירת מסמך ה-Word.');
+      setErrorMsg('אירעה שגיאה ביצירת המסמך (.docx).');
     } finally {
       setExportingWord(false);
     }
@@ -227,7 +227,7 @@ export default function ExportAndPagesModal({
               id="export-modal-title"
               className="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917]"
             >
-              גיבוי מקומי (JSON) והפקת מסמך Word (.docx)
+              גיבוי מקומי (JSON) והפקת מסמך (.docx)
             </h2>
             <p className="text-xs text-[#57534E] mt-0.5">
               בחרי אילו חלקים לכלול וצפי בתצוגה מקדימה חיה של המסמך לפני ההורדה.
@@ -285,7 +285,7 @@ export default function ExportAndPagesModal({
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-0.5">
                     <h3 className="font-editorial text-lg font-bold text-[#1C1917]">
-                      הפקת מסמך Word (.docx)
+                      הפקת מסמך דוקס (.docx)
                     </h3>
                     <p className="text-xs text-[#57534E]">
                       כל סימון או הסרה מתעדכנים מיד בתצוגה המקדימה.
@@ -314,7 +314,7 @@ export default function ExportAndPagesModal({
                     type="text"
                     value={state.userName}
                     onChange={(e) => onUpdateUserName(e.target.value)}
-                    placeholder="לדוגמה: מאיה"
+                    placeholder="לדוגמה: השם הפרטי שלך"
                     className="w-full rounded-lg border border-[#D6CFC5] bg-[#FAF9F6] px-3 py-2 text-sm text-[#1C1917] focus:border-[#1E4D3B] focus:outline-none"
                   />
                 </div>
@@ -381,12 +381,16 @@ export default function ExportAndPagesModal({
                       {exportingWord
                         ? 'מפיק מסמך...'
                         : matchingWordCount > 0
-                          ? `הורידי מסמך Word (.docx) · ${matchingWordCount}`
+                          ? `הורידי מסמך דוקס (.docx) · ${matchingWordCount}`
                           : canExportWord
-                            ? 'הורידי מסמך Word (.docx) · מצפן ערכים'
+                            ? 'הורידי מסמך דוקס (.docx) · מצפן ערכים'
                             : 'אין רשומות זמינות להורדה'}
                     </span>
                   </button>
+
+                  <p className="text-[11px] leading-relaxed text-[#57534E] text-center">
+                    פורמט ‎.docx‎ תקני — נפתח ישירות ב-Google Docs, ב-Microsoft Word ובכל עורך מסמכים.
+                  </p>
 
                   <button
                     type="button"

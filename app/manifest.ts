@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
 
   return {
     id: root,
-    name: 'היומן של מאיה שקד — יומן כתיבה וויסות',
-    short_name: 'היומן של מאיה',
+    name: 'היומן האישי — יומן כתיבה וויסות',
+    short_name: 'היומן האישי',
     description:
       'יומן אישי, כתיבה אקספרסיבית, תיעוד מחשבות CBT, ויסות סומטי ומעקב הרגלים בעברית — עובד מקומית ואופליין.',
     start_url: root,

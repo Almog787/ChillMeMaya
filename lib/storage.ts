@@ -1,7 +1,7 @@
 import { DEFAULT_ACT_DOMAINS, DEFAULT_HABITS } from './journal-data';
 import { JournalState, ModuleId } from './journal-types';
 
-const STORAGE_KEY = 'maya_journal_state_v1';
+const STORAGE_KEY = 'personal_journal_state_v1';
 const LEGACY_STORAGE_KEY = 'sofipsico_journal_state_v1';
 
 const VALID_MODULES: ModuleId[] = [
@@ -152,15 +152,15 @@ export function buildJsonBackupFilename(userName?: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 28);
   return cleanName
-    ? `maya-journal-backup-${cleanName}-${dateTag}.json`
-    : `maya-journal-backup-${dateTag}.json`;
+    ? `personal-journal-backup-${cleanName}-${dateTag}.json`
+    : `personal-journal-backup-${dateTag}.json`;
 }
 
 export function createStatusJsonPayload(state: JournalState): string {
   const nowIso = new Date().toISOString();
   const totalNotes = countAllNotes(state);
   const envelope = {
-    schema: 'maya-journal-status',
+    schema: 'personal-journal-status',
     schemaVersion: 2,
     exportedAt: nowIso,
     totalNotes,

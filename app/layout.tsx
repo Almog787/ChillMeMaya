@@ -33,13 +33,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'היומן של מאיה שקד — מרחב כתיבה וויסות',
+  title: 'היומן האישי — מרחב כתיבה וויסות',
   description:
     'מרחב כתיבה רפלקטיבית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית: תיעוד מחשבות CBT, כתיבה אקספרסיבית, מצפן ערכים ACT וכלים סומטיים.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'היומן של מאיה',
+    title: 'היומן האישי',
   },
   icons: {
     icon: [
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     apple: `${basePath}/apple-touch-icon.png`,
   },
   openGraph: {
-    title: 'היומן של מאיה שקד',
+    title: 'היומן האישי',
     description:
       'מרחב כתיבה רפלקטיבית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'היומן של מאיה שקד',
+    title: 'היומן האישי',
     description:
       'מרחב כתיבה רפלקטיבית, ויסות רגשי ומעקב פסיכולוגי מבוסס מחקר בעברית.',
   },

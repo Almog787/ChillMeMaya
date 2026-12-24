@@ -1,4 +1,4 @@
-name: Deploy Maya Journal to GitHub Pages
+name: Deploy Personal Journal to GitHub Pages
 
 on:
   push:

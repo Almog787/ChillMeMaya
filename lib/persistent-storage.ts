@@ -1,7 +1,7 @@
 import { JournalState } from './journal-types';
 import { normalizeJournalState } from './storage';
 
-const IDB_NAME = 'maya_journal_db';
+const IDB_NAME = 'personal_journal_db';
 const IDB_VERSION = 1;
 const IDB_STORE = 'snapshots';
 const IDB_KEY = 'active_state';
