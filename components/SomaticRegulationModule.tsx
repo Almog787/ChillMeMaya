@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Check, Pause, Play, RotateCcw, Trash2 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   BREATHING_PROTOCOLS,
   DBT_ACCEPTS_SKILLS,
@@ -188,14 +188,26 @@ export default function SomaticRegulationModule({
           <div className="flex flex-col items-center justify-center rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] py-10 px-4 space-y-6">
             <div className="relative flex h-44 w-44 items-center justify-center">
               <motion.div
+                aria-hidden="true"
+                animate={{
+                  scale: isPlaying ? activePhase.scale * 1.18 : 1,
+                  opacity: isPlaying ? 0.35 : 0.14,
+                }}
+                transition={{
+                  duration: isPlaying ? Math.max(0.4, activePhase.seconds) : 0.4,
+                  ease: [0.37, 0, 0.63, 1],
+                }}
+                className="absolute h-28 w-28 rounded-full bg-[#1E4D3B]/15"
+              />
+              <motion.div
                 animate={{
                   scale: isPlaying ? activePhase.scale : 1,
                 }}
                 transition={{
                   duration: isPlaying ? Math.max(0.4, activePhase.seconds) : 0.3,
-                  ease: [0.16, 1, 0.3, 1],
+                  ease: [0.37, 0, 0.63, 1],
                 }}
-                className="flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#1E4D3B] bg-[#1E4D3B]/10"
+                className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[#1E4D3B] bg-[#1E4D3B]/10"
               >
                 <span className="font-tabular text-lg font-bold text-[#1E4D3B]">
                   {remainingPhaseSeconds} ש׳
@@ -415,28 +427,56 @@ export default function SomaticRegulationModule({
               <button
                 type="button"
                 onClick={() => setToleranceTab('accepts')}
-                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                className={`relative min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
                   toleranceTab === 'accepts'
-                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    ? 'text-[#1E4D3B]'
                     : 'text-[#57534E] hover:text-[#1C1917]'
                 }`}
               >
-                ACCEPTS · הסחה ({checkedAccepts.length}/{DBT_ACCEPTS_SKILLS.length})
+                {toleranceTab === 'accepts' && (
+                  <motion.span
+                    layoutId="dbt-tolerance-tab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">
+                  ACCEPTS · הסחה ({checkedAccepts.length}/{DBT_ACCEPTS_SKILLS.length})
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => setToleranceTab('improve')}
-                className={`min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                className={`relative min-h-[44px] rounded-md px-3 py-2 text-xs font-medium transition-colors ${
                   toleranceTab === 'improve'
-                    ? 'bg-white text-[#1E4D3B] shadow-xs'
+                    ? 'text-[#1E4D3B]'
                     : 'text-[#57534E] hover:text-[#1C1917]'
                 }`}
               >
-                IMPROVE · שיפור הרגע ({checkedImprove.length}/{DBT_IMPROVE_SKILLS.length})
+                {toleranceTab === 'improve' && (
+                  <motion.span
+                    layoutId="dbt-tolerance-tab"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">
+                  IMPROVE · שיפור הרגע ({checkedImprove.length}/{DBT_IMPROVE_SKILLS.length})
+                </span>
               </button>
             </div>
 
-            <div className="divide-y divide-[#E5E0D8]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={toleranceTab}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="divide-y divide-[#E5E0D8]"
+              >
               {activeToleranceItems.map((item, idx) => {
                 const done = activeToleranceChecked.includes(idx);
                 return (
@@ -473,7 +513,8 @@ export default function SomaticRegulationModule({
                   </button>
                 );
               })}
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {logs.length > 0 && (

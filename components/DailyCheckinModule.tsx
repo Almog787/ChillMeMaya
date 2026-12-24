@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, Trash2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Moon, Sun, Sunrise, Trash2 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { BODY_LOCATIONS, EMOTIONS_LIST } from '@/lib/journal-data';
 import { DailyCheckinEntry, ModuleId } from '@/lib/journal-types';
 import { getTodayISO } from '@/lib/storage';
@@ -109,23 +110,39 @@ export default function DailyCheckinModule({
             <span className="text-sm font-semibold text-[#1C1917]">זמן הצ׳ק-אין</span>
             <div className="grid grid-cols-3 w-full sm:w-auto items-center gap-1 rounded-lg bg-[#F2EFE9] p-1">
               {[
-                { id: 'morning', label: 'טקס בוקר' },
-                { id: 'midday', label: 'אמצע יום' },
-                { id: 'evening', label: 'סגירת ערב' },
-              ].map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setTimeOfDay(t.id as 'morning' | 'midday' | 'evening')}
-                  className={`min-h-[40px] sm:min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                    timeOfDay === t.id
-                      ? 'bg-white text-[#1C1917] shadow-sm'
-                      : 'text-[#57534E] hover:text-[#1C1917]'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
+                { id: 'morning', label: 'טקס בוקר', Icon: Sunrise },
+                { id: 'midday', label: 'אמצע יום', Icon: Sun },
+                { id: 'evening', label: 'סגירת ערב', Icon: Moon },
+              ].map((t) => {
+                const active = timeOfDay === t.id;
+                const Icon = t.Icon;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTimeOfDay(t.id as 'morning' | 'midday' | 'evening')}
+                    className={`relative flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      active ? 'text-[#1C1917]' : 'text-[#57534E] hover:text-[#1C1917]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="checkin-time-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-md bg-white shadow-sm"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon
+                      className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
+                        active ? 'text-[#1E4D3B]' : 'text-[#8C857B]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10">{t.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

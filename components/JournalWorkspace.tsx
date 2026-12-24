@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Download, FileText, Upload } from 'lucide-react';
+import { ChevronDown, Download, FileText, Lock, Upload } from 'lucide-react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { MODULE_RESEARCH_MAP, MODULES_META } from '@/lib/journal-data';
 import { JournalState, ModuleId } from '@/lib/journal-types';
 import {
@@ -252,7 +253,8 @@ export default function JournalWorkspace() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#1C1917]">
       <HeaderNav
         activeSection={activeSection}
         activeModule={activeModule}
@@ -333,20 +335,28 @@ export default function JournalWorkspace() {
                             key={mod.id}
                             type="button"
                             onClick={() => handleJumpModule(mod.id)}
-                            className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-right text-sm transition-colors whitespace-nowrap lg:whitespace-normal shrink-0 ${
+                            className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-right text-sm transition-colors whitespace-nowrap lg:whitespace-normal shrink-0 ${
                               active
-                                ? 'bg-[#1E4D3B] text-white font-medium'
+                                ? 'text-white font-medium'
                                 : 'text-[#1C1917] hover:bg-[#F2EFE9]'
                             }`}
                           >
+                            {active && (
+                              <motion.span
+                                layoutId="rail-active-module"
+                                transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                                className="absolute inset-0 rounded-lg bg-[#1E4D3B]"
+                                aria-hidden="true"
+                              />
+                            )}
                             <span
-                              className={`font-tabular text-xs ${
+                              className={`relative z-10 font-tabular text-xs ${
                                 active ? 'text-white/80' : 'text-[#57534E]'
                               }`}
                             >
                               {mod.index}
                             </span>
-                            <span>{mod.shortTitle}</span>
+                            <span className="relative z-10">{mod.shortTitle}</span>
                           </button>
                         );
                       })}
@@ -443,6 +453,14 @@ export default function JournalWorkspace() {
 
               {/* Active Module Viewport */}
               <div className="lg:col-span-9">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={activeModule}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  >
                 {activeModule === 'daily' && (
                   <DailyCheckinModule
                     entries={state.dailyCheckins}
@@ -682,6 +700,8 @@ export default function JournalWorkspace() {
                     onSelectModule={handleJumpModule}
                   />
                 )}
+                  </motion.div>
+                </AnimatePresence>
               </div>
             </div>
           </div>
@@ -690,9 +710,12 @@ export default function JournalWorkspace() {
 
       <footer className="border-t border-[#E5E0D8] bg-[#FAF9F6] pt-8 pb-24 md:pb-8 no-print">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 sm:px-6 text-xs text-[#57534E] sm:flex-row sm:items-center lg:px-10">
-          <p>
-            היומן האישי · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית במכשיר
-            עם גיבוי JSON והפקת מסמך (.docx) ל-Google Docs ול-Word.
+          <p className="inline-flex items-start sm:items-center gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-[#1E4D3B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+            <span>
+              היומן האישי · כלי כתיבה, בהירות וויסות עצמי · כל המידע נשמר מקומית במכשיר
+              עם גיבוי JSON והפקת מסמך (.docx) ל-Google Docs ול-Word.
+            </span>
           </p>
           <button
             type="button"
@@ -738,6 +761,7 @@ export default function JournalWorkspace() {
           setState(getInitialState());
         }}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

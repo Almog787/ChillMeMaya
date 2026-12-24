@@ -14,6 +14,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { JournalState } from '@/lib/journal-types';
 import {
   getStorageHealth,
@@ -90,8 +91,6 @@ export default function ExportAndPagesModal({
       active = false;
     };
   }, [isOpen, lastMirrorAt]);
-
-  if (!isOpen) return null;
 
   const formatBytes = (bytes: number | null): string => {
     if (bytes === null || Number.isNaN(bytes)) return '';
@@ -207,18 +206,29 @@ export default function ExportAndPagesModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="export-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
-      onClick={onClose}
-    >
-      <div
-        className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden shrink-0" />
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="export-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="export-modal-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.985 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mt-3 h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden shrink-0" />
 
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-3 border-b border-[#E5E0D8] px-5 py-4 sm:px-6 shrink-0">
@@ -685,7 +695,9 @@ export default function ExportAndPagesModal({
             </div>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

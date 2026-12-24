@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Download, Share, Smartphone, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePWAInstall } from '@/hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -50,19 +51,29 @@ export default function PWAInstallButton({
         <span>{isInstallable ? 'התקיני כאפליקציה' : 'הוסיפי למסך הבית'}</span>
       </button>
 
-      {showGuide && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="pwa-guide-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
-          onClick={() => setShowGuide(false)}
-        >
-          <div
-            className="w-full sm:max-w-md rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6 space-y-4 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {showGuide && (
+          <motion.div
+            key="pwa-guide-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pwa-guide-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4 backdrop-blur-xs no-print"
+            onClick={() => setShowGuide(false)}
           >
-            <div className="mx-auto h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden" />
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 14, scale: 0.985 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full sm:max-w-md rounded-t-3xl sm:rounded-xl border border-[#E5E0D8] bg-[#FAF9F6] p-6 space-y-4 shadow-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mx-auto h-1.5 w-10 rounded-full bg-[#D6CFC5] sm:hidden" />
             <div className="flex items-center justify-between border-b border-[#E5E0D8] pb-3">
               <h3 id="pwa-guide-title" className="font-editorial text-xl font-bold text-[#1C1917]">
                 התקנת האפליקציה בטלפון ובמחשב
@@ -116,9 +127,10 @@ export default function PWAInstallButton({
             >
               הבנתי, סגירה
             </button>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

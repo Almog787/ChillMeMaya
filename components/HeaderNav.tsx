@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'motion/react';
 import { ModuleId } from '@/lib/journal-types';
 
 interface HeaderNavProps {
@@ -43,46 +44,72 @@ export default function HeaderNav({
           <button
             type="button"
             onClick={onSelectOverview}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              activeSection === 'overview'
-                ? 'border-[#1E4D3B] text-[#1C1917]'
-                : 'border-transparent hover:text-[#1C1917]'
+            className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors ${
+              activeSection === 'overview' ? 'text-[#1C1917]' : 'hover:text-[#1C1917]'
             }`}
           >
             סקירה ומגוון
+            {activeSection === 'overview' && (
+              <motion.span
+                layoutId="header-active-underline"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#1E4D3B]"
+                aria-hidden="true"
+              />
+            )}
           </button>
           <button
             type="button"
             onClick={() => onJumpModule('daily')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
+            className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors ${
               isModuleActive(['daily', 'expressive', 'cbt', 'somatic', 'act', 'compassion', 'cards'])
-                ? 'border-[#1E4D3B] text-[#1C1917]'
-                : 'border-transparent hover:text-[#1C1917]'
+                ? 'text-[#1C1917]'
+                : 'hover:text-[#1C1917]'
             }`}
           >
             כלים ותרגול
+            {isModuleActive(['daily', 'expressive', 'cbt', 'somatic', 'act', 'compassion', 'cards']) && (
+              <motion.span
+                layoutId="header-active-underline"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#1E4D3B]"
+                aria-hidden="true"
+              />
+            )}
           </button>
           <button
             type="button"
             onClick={() => onJumpModule('habits')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              isModuleActive(['habits'])
-                ? 'border-[#1E4D3B] text-[#1C1917]'
-                : 'border-transparent hover:text-[#1C1917]'
+            className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors ${
+              isModuleActive(['habits']) ? 'text-[#1C1917]' : 'hover:text-[#1C1917]'
             }`}
           >
             הרגלים ודפוסים
+            {isModuleActive(['habits']) && (
+              <motion.span
+                layoutId="header-active-underline"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#1E4D3B]"
+                aria-hidden="true"
+              />
+            )}
           </button>
           <button
             type="button"
             onClick={() => onJumpModule('research')}
-            className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
-              isModuleActive(['research'])
-                ? 'border-[#1E4D3B] text-[#1C1917]'
-                : 'border-transparent hover:text-[#1C1917]'
+            className={`relative whitespace-nowrap shrink-0 py-1.5 transition-colors ${
+              isModuleActive(['research']) ? 'text-[#1C1917]' : 'hover:text-[#1C1917]'
             }`}
           >
             ספריית מחקר
+            {isModuleActive(['research']) && (
+              <motion.span
+                layoutId="header-active-underline"
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#1E4D3B]"
+                aria-hidden="true"
+              />
+            )}
           </button>
           <button
             type="button"

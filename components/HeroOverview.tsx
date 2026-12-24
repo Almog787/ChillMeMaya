@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, BookOpen, Compass } from 'lucide-react';
+import { ArrowLeft, BookOpen, Compass, Lock } from 'lucide-react';
+import { motion } from 'motion/react';
 import { MODULES_META } from '@/lib/journal-data';
 import { JournalState, ModuleId } from '@/lib/journal-types';
 import { countAllNotes } from '@/lib/storage';
@@ -71,12 +72,18 @@ export default function HeroOverview({
   return (
     <div className="space-y-10 sm:space-y-16 pb-10 sm:pb-16">
       {/* Editorial Hero Split */}
-      <section className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-6 sm:pt-10 lg:px-10 lg:pt-14">
+      <motion.section
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto max-w-[1280px] px-4 pt-6 sm:px-6 sm:pt-10 lg:px-10 lg:pt-14"
+      >
         <div className="grid grid-cols-1 items-stretch gap-8 lg:gap-10 lg:grid-cols-12">
           <div className="flex flex-col justify-between lg:col-span-6 py-1 sm:py-2">
             <div className="space-y-4 sm:space-y-6">
-              <p className="text-xs font-medium tracking-wide text-[#57534E]">
-                מרחב כתיבה ותרגול מבוסס ראיות · פועל מקומית ואופליין
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-[#57534E]">
+                <Lock className="h-3.5 w-3.5 text-[#1E4D3B] shrink-0" aria-hidden="true" />
+                <span>מרחב כתיבה ותרגול מבוסס ראיות · פועל מקומית ואופליין</span>
               </p>
               <h1 className="font-editorial text-3xl font-bold leading-[1.18] text-[#1C1917] sm:text-5xl">
                 יומן אישי לעבודה רגשית וקוגניטיבית יומיומית
@@ -170,7 +177,7 @@ export default function HeroOverview({
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Featured Pillars with Editorial Photography */}
       <section className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
